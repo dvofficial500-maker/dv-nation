@@ -369,6 +369,15 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 .coverart.large{aspect-ratio:3/4;padding:28px 30px;gap:12px;border-radius:18px}
 .coverart.large .covertitle{font-size:clamp(28px,3.4vw,38px);-webkit-line-clamp:6}
 .coverart.large .coverbrand{font-size:12px}
+/* professional photo covers, black & gold edited */
+.coverimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.covershade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.52),rgba(5,5,6,.08) 34%,rgba(5,5,6,.18) 58%,rgba(5,5,6,.88) 100%),linear-gradient(120deg,rgba(212,175,55,.14),transparent 55%);pointer-events:none}
+.coverart .coverbrand,.coverart .coverrule,.coverart .covertitle,.coverart .covercat{position:relative;z-index:2;text-shadow:0 2px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+.coverart:before{z-index:3}
+.coverart:after{display:none}
+.coverbtn:hover .coverimg{transform:scale(1.04)}
+.coverimg{transition:transform .5s ease}
+@media(prefers-reduced-motion:reduce){.coverimg{transition:none}.coverbtn:hover .coverimg{transform:none}}
 .buybox{background:linear-gradient(165deg,#1a160c,#111113 72%);border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:11px;box-shadow:0 22px 48px rgba(0,0,0,.45)}
 .buyprice{font-family:Georgia,serif;font-size:36px;color:var(--gold2);line-height:1}
 .buyprice span{font-size:14px;color:var(--muted);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
@@ -621,7 +630,8 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 </ul></div>
 <footer class="sitefoot"><figure class="quote small center" style="margin-bottom:16px"><blockquote>Energy and persistence conquer all things.</blockquote><figcaption>— Benjamin Franklin</figcaption></figure><nav aria-label="About and legal">
  <button data-legal="about">About DV Nation</button><button data-legal="contact">Contact</button><button data-legal="guidelines">Community Guidelines</button><button data-legal="privacy">Privacy Policy</button><button data-legal="terms">Terms of Use</button><button data-legal="refund">Refund Policy</button><button data-legal="grievance">Grievance</button>
-</nav><p>DV Nation — THE WORLD'S BUSINESS NATION · Think. Start. Build. Earn. Grow. Succeed.</p></footer>
+</nav><p>DV Nation — THE WORLD'S BUSINESS NATION · Think. Start. Build. Earn. Grow. Succeed.</p>
+<p style="margin-top:4px">Guide cover photography: free-licence professional photos via Unsplash, edited in DV Nation black &amp; gold.</p></footer>
 <nav class="bottomnav" id="bottomNav" aria-label="Main"></nav>
 <div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <h2 id="modalTitle"></h2><p class="muted" id="modalBody"></p>
@@ -796,8 +806,129 @@ var GUIDE_QUOTES=[
  ["Stay hungry, stay foolish.","Steve Jobs"]];
 function guideSlug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function guideQuote(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return GUIDE_QUOTES[h%GUIDE_QUOTES.length]}
+/* Every PDF gets a professional photo of its own business (free-licence
+   photography, black & gold edited, stored with the site). Title keywords
+   choose the exact subject; the category pool covers the rest. */
+var GUIDE_IMG_RULES=[
+ [/housing board/,"housing"],[/nagar nigam|municipal/,"citystreet"],
+ [/water resources|\bwrd\b/,"water"],[/public works|\bpwd\b/,"construction"],
+ [/mprdc/,"highway"],[/pmgsy|rural road/,"farm"],[/nhai|highway|expressway/,"highway"],
+ [/railway|rail\b|metro rail/,"railway"],[/cpwd/,"corporate"],
+ [/solar/,"solar"],[/\bev\b|electric vehicle|charging station/,"ev"],[/battery|inverter/,"power"],
+ [/cake/,"cake"],[/bakery|bread|biscuit/,"bakery"],[/cafe|coffee/,"cafe"],[/\btea\b|chai/,"tea"],
+ [/juice|beverage|cold drink|soda/,"juice"],[/ice ?cream/,"icecream"],
+ [/sweet|dessert|mithai|chocolate/,"sweets"],[/spice|masala/,"spices"],
+ [/seafood|\bfish\b|prawn/,"seafood"],[/restaurant|dhaba|cloud kitchen|food truck|canteen/,"restaurant"],
+ [/tiffin|healthy|diet|nutrition|salad/,"healthyfood"],
+ [/kitchen|food|catering|snack|namkeen|pickle|papad/,"kitchen"],
+ [/dairy|milk|paneer|ghee|curd/,"dairy"],[/cattle|\bcow\b|buffalo/,"dairyfarm"],
+ [/poultry|chicken|\begg/,"poultry"],[/goat|sheep/,"goat"],
+ [/nursery|sapling|greenhouse|polyhouse/,"nursery"],[/vegetable|fruit|mushroom/,"vegetables"],
+ [/garden|landscap|lawn/,"garden"],[/farm|agri|seed|fertili|pesticide|tractor|harvest|grain|rice mill|flour|chakki|oil mill|dal mill/,"farm"],
+ [/salon|hair|barber|grooming/,"salon"],[/\bspa\b|massage/,"spa"],
+ [/beauty|cosmetic|makeup|skincare|perfume|attar|soap|shampoo|herbal product/,"beauty"],
+ [/gym|fitness|zumba|aerobic/,"gym"],[/yoga|meditation/,"yoga"],
+ [/pharma|medicine|medical store|chemist/,"pharmacy"],
+ [/clinic|diagnostic|health|hospital|dental|physio|ayurved|telehealth|vet\b|elder care|home care|nursing/,"health"],
+ [/school|coaching|academy|education|tutor|exam|playschool|daycare|creche/,"education"],
+ [/book|stationery|library|notebook/,"books"],[/toy|kids|children|baby product/,"toys"],
+ [/hostel|\bpg\b|paying guest/,"hostel"],[/hotel|resort|homestay|guest house|lodge/,"hotel"],
+ [/travel|tour|ticket|visa|holiday/,"travel"],[/wedding|banquet|event|decor|tent house|sound system|dj\b/,"wedding"],
+ [/photograph|videograph|video edit|content creat|reel|youtube|animation|studio rental/,"studio"],
+ [/used car|car dealer|vehicle dealer|car showroom/,"cardealer"],
+ [/auto parts|spare parts|vehicle accessories|car accessories/,"autoparts"],
+ [/tyre|wheel alignment|car wash|car detailing|car repair|garage|mechanic|vehicle service|vehicle inspection|scrap vehicle/,"engine"],
+ [/\bcar\b|vehicle|automobile|two wheeler|motorcycle|bike/,"car"],
+ [/cab|taxi|driver|driving school|chauffeur/,"cab"],
+ [/warehouse|godown|storage|cold storage/,"warehouse"],
+ [/courier|delivery|logistic|supply chain/,"logistics"],
+ [/truck|transport|fleet|tempo|packers|movers|relocation/,"transport"],
+ [/export|import|container|shipping|freight/,"export"],
+ [/global|international|foreign/,"global"],[/aviation|airline|airport|drone|air cargo/,"aviation"],
+ [/furniture|sofa|wardrobe|modular kitchen|cabinet/,"furniture"],
+ [/interior|home decor|curtain|blinds|wallpaper/,"interior"],
+ [/plumb|sanitary|bathroom fitting/,"plumbing"],[/bathroom|tile|marble|granite/,"bathroom"],
+ [/paint|waterproof|putty|coating/,"painting"],
+ [/electrician|electrical|wiring|\bled\b|lighting|generator|power backup/,"electrician"],
+ [/\bac\b|air condition|refrigerat|appliance|washing machine|geyser|chimney|ro plant|water purifier|water filter/,"hardware"],
+ [/cleaning|housekeep|laundry|dry clean|pest control|fumigation/,"cleaning"],
+ [/cctv|surveillance|camera install/,"electronics"],
+ [/security guard|security agency|fire safety|fire extinguisher|guard training/,"corporate"],
+ [/architect|blueprint|structural design|building design|vastu/,"blueprint"],
+ [/real estate|property broker|\brera\b|plot|flat sale|land deal/,"property"],
+ [/property management|short-stay|rental property|lease/,"apartment"],
+ [/bridge|flyover|road construction|road design|road contractor/,"bridge"],
+ [/construction|contractor|concrete|cement|paver|block making|brick|fly ash|ready mix|mixer|crane|excavator|scaffolding|shuttering|steel|fabrication|welding|building material|hardware supply/,"construction"],
+ [/packaging|carton|corrugated|\bbox\b|label printing|paper bag|paper cup|paper product/,"packaging"],
+ [/printing|print shop|flex print|offset|screen print|digital print/,"packaging"],
+ [/plastic|recycling|waste|scrap|e-waste/,"factory"],
+ [/chemical|detergent|adhesive|resin|polymer/,"factory"],
+ [/pottery|ceramic|clay|handicraft|artisan/,"pottery"],
+ [/jewellery|jewel|\bgold\b|silver|imitation jewel/,"jewellery"],
+ [/watch/,"watch"],[/footwear|shoe|slipper|sandal/,"retail"],
+ [/fashion|boutique|saree|designer wear/,"fashion"],
+ [/clothing|garment|textile|tailor|uniform|apparel|hosiery|bedsheet|towel/,"clothing"],
+ [/grocery|kirana|supermarket|general store|provision/,"grocery"],
+ [/e-?commerce|online store|marketplace|online seller|dropship|amazon|flipkart/,"payment"],
+ [/social media|whatsapp|chatbot|digital marketing|\bseo\b|advertising|branding|influencer/,"digital"],
+ [/website|software|\bsaas\b|\bapp\b|web design|it support|computer|laptop|cyber|data entry|automation|\bai\b|chatgpt|crm|data analytics|virtual assistant/,"laptop"],
+ [/mobile|smartphone|recharge|\bsim\b/,"mobile"],
+ [/electronic|circuit|pcb|gadget|gaming/,"electronics"],
+ [/insurance/,"family"],[/stock|mutual fund|investment|trading|share market|wealth/,"finance"],
+ [/loan|banking|fintech|payment|money transfer|microfinance|nbfc/,"payment"],
+ [/accounting|gst|tax|bookkeep|audit|payroll|tally/,"accounting"],
+ [/legal|\blaw\b|advocate|compliance|company registration|licence|license/,"legal"],
+ [/tender|government|\bgem\b|procurement|documentation|\bdpr\b|project report|loan file/,"documents"],
+ [/elder|senior citizen|child care|nanny|maid|staffing|manpower|recruitment|\bhr\b|placement/,"family"],
+ [/\bpet\b|dog|aquarium/,"garden"],
+ [/manufacturing|factory|production|assembly|industrial|machinery|machine|plant\b|unit\b/,"factory"],
+ [/rental|hiring/,"hardware"],
+ [/wholesale|distribution|distributor|dealer|dealership|franchise|showroom|retail|shop|store|\bmart\b|trading/,"retail"],
+ [/precast|compound wall|boundary pole|manhole|prefabricated/,"construction"],
+ [/meal kit|ready-to-cook|cold-pressed oil|edible oil/,"kitchen"],
+ [/hydroponic|drip irrigation|beekeeping|honey/,"farm"],[/aquaculture|biofloc/,"water"],
+ [/t-shirt|hoodie|embroidery|stitching|cloth bag|leather accessories/,"clothing"],
+ [/sneaker/,"retail"],[/nail art|lip balm|bath and body|fragrance|candle/,"beauty"],
+ [/baby-care|baby care/,"toys"],[/photo frame|motion graphics|brand identity|content studio|newsletter|publishing|ugc|creator|thumbnail/,"studio"],
+ [/smart home|home organisation|home organization/,"interior2"],
+ [/personal training/,"gym"],
+ [/certification|bootcamp|vocational|trade skills|training/,"coaching"],
+ [/d2c|online brand|online reselling|reselling/,"payment"],
+ [/office supplies|appointment setting/,"office"],[/fulfilment|fulfillment|pallet/,"warehouse"],
+ [/rehabilitation|hearing aid|ambulance/,"health"],
+ [/sports|badminton|cricket|football|personal training/,"gym"],
+ [/adventure|camping|trekking/,"travel"],[/concert|birthday party|conference|offsite|corporate gifting/,"wedding"],
+ [/water|borewell|sewage|pipeline|swimming pool|toilet/,"water"],
+ [/laboratory|calibration|air quality|access control|laser|motor rewinding|\bplc\b|acoustic|electroplating/,"factory"],
+ [/wellness/,"yoga"],[/roadside assistance/,"engine"],
+ [/consultancy|agency|management|corporate|business|support|service/,"meeting"]];
+var GUIDE_IMG_POOLS={
+ 0:["meeting","office","partnership","cleaning","electrician","digital","coaching","it"],
+ 1:["corporate","documents","construction","city","street","documents2"],
+ 2:["health","salon","beauty","spa","yoga"],
+ 3:["restaurant","kitchen","cafe","healthyfood","bakery","sweets","coffee"],
+ 4:["office","meeting","digital","partnership","laptop","retail","city","house","interior2","coffee","watch","documents2"],
+ 5:["retail","grocery","clothing","payment","fashion","watch","coffee"],
+ 6:["factory","packaging","warehouse","hardware","electronics"],
+ 7:["construction","blueprint","corporate","highway","interior","house","street"],
+ 8:["farm","vegetables","dairyfarm","nursery","garden"],
+ 9:["car","engine","cardealer","ev","autoparts","carfront","trucknight"],
+ 10:["housing","citystreet","water","construction","highway","farm","railway","corporate"]};
+function guideImg(g){
+ var t=g[0].toLowerCase(),i;
+ for(i=0;i<GUIDE_IMG_RULES.length;i++)if(GUIDE_IMG_RULES[i][0].test(t))return GUIDE_IMG_RULES[i][1];
+ var pool=GUIDE_IMG_POOLS[g[1]]||GUIDE_IMG_POOLS[4],h=0;
+ for(i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
+ return pool[h%pool.length]}
+document.addEventListener("error",function(e){
+ var el=e.target;
+ if(el&&el.classList&&el.classList.contains("coverimg"))el.remove()},true);
 function coverHTML(g,large){
- return '<span class="coverart c'+(g[1]%11)+(large?" large":"")+'" aria-hidden="true">'+
+ var img=guideImg(g);
+ return '<span class="coverart c'+(g[1]%11)+(large?" large":"")+'"'+(large?"":' aria-hidden="true"')+'>'+
+ '<img class="coverimg" src="assets/guides/'+img+'.svg" alt="'+(large?esc(g[0])+" — professional cover photo":"")+'" '+
+ (large?'fetchpriority="high"':'loading="lazy"')+' decoding="async" width="900" height="675">'+
+ '<span class="covershade" aria-hidden="true"></span>'+
  '<span class="coverbrand">DV NATION</span><span class="coverrule"></span>'+
  '<span class="covertitle">'+esc(g[0])+'</span>'+
  '<span class="covercat">'+esc(CATS[g[1]])+' · PDF Guide</span></span>'}
