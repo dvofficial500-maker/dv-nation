@@ -213,7 +213,7 @@ pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding
  <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin Platform</span></div></div>
  <nav class="nav">
   <a href="#agents">Agent Fleet</a><a href="#autonomy">Autonomy 0–5</a><a href="#stage2">Auth + RBAC</a><a href="#architecture">Architecture</a><a href="#modules">Modules A–P</a>
-  <a href="#rbac">RBAC</a><a href="#database">Database</a><a href="#roadmap">Roadmap</a><a href="#dv-ai">DV AI</a><a href="#dv-ai">DV AI</a><a href="#approval">Approval</a>
+  <a href="#rbac">RBAC</a><a href="#database">Database</a><a href="#roadmap">Roadmap</a><a href="#dv-ai">DV AI</a><a href="#approval">Approval</a>
  </nav>
  <span class="pill"><span class="dot"></span>Agent OS · Production locked</span>
 </div></header>
@@ -712,6 +712,20 @@ revoke all on public.admin_profiles,
     <li style="margin:6px 0"><b>Defaults unchanged:</b> agents/automations remain disabled or approval-gated; this section authorises no live execution, publishing, money movement or deletion.</li>
    </ul>
   </div>
+ 
+  <div class="card gate" style="margin-top:14px">
+   <h3>Tab-opening fix — deep research record · 31 Dec 2026</h3>
+   <p>Founder report: tabs/panels were opening while chatting with DV AI. Deep research checked the exported code of all four surfaces (website, app, Central Command, Audit Command) against official documentation — MDN (form/link target behaviour), Supabase (Edge Functions, CORS, secrets) and Google Gemini API docs. Connector search found no Gemini, Supabase or general web-research connector that could answer this; official docs were the correct source, and the GitHub connector is the route for push/verify.</p>
+   <ul>
+    <li><span class="tick">✓</span><span><b>Cause 1 — auto-opening panels:</b> the website advisor auto-opened location / phone / problem capture panels during chat and stole scroll/focus. To the user that reads as “tab khul raha baat karte time”. Fix: panels never auto-open; discovery stays in-chat, one question at a time, quick-reply chips, skip allowed.</span></li>
+    <li><span class="tick">✓</span><span><b>Cause 2 — native hash navigation:</b> 296 hash links on the website and 11 each on Central Command / Audit Command navigated natively, which an in-app browser shell can present as a new tab/view, plus scroll-jump. Fix: intercept, <code>preventDefault</code>, smooth in-page scroll, <code>history.replaceState</code> (router surfaces also dispatch hashchange manually).</span></li>
+    <li><span class="tick">✓</span><span><b>Cause 3 — placeholder links with <code>target="_blank"</code>:</b> internal/hash/signed-file placeholder links (<code>href="#"</code>) rendered with <code>_blank</code> open a fresh tab of the same page if a click handler misses. Fix: <code>_blank</code> removed from every internal/hash/placeholder link; external links keep it only when explicitly external, with <code>rel="noopener noreferrer"</code> and a clear label.</span></li>
+    <li><span class="tick">✓</span><span><b>Cause 4 — chat form had no explicit same-tab guard:</b> per MDN, <code>target="_self"</code> is the same-context default and <code>formtarget</code> on a submit button overrides the form. Fix: chat form <code>target="_self"</code>, send button <code>formtarget="_self"</code>, submit <code>preventDefault</code> kept plus an inline guard returning false, so even a script failure cannot navigate, reload or open a tab. Enter-to-send stays in-page. No <code>&lt;base target&gt;</code> anywhere — confirmed absent, kept absent.</span></li>
+    <li><span class="tick">✓</span><span><b>This page (Central Command):</b> no chat, no <code>target="_blank"</code>, no <code>window.open</code> — confirmed by audit. The same-tab guard below is now live here: hash links scroll in-page without native navigation, internal links and forms are forced to <code>_self</code>, and every button is <code>type="button"</code> unless it is an explicit submit.</span></li>
+    <li><span class="stop">■</span><span><b>Honest status unchanged:</b> AI ADVISOR · GUIDED PROFILE MODE — Gemini key connected, free-form AI in final testing, <b>not live</b> until the backend Gemini-first deploy plus chai-shop / Hinglish / reset retest passes. The tab fix does not change that gate.</span></li>
+   </ul>
+   <p style="margin-top:10px"><b>Test gate (all four surfaces):</b> no <code>&lt;base</code> · no <code>formtarget="_blank"</code> · chat form <code>target="_self"</code> · no internal <code>target="_blank"</code> · same-tab guard present · no auto-opening panel or scroll/focus steal during chat · honest status present · founder awards exactly two (Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year) · no public phone number · website copy 100% professional English. Backend pattern on deploy: Gemini called first with the personalised-business-intelligence system prompt, answer first with at most one follow-up question, questionnaire only on Gemini error/timeout with error logging (no secret/PII), CORS on every response including OPTIONS, rate/input caps, and rotation of the briefly exposed Gemini key.</p>
+  </div>
  </section>
 
   <!-- APPROVAL -->
@@ -1005,6 +1019,46 @@ document.getElementById('copySql').addEventListener('click',function(){
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){document.getElementById('sqlCopied').textContent='Select the SQL above and copy manually.'}ta.remove()}
 });
+</script>
+
+<script>
+/* Same-tab guard (31 Dec 2026 tab-opening fix): nothing on this page may
+   navigate away, reload, or open a new tab except an explicitly external
+   link the user taps. Hash links scroll in-page; internal links and forms
+   are forced to _self; buttons default to type="button". */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function guard(root){
+    (root||document).querySelectorAll('a[target="_blank"]').forEach(function(a){
+      var href=a.getAttribute('href')||'';
+      var external=/^https?:\/\//i.test(href) && a.hostname && a.hostname!==location.hostname;
+      if(external){ a.setAttribute('rel','noopener noreferrer'); }
+      else { a.removeAttribute('target'); }
+    });
+    (root||document).querySelectorAll('form').forEach(function(f){
+      if(!f.hasAttribute('data-external')) f.setAttribute('target','_self');
+    });
+    (root||document).querySelectorAll('button:not([type])').forEach(function(b){ b.setAttribute('type','button'); });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id=a.getAttribute('href').slice(1);
+    e.preventDefault();
+    if(!id) return;
+    var el=document.getElementById(id);
+    if(el){
+      el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+      try{ history.replaceState(null,'','#'+id); }catch(err){}
+    }
+  });
+  guard(document);
+  if(window.MutationObserver){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1) guard(n.parentNode||document); }); });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+})();
 </script>
 </body>
 </html>

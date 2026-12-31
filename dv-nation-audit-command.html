@@ -79,7 +79,7 @@ footer{padding:40px 0;color:var(--mut)}
 <li><b>45–55 min — India stack:</b> Razorpay, WhatsApp, maps, legal/privacy.</li>
 <li><b>55–60 min — Decisions:</b> owner logins, payment test, auditor access, sprint lock.</li></ol></div>
 <div class="card"><h3>Opening line for Dinesh</h3><p>“Team, ye prototype show nahi hai. Jo bana hai woh evidence ke saath hai, jo nahi bana woh clearly blocked hai. Aaj ka goal hai Professional Audit Ready tak ka exact raasta lock karna — bina jhoothi percentage ke.”</p>
-<button id="copyBtn">Copy executive summary</button> <span id="copyMsg" class="small mut" role="status"></span>
+<button type="button" id="copyBtn">Copy executive summary</button> <span id="copyMsg" class="small mut" role="status"></span>
 <p class="small mut">Print-clean: use browser print for a handout.</p></div></div></section>
 
 <section id="products"><div class="eyebrow">Part 1 · Product scope</div><h2>Four products + backend & design — honest states</h2><div class="grid" id="productGrid"></div></section>
@@ -88,7 +88,7 @@ footer{padding:40px 0;color:var(--mut)}
 <p class="mut">Status is evidence-based, not effort-based. “Partial” means usable pieces exist but acceptance criteria are not fully proven.</p>
 <div class="toolbar"><input id="q" type="search" placeholder="Search deliverable…" aria-label="Search deliverables">
 <select id="f" aria-label="Filter by status"><option value="">All statuses</option><option>Partial</option><option>Missing</option><option>Blocked</option><option>Ready for review</option></select>
-<button class="ghost" id="reset">Reset</button><span id="count" class="mut small"></span></div>
+<button type="button" class="ghost" id="reset">Reset</button><span id="count" class="mut small"></span></div>
 <div id="deliverableList" class="grid2"></div></section>
 
 <section id="architecture"><div class="eyebrow">Parts 2, 5, 8</div><h2>Architecture the auditors will inspect</h2>
@@ -127,6 +127,36 @@ footer{padding:40px 0;color:var(--mut)}
 <div class="card"><span class="tag gold">UX</span><h3 style="margin-top:10px">10 · UX</h3><p>Guided profile mode with visible progress, edit-answers, reset, and honest error states. If the AI backend fails, the UI says so plainly — it must not loop profile questions and pretend that is an answer.</p></div>
 <div class="card"><span class="tag bad">Safety</span><h3 style="margin-top:10px">11 · Safety</h3><p>AI never moves money, submits tenders, signs contracts, sets rates or publishes without human approval. Prompt-injection, data-leakage and cross-user access are treated as P0/P1. Targets are labelled targets; estimates are labelled estimates.</p></div>
 <div class="card"><span class="tag warn">Deploy</span><h3 style="margin-top:10px">15 · Deployment status</h3><p>Gemini-first deploy: <b>pending proof</b>. Key saved, function reachable, guided profile mode confirmed 31 Dec. Free-form reply path not proven; backend fix deploy + retest pending.</p></div>
+</div>
+
+<h3 style="margin-top:28px">Tab-opening fix — deep research record · 31 Dec 2026</h3>
+<p class="mut">User report: tabs/panels were opening while chatting with DV AI. Deep research was done against official documentation (MDN, Supabase docs, Google Gemini docs). Connector check: no Gemini, Supabase or general web-research connector exists for this; Frank AI Researcher / Perspective AI are customer-research study tools and would not answer a code/docs question. GitHub is the right connector for push/verify. Correct sources are the official docs.</p>
+<div class="grid2">
+<div class="card"><span class="tag warn">Root causes found</span><h3 style="margin-top:10px">Why tabs opened during chat</h3><ul>
+<li><b>No <span class="mono">&lt;base target&gt;</span> and no <span class="mono">formtarget</span></b> anywhere — those two classic causes are ruled out.</li>
+<li><b>Website:</b> chat form handler uses <span class="mono">preventDefault()</span>, Enter dispatches submit, quick chips are <span class="mono">type="button"</span>, bubbles use <span class="mono">textContent</span> — but the form had no explicit <span class="mono">target="_self"</span>/inline fallback, so if an earlier script error stopped handler registration, native submit would navigate/reload, which inside an embedded/in-app browser can present as a new tab/view.</li>
+<li><b>Website:</b> 296 hash links + native anchor navigation feeding a hashchange router, plus JS <span class="mono">location.hash</span> assignments — native hash navigation is exactly what an embedding shell can intercept as a new tab/view, and it scroll-jumps.</li>
+<li><b>Website:</b> advisor auto-opened capture panels during chat (location / phone / problem) with <span class="mono">scrollIntoView</span> — to the user this reads as “tab/panel khul raha baat karte time”.</li>
+<li><b>Website:</b> internal/hash/placeholder links rendered with <span class="mono">target="_blank"</span> (signed photo/PDF placeholders, <span class="mono">href="#"</span>) — a <span class="mono">#</span> link with <span class="mono">_blank</span> opens a fresh tab of the same page if the click handler misses. A real tab-opening bug class.</li>
+<li><b>App:</b> no form, no <span class="mono">target=_blank</span>, no <span class="mono">window.open</span>, no hash links; send is button onclick — still gets the explicit same-tab guard.</li>
+<li><b>Central Command + this Audit Command:</b> no chat, no <span class="mono">target=_blank</span>, no <span class="mono">window.open</span>, but 11 hash links each with no <span class="mono">preventDefault</span> — native anchor navigation/scroll-jump.</li>
+</ul></div>
+<div class="card"><span class="tag gold">Fix spec — all four surfaces</span><h3 style="margin-top:10px">Applied here; rollout + verification gate for the rest</h3><ol>
+<li><b>Chat never navigates:</b> form <span class="mono">target="_self"</span>, send button <span class="mono">formtarget="_self"</span>, submit <span class="mono">preventDefault</span> kept + inline onsubmit guard returning false, so even a script failure cannot navigate/reload/open a tab. Enter-to-send stays in-page. <span class="small mut">(MDN: <span class="mono">_self</span> is same-context, <span class="mono">_blank</span> opens a new browsing context, <span class="mono">formtarget</span> overrides form target, <span class="mono">&lt;base target&gt;</span> sets a document-wide default — keep no base element.)</span></li>
+<li><b>No auto-opening panels/tabs during chat:</b> auto location/phone/problem popups and scroll/focus steal removed; discovery stays in-chat, one question at a time, quick-reply chips <span class="mono">type="button"</span>, skip allowed.</li>
+<li><b>Internal navigation same-tab:</b> hash/data-go links intercepted with <span class="mono">preventDefault</span>, <span class="mono">history.pushState/replaceState</span> + manual hashchange dispatch for the router; Central/Audit scroll to section in-page. <b>This Audit Command now carries that guard.</b></li>
+<li><b>No <span class="mono">target="_blank"</span> on internal/hash/placeholder links</b>, including JS-rendered signed-file/chat-file links. External links keep <span class="mono">_blank</span> only when explicitly external, with <span class="mono">rel="noopener noreferrer"</span> and a clear label. Website <span class="mono">window.open(...,"_blank")</span> stays only for admin WhatsApp plan send + signed verification document — explicit, user-tapped, <span class="mono">noopener</span>, never in chat.</li>
+<li><b>Global same-tab guard on every surface:</b> internal links forced <span class="mono">target=_self</span>, forms forced <span class="mono">target=_self</span> unless explicitly external, no <span class="mono">window.open</span> during chat.</li>
+<li><b>Honest status unchanged:</b> AI ADVISOR · GUIDED PROFILE MODE, Gemini key connected, free-form AI final testing — <b>not live</b> until the backend Gemini-first deploy + chai-shop/Hinglish/reset retest passes. Awards only: Apollo Carmix Italy Best Influencer of the Year 2026; IIFA LNCT Best Educator of the Year. No public phone number.</li>
+</ol></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>Backend pattern the fix depends on</h3><p>Keep start/history/guest_token/profile/plan saving. On send: save message, reset phrase clears state, call Gemini <b>first</b> (Hinglish default, adapt Hindi/English, gradual discovery 1–2 questions, skip allowed, useful guidance with incomplete info, budget-aware analysis, mandatory social engine for every business, roadmap, no fake figures/tenders/schemes, no profit guarantee, human approval for consequential actions) with recent history + known profile; answer first, at most one follow-up question; questionnaire only on Gemini error/timeout, with error logging and no secret/PII. CORS headers on every response including OPTIONS; rate/input caps; rotate the Gemini key briefly exposed as a secret name.</p><p class="small mut">Doc basis: Supabase Edge Functions — browser invocation needs CORS preflight handling, secrets via dashboard/CLI read with <span class="mono">Deno.env.get</span>, publishable key client-side only, secret/service keys never frontend. Gemini API — <span class="mono">generateContent</span> with <span class="mono">x-goog-api-key</span> header, <span class="mono">systemInstruction</span> + <span class="mono">contents</span> turns; key only in the Edge Function secret <span class="mono">GEMINI_API_KEY</span>, never frontend/chat.</p></div>
+<div class="card"><span class="tag bad">Test gate</span><h3 style="margin-top:10px">Verify before calling this fixed everywhere</h3><ul>
+<li>Export all four surfaces, decode scripts, assert: no <span class="mono">&lt;base</span>, no <span class="mono">formtarget=_blank</span>, chat form <span class="mono">target=_self</span>, no internal <span class="mono">target=_blank</span>, same-tab guard present, honest status present, two awards only.</li>
+<li>Push to GitHub <span class="mono">dvofficial500-maker/dv-nation</span> <span class="mono">main</span>, verify head, fetch public website/app links and report propagation honestly.</li>
+<li><b>Open / not yet proven:</b> website, app and Central Command rollout + public-link propagation, and the Gemini-first backend deploy with chai-shop/Hinglish/reset retest. This page records the fix and now carries the guard itself; it does not claim the other surfaces are verified until that gate passes.</li>
+</ul></div>
 </div>
 
 <h3 style="margin-top:28px">Master-spec detail — what “done” must actually contain</h3>
@@ -294,8 +324,36 @@ var dvaiTests=[["Construction","“Construction contractor hoon, tender aur mach
 document.getElementById('dvaiTests').innerHTML=dvaiTests.map(function(r,i){return '<details><summary>'+(i+1)+'. '+r[0]+' — test prompt</summary><p>'+r[1]+'</p><p class="small"><b>Expected:</b> '+r[2]+' Personalized ideas + mandatory social engine + one measurable next step. <b>Pass evidence:</b> saved reply + logs, no fallback loop.</p></details>'}).join('');
 
 document.getElementById('copyBtn').onclick=function(){
-var t="DV NATION AUDIT COMMAND — Executive Summary (31 Dec 2026)\nStatus: B Internal Testing Ready. Target: C Professional Audit Ready (not yet claimed).\nHonest lines: Phone OTP not live (email route, SMS pending). DV AI guided profile mode (key saved, function reachable, free-form NOT proven) — no ADVISOR LIVE claim yet. Evidence before live claim: Gemini-first deploy, chai-shop 3 ideas test, Hinglish, reset, logs with no fallback, key rotation, profile persistence/RLS negative tests. Guide catalogue open to browse; website payment + PDF delivery pending — no guides LIVE NOW purchase claim yet. Awards only: Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year.\nNot built: native Android/iOS. Done: 3 lines + 2 awards applied on website, app, Central Command and Audit Command; pushed to GitHub main commit 76e84a540c36e43eb6d6fbcf172ed509e410c66a. Remaining: GitHub Pages propagation/fresh public-link verification, Phone OTP SMS provider, DV AI free-form fix + evidence checklist, website Razorpay payment+PDF delivery test, founder login test, native apps, legal/professional audit. No legal or professional-audit completion claimed.\nRule: AI never moves money; P0/P1 block release; no completion without evidence.";
+var t="DV NATION AUDIT COMMAND — Executive Summary (31 Dec 2026)\nStatus: B Internal Testing Ready. Target: C Professional Audit Ready (not yet claimed).\nHonest lines: Phone OTP not live (email route, SMS pending). DV AI guided profile mode (key saved, function reachable, free-form NOT proven) — no ADVISOR LIVE claim yet. Evidence before live claim: Gemini-first deploy, chai-shop 3 ideas test, Hinglish, reset, logs with no fallback, key rotation, profile persistence/RLS negative tests. Guide catalogue open to browse; website payment + PDF delivery pending — no guides LIVE NOW purchase claim yet. Awards only: Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year.\nNot built: native Android/iOS. Done: 3 lines + 2 awards applied on website, app, Central Command and Audit Command; pushed to GitHub main commit 76e84a540c36e43eb6d6fbcf172ed509e410c66a. Remaining: GitHub Pages propagation/fresh public-link verification, Phone OTP SMS provider, DV AI free-form fix + evidence checklist, website Razorpay payment+PDF delivery test, founder login test, native apps, legal/professional audit. No legal or professional-audit completion claimed.\nTab-opening fix (31 Dec research, MDN/Supabase/Gemini docs): root causes were missing explicit target=_self fallback on chat form, native hash navigation, auto-opening capture panels, and internal hash-placeholder links with target=_blank. Fix: chat never navigates, no auto panels, same-tab guard on all four surfaces, _blank only for explicit external links. Audit Command guard applied; other surfaces + Gemini-first retest still gated — not claimed verified.\nRule: AI never moves money; P0/P1 block release; no completion without evidence.";
 function done(){document.getElementById('copyMsg').textContent='Copied.'}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
 function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){document.getElementById('copyMsg').textContent='Copy blocked — select the page text manually.'}ta.remove()}};
+
+/* Same-tab guard (31 Dec tab-opening fix): internal/hash navigation never opens a tab or native-jumps. */
+(function(){
+  function guard(){
+    document.querySelectorAll('a[href]').forEach(function(a){
+      var h=a.getAttribute('href')||'';
+      var internal=h.charAt(0)==='#'||h.charAt(0)==='/'||h.indexOf(':')===-1;
+      if(internal){a.removeAttribute('target');a.setAttribute('target','_self');}
+      else if(a.getAttribute('target')==='_blank'){a.setAttribute('rel','noopener noreferrer');}
+    });
+    document.querySelectorAll('form').forEach(function(f){
+      if(!f.hasAttribute('data-external'))f.setAttribute('target','_self');
+    });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var id=(a.getAttribute('href')||'').slice(1);
+    if(!id){e.preventDefault();return;}
+    var el=document.getElementById(id);
+    if(!el)return;
+    e.preventDefault();
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    try{history.replaceState(null,'','#'+id);}catch(err){}
+  },true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',guard);else guard();
+})();
 </script></body></html>
