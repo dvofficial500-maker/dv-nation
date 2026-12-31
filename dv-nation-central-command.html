@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>DV Nation Central Command — Autonomous Agent Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0a0a0b; --panel:#121214; --panel2:#17171a; --line:#26262b; --line2:#33333a;
+ --ink:#f4f1e8; --mut:#a8a49a; --dim:#7c786f;
+ --gold:#d4af37; --gold2:#f0d27a; --goldbg:rgba(212,175,55,.1);
+ --green:#4ade80; --amber:#fbbf24; --red:#f87171; --blue:#7dd3fc;
+ --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--gold2)}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+h1,h2,h3{line-height:1.15;margin:0}
+.serif{font-family:Marcellus,Georgia,serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.mark{width:38px;height:38px;border-radius:10px;background:#000;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:800;letter-spacing:.5px;font-size:14px}
+.brand b{font-size:15px;letter-spacing:.4px}
+.brand span{display:block;font-size:11px;color:var(--mut);letter-spacing:1.6px;text-transform:uppercase}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;padding:9px 11px;border-radius:9px;min-height:36px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--ink);background:var(--panel2)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.pill.gold{border-color:rgba(212,175,55,.5);color:var(--gold2);background:var(--goldbg)}
+/* hero */
+.hero{padding:52px 0 8px}
+.kicker{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,62px);font-weight:700;margin:14px 0 6px;max-width:16ch}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p.lede{color:var(--mut);font-size:17px;max-width:72ch;margin:10px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{color:var(--mut);margin:0;font-size:14px}
+.gate{border-color:rgba(212,175,55,.45);background:linear-gradient(160deg,rgba(212,175,55,.09),transparent 55%),var(--panel)}
+.gate ul{margin:12px 0 0;padding:0;list-style:none}
+.gate li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;display:flex;gap:10px}
+.gate li:first-child{border-top:0}
+.tick{color:var(--green);font-weight:800}
+.stop{color:var(--amber);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat b{font-size:30px;display:block;line-height:1}
+.stat b small{font-size:14px;color:var(--gold)}
+.stat span{color:var(--mut);font-size:12.5px;display:block;margin-top:7px}
+section{padding-top:56px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:700}
+.sec-head p{color:var(--mut);max-width:62ch;margin:6px 0 0;font-size:14px}
+.num{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:2px}
+/* diagram */
+.diagram{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:stretch}
+.dcol{display:flex;flex-direction:column;gap:12px}
+.dbox{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:16px;flex:1}
+.dbox.admin{border-color:rgba(212,175,55,.6);background:linear-gradient(165deg,rgba(212,175,55,.1),transparent 60%),var(--panel2)}
+.dbox b{font-size:14.5px;display:block}
+.dbox span{color:var(--mut);font-size:12.5px;display:block;margin-top:4px}
+.dbox code{color:var(--gold2);font-size:12px}
+.arrow{display:grid;place-items:center;color:var(--gold);font-size:20px;padding:0 8px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13.5px;color:var(--mut)}
+.rule b{color:var(--ink);display:block;margin-bottom:4px;font-size:14px}
+/* inspection */
+.insp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.insp .card ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.insp li{margin:6px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--gold2);background:rgba(212,175,55,.08);padding:1px 6px;border-radius:6px;word-break:break-word}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+.tag.ok{color:var(--green);border-color:rgba(74,222,128,.4)}
+.tag.warn{color:var(--amber);border-color:rgba(251,191,36,.4)}
+.tag.bad{color:var(--red);border-color:rgba(248,113,113,.4)}
+/* modules */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools input{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:11px 14px;font-size:14px;font-family:inherit;min-height:44px}
+.chip{background:var(--panel);border:1px solid var(--line2);color:var(--mut);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#141005}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:left;color:var(--ink);width:100%}
+.mod:hover{border-color:var(--line2)}
+.mod-top{display:flex;gap:14px;align-items:flex-start}
+.letter{width:44px;height:44px;flex:none;border-radius:12px;background:#000;border:1px solid rgba(212,175,55,.55);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:17px}
+.mod h3{font-size:16.5px}
+.mod .sub{color:var(--mut);font-size:13px;margin-top:3px}
+.mod .meta{margin-left:auto;text-align:right;flex:none}
+.mod .body{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.mod.open .body{display:block}
+.mod .body ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;columns:2;column-gap:26px}
+.mod .body li{margin:4px 0;break-inside:avoid}
+.reuse{margin-top:12px;font-size:12.5px;color:var(--dim)}
+.chev{color:var(--gold);font-size:13px;font-weight:800;margin-top:12px;display:block}
+/* tables */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;background:var(--panel2)}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.yes{color:var(--green);font-weight:800}
+.no{color:#4c4a44}
+.dual{color:var(--amber);font-weight:800}
+tr.sel td{background:rgba(212,175,55,.07)}
+.rolebtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+/* roadmap */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:19px;position:relative}
+.stage.now{border-color:rgba(212,175,55,.6)}
+.stage .n{font-size:12px;font-weight:800;letter-spacing:1.6px;color:var(--gold);text-transform:uppercase}
+.stage h3{font-size:16px;margin:7px 0 7px}
+.stage p{color:var(--mut);font-size:13px;margin:0}
+.stage .exit{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.stage .exit b{color:var(--mut)}
+/* approval */
+.decisions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.dec{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.dec h3{font-size:15.5px}
+.dec p{color:var(--mut);font-size:13.5px;margin:7px 0 14px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700}
+.opt.on{background:var(--gold);border-color:var(--gold);color:#141005}
+.summary{margin-top:16px;background:#000;border:1px solid rgba(212,175,55,.45);border-radius:var(--r);padding:20px}
+.summary pre{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#e8e2d0;margin:0 0 14px;line-height:1.7}
+.btn{background:var(--gold);border:0;color:#141005;font-weight:800;border-radius:11px;padding:12px 20px;font-size:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+.note{color:var(--dim);font-size:12.5px;margin-top:12px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* stage 2 */
+.s2grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.card,.mod,.stage,.rule,.dbox{min-width:0}.tblwrap{max-width:100%}pre.sql{max-width:100%}
+.steps{margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{counter-increment:st;display:flex;gap:13px;padding:13px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.steps li:first-child{border-top:0;padding-top:2px}
+.steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(212,175,55,.6);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px}
+.steps b{color:var(--ink);display:block}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.field select{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:12px;font-size:14px;font-family:inherit;min-height:46px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mut);margin:10px 0}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
+.result{border-radius:12px;padding:15px;font-size:14px;border:1px solid var(--line2);background:var(--panel2)}
+.result b{display:block;font-size:16px;margin-bottom:3px}
+.result.allow{border-color:rgba(74,222,128,.5)} .result.allow b{color:var(--green)}
+.result.dualr{border-color:rgba(251,191,36,.55)} .result.dualr b{color:var(--amber)}
+.result.deny{border-color:rgba(248,113,113,.55)} .result.deny b{color:var(--red)}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.audit{margin:0;padding:0;list-style:none;max-height:340px;overflow:auto}
+.audit li{padding:11px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.audit li:first-child{border-top:0}
+.audit b{color:var(--ink)}
+.audit code{display:inline-block;margin-top:3px}
+pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding:16px;overflow-x:auto;font-size:12px;line-height:1.65;color:#e8e2d0;max-height:420px;overflow-y:auto}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+/* agent os */
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.rung{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;text-align:left;color:var(--ink);width:100%}
+.rung b{font-size:24px;color:var(--gold);display:block;line-height:1}
+.rung span{font-size:12.5px;color:var(--mut);display:block;margin-top:6px;font-weight:700}
+.rung.on{border-color:var(--gold);background:linear-gradient(165deg,rgba(212,175,55,.13),transparent 60%),var(--panel)}
+.pipe{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.pstep{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:13px 11px;font-size:12.5px;color:var(--mut)}
+.pstep b{color:var(--ink);display:block;font-size:13px;margin-bottom:3px}
+.pstep .pn{color:var(--gold);font-weight:800;font-size:11px;letter-spacing:1px}
+.pstep.gate{border-color:rgba(251,191,36,.55)}
+.agent .body ul{columns:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px;margin-top:4px}
+.kv dt{color:var(--dim);font-weight:700}
+.kv dd{margin:0;color:var(--mut)}
+.cap{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid rgba(212,175,55,.5);color:var(--gold2)}
+.kill{color:var(--red);font-weight:800}
+@media(max-width:920px){.ladder{grid-template-columns:repeat(3,1fr)}.pipe{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.ladder{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:920px){.s2grid{grid-template-columns:minmax(0,1fr)}.spec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:920px){
+ .hero-grid,.insp,.decisions{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .mods{grid-template-columns:1fr}
+ .stages{grid-template-columns:repeat(2,1fr)}
+ .rules{grid-template-columns:1fr}
+ .diagram{grid-template-columns:1fr}
+ .arrow{transform:rotate(90deg);padding:6px 0}
+ .mod .body ul{columns:1}
+ .nav{display:none}
+}
+@media(max-width:640px){
+ table{min-width:0;font-size:11.5px}
+ th,td{padding:8px 4px}
+ th{font-size:9px;letter-spacing:.3px}
+ #database table td:first-child{width:32%}
+ #rbactbl{table-layout:fixed}
+ #rbactbl th:first-child,#rbactbl td:first-child{width:30%}
+ #rbactbl th{word-break:break-all}
+}
+@media(max-width:520px){.stages{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+ <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin Platform</span></div></div>
+ <nav class="nav">
+  <a href="#agents">Agent Fleet</a><a href="#autonomy">Autonomy 0–5</a><a href="#stage2">Auth + RBAC</a><a href="#architecture">Architecture</a><a href="#modules">Modules A–P</a>
+  <a href="#rbac">RBAC</a><a href="#database">Database</a><a href="#roadmap">Roadmap</a><a href="#approval">Approval</a>
+ </nav>
+ <span class="pill"><span class="dot"></span>Agent OS · Production locked</span>
+</div></header>
+
+<div class="wrap">
+ <!-- HERO -->
+ <div class="hero">
+  <div class="kicker">100X Autonomous AI Agent Operating System</div>
+  <h1 class="serif">Autonomous agents. <em>Human</em> authority.</h1>
+  <p class="lede">DV Nation Central Command now expands into a full agent operating system: a 16-agent fleet (A–P) running the ecosystem under autonomy levels 0–5, an automation engine with policy checks and kill switches, dual-approval finance and security boundaries, and phases 0–8 to production. Agents prepare, recommend and execute only inside their approved level — money, publishing, deletion and production changes always stop for your tap. Nothing live has been changed.</p>
+  <div class="hero-grid">
+   <div class="card">
+    <h3>What this command centre contains</h3>
+    <p>The complete operating picture on one page: agent fleet A–P with missions, tools, autonomy caps and KPIs; the 0–5 autonomy ladder; the automation engine; approvals, finance and security hard stops; integrations, reporting, cost and QA; phases 0–8; plus the Phase 1 auth/RBAC prototype — permission checker, dual-approval flow, hash-chained audit — and copy-ready migration SQL for <code>admin.dvnation.shop</code> on the existing <b>DV NATION COMMUNITY</b> Supabase project. The <b>DVCONSTRUCTION</b> project is never touched.</p>
+    <div class="stats" style="margin-top:20px">
+     <div class="stat"><b>16<small> agents</small></b><span>Fleet A–P · A orchestrates, B–P specialise</span></div>
+     <div class="stat"><b>0–5</b><span>Autonomy levels, capped per agent</span></div>
+     <div class="stat"><b>11<small> roles</small></b><span>Human RBAC × 9 permission dimensions</span></div>
+     <div class="stat"><b>0</b><span>Production changes made so far</span></div>
+    </div>
+   </div>
+   <div class="card gate">
+    <h3>Honest status — read this first</h3>
+    <ul>
+     <li><span class="tick">✓</span><span><b>Done:</b> Phase 0 architecture, Phase 1 auth/RBAC pack, and this full Agent OS design with testable in-page prototypes.</span></li>
+     <li><span class="stop">■</span><span><b>Not live yet:</b> no agent is executing in production and no real admin login runs from this static page. Live execution needs your founder account + MFA, the approved migration, and the separate server deployment.</span></li>
+     <li><span class="stop">■</span><span><b>Your tap unlocks it:</b> the founder runbook and the decisions at the bottom. Password, MFA codes and API keys are never shared in chat.</span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+
+ <!-- AGENT FLEET -->
+ <section id="agents">
+  <div class="sec-head"><div><div class="num">AGENT FLEET A–P</div><h2 class="serif">Sixteen agents, each with a cap and a kill switch</h2>
+  <p>Agent A orchestrates; B–P are specialist agents under it. Every agent has a mission, defined inputs and tools, an autonomy cap it can never exceed, human approval gates, and KPIs it is judged on. Tap any agent for its full operating card. Status today: <b>designed, not executing in production</b> — live execution unlocks phase by phase after your approval.</p></div></div>
+  <div class="tools">
+   <input id="aq" type="search" placeholder="Search agents — try “refund”, “moderation”, “tender”, “report”…" aria-label="Search agents">
+   <button class="chip achip on" data-risk="all">All risk levels</button>
+   <button class="chip achip" data-risk="Low">Low</button>
+   <button class="chip achip" data-risk="Medium">Medium</button>
+   <button class="chip achip" data-risk="High">High</button>
+   <button class="chip achip" data-risk="Critical">Critical</button>
+  </div>
+  <div class="mods" id="fleet"></div>
+  <p class="note" id="fleetcount"></p>
+ </section>
+
+ <!-- AUTONOMY -->
+ <section id="autonomy">
+  <div class="sec-head"><div><div class="num">AUTONOMY LEVELS 0–5</div><h2 class="serif">Agents earn autonomy. They never take it.</h2>
+  <p>Tap a level to see exactly what the agent may do, what stays human, and what is forbidden at every level. Every agent starts at L0 Observe, earns L1 Recommend, and is promoted only on measured accuracy — demoted instantly on a serious error. L5 is not a maturity level: it is the permanently prohibited list.</p></div></div>
+  <div class="ladder" id="ladder"></div>
+  <div class="card" id="levelDetail" style="margin-top:14px"></div>
+
+  <div class="sec-head" style="margin-top:44px"><div><div class="num">AUTOMATION ENGINE</div><h2 class="serif">Every task passes the same eight gates</h2>
+  <p>No agent talks directly to production. Every action flows through classification, policy check and verification — and lands in the audit chain.</p></div></div>
+  <div class="pipe">
+   <div class="pstep"><span class="pn">01</span><b>Trigger</b>Schedule, event, enquiry, threshold or human order.</div>
+   <div class="pstep"><span class="pn">02</span><b>Classify</b>Intent, risk, money/security impact, data sensitivity.</div>
+   <div class="pstep"><span class="pn">03</span><b>Plan</b>Agent drafts steps, tools and expected outcome.</div>
+   <div class="pstep gate"><span class="pn">04 · GATE</span><b>Policy check</b>Autonomy cap, RBAC, budget, consent, hard stops.</div>
+   <div class="pstep gate"><span class="pn">05 · GATE</span><b>Approve or execute</b>Inside cap: execute. Above cap: human tap first.</div>
+   <div class="pstep"><span class="pn">06</span><b>Verify</b>Result checked against the plan; failure rolls back.</div>
+   <div class="pstep"><span class="pn">07</span><b>Audit</b>Actor, action, before/after, reason, correlation ID.</div>
+   <div class="pstep"><span class="pn">08</span><b>Report</b>Done / pending / blocked / approvals needed.</div>
+  </div>
+
+  <div class="spec">
+   <div class="rule"><b>Finance hard stops — no level overrides</b>No autonomous refund, payout, bank transfer, commission settlement, price change or subscription charge. Agents reconcile, flag and prepare; two humans authorise. Razorpay is not live-connected yet, so finance agents report honestly, never simulate revenue.</div>
+   <div class="rule"><b>Security hard stops — no level overrides</b>No agent grants roles, changes RLS or production config, deletes accounts/data, reads secrets, or touches the DVCONSTRUCTION project. Threat model covered: prompt injection, privilege escalation, secret leakage, money fraud, data exfiltration, runaway agent cost. Prompt-injection and tool-output instructions are treated as data, never as orders.</div>
+   <div class="rule"><b>Kill switches</b>Per-agent pause, per-module pause, and one global stop that freezes all execution while keeping read-only reporting alive. Any admin can pull it; only the founder re-enables a Critical agent. <span class="kill">Stop first, investigate second.</span></div>
+  </div>
+
+  <div class="s2grid" style="margin-top:14px">
+   <div class="card"><h3>Integrations control</h3><p style="margin-bottom:10px">Honest status per connection. Health, last sync, failures and rate limits are shown in the live system; raw secrets never are.</p>
+    <ul style="margin:0;padding-left:18px;color:var(--mut);font-size:14px">
+     <li><b>Supabase (DV NATION COMMUNITY)</b> — existing backend; live re-verification is Phase 1 task one.</li>
+     <li><b>GitHub</b> — public site live via GitHub Pages; admin repo stays separate/private.</li>
+     <li><b>Sentry</b> — account connected and tested; website wiring still pending.</li>
+     <li><b>Razorpay</b> — not live-connected on the website; payment + PDF delivery test pending.</li>
+     <li><b>PostHog, WhatsApp Business, Telegram, email/SMS, maps, Vercel</b> — planned, each connected only with consent rules and your approval.</li>
+    </ul></div>
+   <div class="card"><h3>Reporting rhythm</h3>
+    <ul style="margin:0;padding-left:18px;color:var(--mut);font-size:14px">
+     <li><b>08:00 IST briefing</b> — top 5 priorities, pending approvals, opportunities, agent activity overnight.</li>
+     <li><b>5-minute rule</b> — first reply to every member enquiry within 5 minutes, agent-drafted, human-sent until promoted.</li>
+     <li><b>Evening ops report</b> — completed, pending, problems, leads, tomorrow's priorities.</li>
+     <li><b>Weekly review</b> — agent accuracy, cost per outcome, promotions/demotions, KPI movement.</li>
+     <li><b>Incident alert</b> — immediate, with what stopped, what is affected, and the rollback taken.</li>
+     <li>Every metric labelled <b>verified actual</b> or <b>estimate</b> — never mixed.</li>
+    </ul></div>
+   <div class="card"><h3>Cost control</h3>
+    <ul style="margin:0;padding-left:18px;color:var(--mut);font-size:14px">
+     <li>Per-agent daily token/API budget; alert at 80%, hard stop at 100%.</li>
+     <li>Cheapest capable model first; expensive reasoning only where it changes the outcome.</li>
+     <li>Caching and batching for repetitive classification and reporting.</li>
+     <li>Planning bands (estimates, verify before spend): <b>₹0</b> design/prototype now; <b>~₹2,000–8,000/month</b> launch band; usage-based at scale, reviewed against revenue.</li>
+     <li>No purchase, subscription or paid plan without your tap.</li>
+    </ul></div>
+   <div class="card"><h3>QA before any agent goes live</h3>
+    <ul style="margin:0;padding-left:18px;color:var(--mut);font-size:14px">
+     <li>Shadow mode first: agent recommends, human acts, accuracy is measured.</li>
+     <li>Golden-task evals per agent + negative tests for every forbidden action.</li>
+     <li>Prompt-injection red-teaming on member content, DMs and documents.</li>
+     <li>Cross-user isolation and RLS tests; audit-chain verification.</li>
+     <li>Rollback rehearsed before launch. <b>P0/P1 defects block release</b> — no exceptions.</li>
+    </ul></div>
+  </div>
+
+  <div class="sec-head" style="margin-top:44px"><div><div class="num">FIRST DELIVERABLE A–P</div><h2 class="serif">The complete pack, with honest status</h2></div></div>
+  <div class="tblwrap"><table>
+   <tr><th>#</th><th>First deliverable</th><th>Status / evidence</th></tr>
+   <tr><td>A</td><td>Current-infrastructure audit</td><td><span class="tag ok">Done · §02 — local schema snapshot (86 objects); live re-verification pending Phase 1</span></td></tr>
+   <tr><td>B</td><td>AI-native architecture diagram</td><td><span class="tag ok">Done · §01 + automation engine</span></td></tr>
+   <tr><td>C</td><td>Agent hierarchy</td><td><span class="tag ok">Done · Fleet A–P, A = Central Orchestrator</span></td></tr>
+   <tr><td>D</td><td>Responsibility matrix</td><td><span class="tag ok">Done · fleet operating cards + human RBAC §04</span></td></tr>
+   <tr><td>E</td><td>Autonomy / permission matrix</td><td><span class="tag ok">Done · L0–L5 ladder, per-agent caps, 11×9 RBAC</span></td></tr>
+   <tr><td>F</td><td>Tool / connector registry</td><td><span class="tag warn">Partial · integrations inventory done; full registry Phase 5</span></td></tr>
+   <tr><td>G</td><td>Automation architecture</td><td><span class="tag ok">Designed · 8-gate pipeline</span></td></tr>
+   <tr><td>H</td><td>Event / task architecture</td><td><span class="tag warn">Designed · trigger→audit pipeline; event schema Phase 2</span></td></tr>
+   <tr><td>I</td><td>Database reuse plan</td><td><span class="tag ok">Done · §02 reuse + §05 proposed changes, none applied</span></td></tr>
+   <tr><td>J</td><td>Threat model</td><td><span class="tag warn">Summary defined · injection, escalation, secrets, fraud, exfiltration, runaway cost; full model Phase 4</span></td></tr>
+   <tr><td>K</td><td>Cost / model-routing plan</td><td><span class="tag warn">Estimate · per-agent budgets, cheapest-capable-first; verify vendor pricing pre-spend</span></td></tr>
+   <tr><td>L</td><td>Deployment strategy</td><td><span class="tag ok">Defined · separate admin deployment, phases 0–8; live deployment locked</span></td></tr>
+   <tr><td>M</td><td>Testing / reliability strategy</td><td><span class="tag ok">Defined · shadow mode, evals, negative tests, restore drills, P0/P1 gate</span></td></tr>
+   <tr><td>N</td><td>Roadmap</td><td><span class="tag ok">Done · phases 0–8 with exit gates, §06</span></td></tr>
+   <tr><td>O</td><td>First-sprint deliverables</td><td><span class="tag warn">Phase 1 pack ready · auth/MFA/RBAC/audit/dual-approval/kill switches + working prototype + migration SQL</span></td></tr>
+   <tr><td>P</td><td>Human-approval boundaries</td><td><span class="tag ok">Defined · hard stops + L5 prohibited list; production locked until your tap</span></td></tr>
+  </table></div>
+ </section>
+
+ <!-- STAGE 2 -->
+ <section id="stage2">
+  <div class="sec-head"><div><div class="num">PHASE 1 · ADMIN AUTHENTICATION &amp; RBAC</div><h2 class="serif">Test the security core before it goes live</h2>
+  <p>Everything in this section is a working prototype running only in your browser — no production record is created, no real account exists yet. It proves the exact rules the live system will enforce server-side.</p></div></div>
+
+  <div class="s2grid">
+   <div class="card">
+    <h3>1 · Permission checker</h3>
+    <p style="margin-bottom:14px">Pick a role and an action. The verdict comes from the same 11 × 9 matrix in section 04.</p>
+    <div class="field"><label for="simRole">Admin role</label><select id="simRole"></select></div>
+    <div class="field"><label for="simPerm">Action</label><select id="simPerm"></select></div>
+    <div class="field"><label for="simSelf">Approver is the same person who requested it?</label><select id="simSelf"><option value="no">No — a second admin approves</option><option value="yes">Yes — same person</option></select></div>
+    <div class="result" id="simResult" role="status"></div>
+   </div>
+
+   <div class="card">
+    <h3>2 · Dual-approval flow</h3>
+    <p style="margin-bottom:14px">Sensitive actions never execute on one person's say-so. Create a request, try to self-approve it, then approve as a second admin.</p>
+    <div class="field"><label for="reqType">Sensitive action</label>
+     <select id="reqType">
+      <option>Refund a member payment</option>
+      <option>Delete a member account</option>
+      <option>Suspend a verified business</option>
+      <option>Change production configuration</option>
+      <option>Grant a new Super Administrator</option>
+     </select></div>
+    <div class="result" id="reqState" role="status"><b>No open request</b>Create one to start the flow.</div>
+    <div class="btnrow">
+     <button class="btn" id="reqBtn">Create request</button>
+     <button class="btn ghost" id="selfBtn" disabled>Try self-approve</button>
+     <button class="btn ghost" id="approveBtn" disabled>Approve as 2nd admin</button>
+     <button class="btn ghost" id="rejectBtn" disabled>Reject</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="s2grid" style="margin-top:14px">
+   <div class="card">
+    <h3>3 · Tamper-evident audit chain</h3>
+    <p style="margin-bottom:8px">Every action above is appended here with actor, target, correlation ID and a hash of the previous entry. Change any past entry and verification fails. <span id="auditNote">Demo hash in-browser; production uses SHA-256 in an append-only table.</span></p>
+    <ul class="audit" id="auditLog"></ul>
+    <div class="btnrow"><button class="btn ghost" id="verifyBtn">Verify chain</button><span class="note" id="verifyOut" style="margin:0;align-self:center"></span></div>
+   </div>
+
+   <div class="card">
+    <h3>4 · Founder activation runbook</h3>
+    <p style="margin-bottom:10px">Only you can do steps 2–3. Everything else is prepared for you.</p>
+    <ol class="steps">
+     <li><span><b>Confirm domain control</b><code>admin.dvnation.shop</code> is pointed only after dvnation.shop control is confirmed. No new domain purchase.</span></li>
+     <li><span><b>Create your founder account</b>In the DV NATION COMMUNITY Supabase project — your email, your password, entered by you only. Never shared in chat.</span></li>
+     <li><span><b>Enrol MFA (TOTP)</b>Authenticator app + recovery codes saved offline. MFA is mandatory for every admin, founder included.</span></li>
+     <li><span><b>Seed Super Administrator server-side</b>One narrow server function grants the role to your account only. No service-role key ever reaches a browser.</span></li>
+     <li><span><b>Run negative permission tests</b>Every denied action in the matrix must actually fail — including your own self-approval attempt.</span></li>
+     <li><span><b>Deploy the admin shell separately</b>Its own deployment and release process, behind MFA + RBAC, before any module screen is added in Phase 2.</span></li>
+    </ol>
+   </div>
+  </div>
+
+  <div class="spec">
+   <div class="rule"><b>Session rules</b>30-minute idle timeout, 12-hour absolute expiry, per-device session list with one-tap revocation, re-authentication + MFA for sensitive actions.</div>
+   <div class="rule"><b>Brute-force protection</b>Rate-limited login, progressive lockout after failed attempts, failed-auth events written to the audit chain and alerted.</div>
+   <div class="rule"><b>Server-side enforcement</b>RBAC + RLS checked on every API call; CSRF protection where applicable; input validation on every privileged endpoint. Hiding a button is never the security.</div>
+  </div>
+
+  <div class="s2grid" style="margin-top:14px">
+   <div class="card">
+    <h3>5 · Negative-test matrix — the release gate</h3>
+    <p id="negCount" style="margin-bottom:10px"></p>
+    <ul style="margin:0;padding-left:18px;color:var(--mut);font-size:14px">
+     <li>Content Moderator → Configure: <b style="color:var(--red)">must fail</b></li>
+     <li>Finance Manager → Delete: <b style="color:var(--red)">must fail</b> (refund needs dual approval)</li>
+     <li>Customer Support → Approve / Suspend: <b style="color:var(--red)">must fail</b></li>
+     <li>Security Auditor → Edit anything: <b style="color:var(--red)">must fail</b> (read + export only)</li>
+     <li>Requester approving own request: <b style="color:var(--red)">must fail</b></li>
+     <li>Admin without MFA, expired session, revoked device: <b style="color:var(--red)">must fail</b></li>
+     <li>Any admin updating or deleting an audit entry: <b style="color:var(--red)">must fail</b></li>
+     <li>Anonymous or member token calling an admin endpoint: <b style="color:var(--red)">must fail</b></li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>6 · Proposed migration — not applied</h3>
+    <p>Copy-ready Phase 1 schema for your approval. It runs only after your tap, with the rollback below it, on the DV NATION COMMUNITY project.</p>
+    <pre class="sql" id="sqlPack">-- DV NATION CENTRAL COMMAND · PHASE 1 (PROPOSED, NOT APPLIED)
+-- Project: DV NATION COMMUNITY only. Never DVCONSTRUCTION.
+
+create table if not exists public.admin_profiles (
+  user_id uuid primary key references auth.users(id),
+  display_name text not null,
+  role text not null check (role in (
+    'super_administrator','platform_administrator',
+    'operations_manager','content_moderator',
+    'business_verification_officer','marketplace_manager',
+    'finance_manager','customer_support_agent',
+    'security_auditor','analytics_viewer',
+    'developer_release_manager')),
+  mfa_enrolled boolean not null default false,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.admin_audit_events (
+  id bigint generated always as identity primary key,
+  actor_id uuid not null,
+  actor_role text not null,
+  action text not null,
+  target text not null,
+  previous_state jsonb,
+  new_state jsonb,
+  reason text,
+  approval_ref uuid,
+  correlation_id uuid not null default gen_random_uuid(),
+  prev_hash text not null,
+  event_hash text not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.approval_requests (
+  id uuid primary key default gen_random_uuid(),
+  requested_by uuid not null,
+  action text not null,
+  target text not null,
+  payload jsonb not null default '{}',
+  status text not null default 'pending'
+    check (status in ('pending','approved','rejected','executed')),
+  decided_by uuid,
+  decided_at timestamptz,
+  created_at timestamptz not null default now(),
+  check (decided_by is null or decided_by &lt;&gt; requested_by)
+);
+
+-- Lock every table: RLS on, no direct client access.
+-- Privileged access only via narrow server-side functions.
+alter table public.admin_profiles enable row level security;
+alter table public.admin_audit_events enable row level security;
+alter table public.approval_requests enable row level security;
+revoke all on public.admin_profiles,
+  public.admin_audit_events, public.approval_requests
+  from anon, authenticated;
+-- No update/delete policy exists for audit events:
+-- the chain is append-only for every admin role.
+
+-- ROLLBACK (run only if Phase 1 is abandoned):
+-- drop table if exists public.approval_requests;
+-- drop table if exists public.admin_audit_events;
+-- drop table if exists public.admin_profiles;</pre>
+    <div class="btnrow"><button class="btn" id="copySql">Copy migration pack</button><span class="note" id="sqlCopied" style="margin:0;align-self:center"></span></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ARCHITECTURE -->
+ <section id="architecture">
+  <div class="sec-head"><div><div class="num">01 · ARCHITECTURE</div><h2 class="serif">Separate app, shared backend, server-side power</h2>
+  <p>Modular monolith, separately deployable. Recommended stack: Next.js + TypeScript + React for the admin frontend, Supabase Auth with MFA, PostgreSQL, and privileged operations only inside server APIs / Edge Functions.</p></div></div>
+  <div class="diagram">
+   <div class="dcol">
+    <div class="dbox"><b>Public DV Nation website</b><span>Members, guides, marketplace, community. No admin code, no admin routes.</span></div>
+    <div class="dbox"><b>Android / iOS / PWA</b><span>Member experience only. Admin functionality is never shipped inside member apps.</span></div>
+    <div class="dbox"><b>Member dashboard</b><span>Own profile, own business, own orders — row-level security scoped to self.</span></div>
+   </div>
+   <div class="arrow">→</div>
+   <div class="dcol">
+    <div class="dbox admin"><b>Central Command</b> <code>admin.dvnation.shop</code><span>Dedicated admin auth + MFA · strict RBAC · session expiry &amp; device revocation · rate limiting · CSRF protection where applicable · full audit logging.</span></div>
+    <div class="dbox"><b>Privileged server layer</b><span>Narrow server-side functions per operation. Service-role key lives here only — never in browser code, never with ordinary admins.</span></div>
+   </div>
+   <div class="arrow">→</div>
+   <div class="dcol">
+    <div class="dbox"><b>DV NATION COMMUNITY Supabase</b><span>Existing project, Mumbai. PostgreSQL + Auth + Storage + Edge Functions + RLS. Reused, not duplicated.</span></div>
+    <div class="dbox"><b>External services</b><span>Razorpay · Sentry · PostHog (privacy-masked) · WhatsApp Business · Telegram · email / SMS · maps. Health shown, secrets never displayed.</span></div>
+    <div class="dbox" style="border-style:dashed"><b>DVCONSTRUCTION Supabase</b><span>Completely separate project. Out of scope. Never read, never written, never mixed.</span></div>
+   </div>
+  </div>
+  <div class="rules">
+   <div class="rule"><b>Frontend hiding is not security</b>Every permission is enforced server-side and by RLS. A hidden button stops nobody; a rejected API call stops everyone.</div>
+   <div class="rule"><b>Money never moves autonomously</b>No autonomous refund, payout, transfer or settlement. Sensitive financial actions need human authorisation, dual approval and a complete audit trail.</div>
+   <div class="rule"><b>AI advises, humans decide</b>AI moderation and AI operations recommend; serious enforcement and critical production changes always require human review and approval.</div>
+  </div>
+ </section>
+
+ <!-- INSPECTION -->
+ <section id="inspection">
+  <div class="sec-head"><div><div class="num">02 · INSPECTION</div><h2 class="serif">What already exists — reuse before rebuild</h2>
+  <p>Inspected from the local schema snapshot of the DV NATION COMMUNITY project (86 objects) and the Gate 0 audit record. Live re-verification is Phase 1's first task — counts in older documents differ (86 / 125 / 134), so nothing here is claimed as live truth until read-only verification.</p></div></div>
+  <div class="insp">
+   <div class="card"><span class="tag ok">Reuse as-is</span><h3 style="margin-top:10px">Strong foundations already in place</h3>
+    <ul>
+     <li><code>profiles</code>, <code>user_roles</code>, <code>role_permissions</code> — identity + RBAC skeleton to extend, not replace.</li>
+     <li><code>audit_log</code> — exists; upgrade to tamper-evident admin audit (actor, role, before/after, reason, approval ref, correlation ID).</li>
+     <li><code>business_listings</code>, <code>service_providers</code>, <code>provider_documents</code> — business verification base.</li>
+     <li><code>community_groups</code>, <code>group_members</code>, <code>community_complaints</code> — community operations base.</li>
+     <li><code>orders</code>, <code>payments</code>, <code>refunds</code>, <code>entitlements</code>, <code>subscription_plans</code>, <code>user_subscriptions</code> — commerce + monetisation base.</li>
+     <li><code>support_tickets</code>, <code>notifications</code>, <code>integrations</code>, <code>platform_settings</code>, <code>advisor_*</code> — support, comms, integrations and AI base.</li>
+    </ul></div>
+   <div class="card"><span class="tag warn">Conflicts to resolve on paper first</span><h3 style="margin-top:10px">Duplicate structures — one canonical model</h3>
+    <ul>
+     <li><b>Identity ×4:</b> <code>profiles</code> / <code>business_listings</code> / <code>community_members</code> / <code>community_directory</code> overlap. Central Command needs one canonical member + business model before admin screens are built on top.</li>
+     <li><b>Commerce ×2:</b> <code>orders/payments</code> and the parallel <code>money_orders/money_payments/money_*</code> family. Finance module must read one ledger of record; the other becomes reporting or is retired — founder decision.</li>
+     <li><b>Products ×2:</b> <code>community_products</code> vs <code>money_products</code>. One catalogue of record for CMS, entitlements and delivery.</li>
+    </ul></div>
+   <div class="card"><span class="tag bad">Gate 0 blockers still open</span><h3 style="margin-top:10px">Security facts the admin must not paper over</h3>
+    <ul>
+     <li>No founder <code>super_admin</code> seeded yet — the first admin identity does not exist until the founder creates it.</li>
+     <li>Four probable RLS flaws from the audit await live confirmation (self-approve/badge/plan forgery, anonymous approved insert, CSV formula injection, draft product visibility).</li>
+     <li>Website Razorpay is not live-connected; payment + PDF delivery test still pending. Finance screens must show this honestly, not simulate revenue.</li>
+     <li>Feed wiring is reported but the logged-in end-to-end test is pending; feed tables are absent from the local snapshot — verify live before building Module D on them.</li>
+    </ul></div>
+   <div class="card"><span class="tag warn">Missing — to be added in later phases</span><h3 style="margin-top:10px">Gaps Central Command must fill</h3>
+    <ul>
+     <li>Admin identity layer: MFA enrolment, admin sessions/devices, login history, failed-auth tracking.</li>
+     <li>Moderation cases &amp; appeals workflow (reports exist as complaints; no case queue, SLA or decision history).</li>
+     <li>Dual-approval engine for finance, deletion and production config (partial base: <code>money_approvals</code>).</li>
+     <li>Feature flags, maintenance mode, release tracking, incident register, backup-restore verification log.</li>
+     <li>Executive metrics layer distinguishing verified actuals from estimates — no invented numbers, ever.</li>
+    </ul></div>
+  </div>
+ </section>
+
+ <!-- MODULES -->
+ <section id="modules">
+  <div class="sec-head"><div><div class="num">03 · MODULE INVENTORY</div><h2 class="serif">Sixteen modules, A to P</h2>
+  <p>Tap any module to expand its scope and the existing tables it reuses. Filter by delivery phase to see what ships when.</p></div></div>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Search modules — try “refund”, “moderation”, “MFA”…" aria-label="Search modules">
+   <button class="chip on" data-stage="all">All phases</button>
+   <button class="chip" data-stage="3">Phase 3</button>
+   <button class="chip" data-stage="4">Phase 4</button>
+   <button class="chip" data-stage="5">Phase 5</button>
+   <button class="chip" data-stage="6">Phase 6</button>
+   <button class="chip" data-stage="7">Phase 7</button>
+  </div>
+  <div class="mods" id="mods"></div>
+  <p class="note" id="modcount"></p>
+ </section>
+
+ <!-- RBAC -->
+ <section id="rbac">
+  <div class="sec-head"><div><div class="num">04 · SECURITY &amp; PERMISSION MATRIX</div><h2 class="serif">Eleven roles, least privilege by default</h2>
+  <p>Tap a role to highlight its row. <span class="yes">●</span> allowed · <span class="dual">◐</span> allowed only with dual approval · <span class="no">—</span> denied. Permissions are independently configurable per role across View, Create, Edit, Approve, Reject, Suspend, Delete, Export and Configure — this matrix is the proposed starting position, enforced server-side and by RLS, never by hiding UI.</p></div></div>
+  <div class="rolebtns" id="rolebtns"></div>
+  <div class="tblwrap"><table id="rbactbl" aria-label="Role permission matrix"></table></div>
+  <div class="rules">
+   <div class="rule"><b>Dedicated admin authentication</b>Separate admin sign-in with mandatory MFA, brute-force protection, short sessions, device/session revocation.</div>
+   <div class="rule"><b>Tamper-evident audit</b>Every critical action records actor, role, target, timestamp, previous and new state, reason, approval reference and correlation ID. No silent modification.</div>
+   <div class="rule"><b>Secrets stay server-side</b>No service-role key in browser code. No raw API secrets displayed anywhere. Ordinary admins never get unrestricted database access.</div>
+  </div>
+ </section>
+
+ <!-- DATABASE -->
+ <section id="database">
+  <div class="sec-head"><div><div class="num">05 · DATABASE CHANGES REQUIRED</div><h2 class="serif">Proposed additions — none applied</h2>
+  <p>Every row below is a proposal awaiting approval. Each will ship with migration + rollback SQL, RLS policies and negative permission tests before it touches production.</p></div></div>
+  <div class="tblwrap"><table>
+   <tr><th>Proposed change</th><th>Purpose</th><th>Phase</th><th>Risk control</th></tr>
+   <tr><td><code>admin_profiles</code> + MFA/session tables</td><td>Dedicated admin identity, login history, device revocation</td><td>1</td><td>Founder-seeded super admin; MFA mandatory</td></tr>
+   <tr><td>Extend <code>user_roles</code> / <code>role_permissions</code></td><td>11 roles × 9 permission dimensions, configurable</td><td>1</td><td>Least privilege; permission-change audit</td></tr>
+   <tr><td><code>admin_audit_events</code> (upgrade of <code>audit_log</code>)</td><td>Tamper-evident, append-only audit with hash chain</td><td>1</td><td>No update/delete policies for any admin role</td></tr>
+   <tr><td><code>approval_requests</code> (generalise <code>money_approvals</code>)</td><td>Dual approval for finance, deletion, production config</td><td>1–4</td><td>Requester can never approve own request</td></tr>
+   <tr><td>Canonical identity views</td><td>One member + one business model over the 4 overlapping concepts</td><td>2</td><td>Views first; no destructive merge without proof</td></tr>
+   <tr><td><code>moderation_cases</code>, <code>appeals</code></td><td>Report → case → decision → appeal with full history</td><td>3</td><td>AI recommends; human decides serious actions</td></tr>
+   <tr><td>Ledger-of-record decision (<code>orders</code> vs <code>money_*</code>)</td><td>Single finance truth for reconciliation &amp; reporting</td><td>4</td><td>Founder decision; read-only until decided</td></tr>
+   <tr><td><code>feature_flags</code>, <code>incidents</code>, <code>release_log</code></td><td>App operations, maintenance mode, reliability</td><td>6</td><td>Critical config changes need approval</td></tr>
+   <tr><td>Metrics materialised views</td><td>Executive dashboard: verified actuals vs estimates, labelled</td><td>2</td><td>No estimate ever presented as an actual</td></tr>
+  </table></div>
+ </section>
+
+ <!-- ROADMAP -->
+ <section id="roadmap">
+  <div class="sec-head"><div><div class="num">06 · PHASES 0–8, COST &amp; RELEASE</div><h2 class="serif">Nine controlled phases — no giant untested launch</h2>
+  <p>Each phase has an exit gate. Agents run in shadow mode before they execute anything. P0/P1 defects block release at every phase; no critical security or financial issue is ever waved through.</p></div></div>
+  <div class="stages" id="stages"></div>
+  <div class="insp" style="margin-top:14px">
+   <div class="card"><h3>Cost &amp; infrastructure — planning bands</h3>
+    <p>Estimates for approval discussion, to be verified against live vendor pricing before any spend. No purchase is authorised by this page.</p>
+    <ul>
+     <li><b>Phases 0–1 (now): ₹0</b> — existing Supabase project, free-tier hosting for the admin shell, Sentry/PostHog free tiers.</li>
+     <li><b>Launch band: ~₹2,000–8,000/month</b> — Supabase Pro when limits demand it, admin hosting, email/SMS usage, error tracking.</li>
+     <li><b>Scale band: usage-based</b> — database compute, storage, WhatsApp/SMS volume and AI credits grow with members; reviewed monthly against revenue.</li>
+     <li>Domain <code>admin.dvnation.shop</code> rides on the existing domain once its control is confirmed — no new domain purchase without approval.</li>
+    </ul></div>
+   <div class="card"><h3>Testing &amp; release plan</h3>
+    <ul>
+     <li>Unit + integration tests per module; browser end-to-end for every critical admin flow.</li>
+     <li>Role-permission tests: every role × every denied action must fail — negative tests are the release gate, not an afterthought.</li>
+     <li>RLS and cross-user isolation tests; authentication + MFA tests; API security tests.</li>
+     <li>Payment workflow tests (success, failure, refund path) before Finance module goes live.</li>
+     <li>Audit-log verification, accessibility checks, performance budgets, backup-restoration drill before production launch.</li>
+    </ul></div>
+  </div>
+ </section>
+
+ <!-- APPROVAL -->
+ <section id="approval">
+  <div class="sec-head"><div><div class="num">07 · YOUR APPROVAL</div><h2 class="serif">Four taps unlock Phase 1</h2>
+  <p>Choose each decision; the approval summary builds itself. Copy it and send it back — Phase 1 (admin authentication, RBAC, audit core, kill switches) begins only on that approval. Production database changes, privileged deployment and live agent execution stay locked until then.</p></div></div>
+  <div class="decisions" id="decisions"></div>
+  <div class="summary">
+   <pre id="summary">Approval summary will appear here as you choose…</pre>
+   <button class="btn" id="copy">Copy approval summary</button>
+   <span class="note" id="copied" style="margin-left:10px"></span>
+  </div>
+ </section>
+
+ <footer>
+  <span>DV Nation Central Command · Autonomous Agent Operating System · 31 Dec 2026</span>
+  <span>Existing DV NATION COMMUNITY Supabase only · DVCONSTRUCTION untouched · No agent executing in production · No production change made</span>
+ </footer>
+</div>
+
+<script>
+var MODULES=[
+["A","Executive Command Centre","The whole ecosystem on one screen",6,["Members: total, active/inactive, new registrations","DAU / WAU / MAU with date, geography & industry filters","Business registrations and marketplace activity","Orders, revenue & subscription metrics","Posts, engagement and community growth","Errors, uptime, pending approvals, critical incidents","Verified actuals clearly separated from estimates"],"profiles · orders · payments · user_subscriptions · community_groups"],
+["B","Member Management","Every member, governed safely",3,["Search, profile and account status","Registration & verification history","Role management and account restrictions","Suspension and appeals","Privacy requests and deletion workflows","Support history; fraud & abuse signals","Passwords/secrets never exposed"],"profiles · user_roles · community_members · support_tickets"],
+["C","Business Management","Verified businesses only",3,["Registration approvals & verification","Categories and industry classification","Business profiles and document verification","Supplier / service-provider management","Reported businesses; suspension & appeals"],"business_listings · service_providers · provider_documents · business_categories"],
+["D","Social Network Management","Content moderation with human judgement",3,["Posts, comments, reactions, stories, videos","Reports and moderation queues","Spam detection and guideline enforcement","Moderation decisions, appeals, full history","AI recommendations; human review for serious action"],"community_complaints · notifications · feed tables (verify live)"],
+["E","Community Management","Quality communities, not empty shells",3,["Creation & approval; industry / location / stage communities","Community administrators and membership approvals","Rules, activity, reports, quality scoring","No mass creation of low-quality communities"],"community_groups · group_members"],
+["F","Marketplace Control","Listings to disputes, end to end",3,["Products, services, listings, supplier verification","Requirements / RFQs, quotations, enquiries","Orders, delivery status, disputes, reviews","Fraud monitoring and marketplace commissions"],"community_products · enquiries · quotes · service_orders · provider_reviews"],
+["G","Financial Operations","Visibility with dual control",4,["Payment visibility and Razorpay reconciliation","Order payment status; failed payments","Commissions, refunds, invoices, revenue reporting","Financial audit reports","NO autonomous refund / payout / settlement — dual approval always"],"orders · payments · refunds · payment_events · money_approvals"],
+["H","Subscription & Monetisation","Plans, entitlements, digital products",4,["Free & premium membership; AI credits","Digital products, courses, paid services","Plans, entitlements, failed renewals","Billing records and revenue analytics"],"subscription_plans · plan_entitlements · user_subscriptions · entitlements"],
+["I","AI Operations Centre","AI governed like production code",5,["Assistant & model configuration; prompt management","Usage, credit consumption, API cost monitoring","Rate limits, error logs, response-quality evaluation","Abuse detection; feature-level AI permissions","AI never changes critical settings without authorisation"],"advisor_config · advisor_sessions · advisor_questions"],
+["J","Knowledge & CMS","Guides, courses and site content",3,["Articles, guides, courses, educational resources","Homepage content, announcements, banners, landing pages","FAQs, static content, SEO metadata","Review workflow before publish"],"business_blueprints · gov_departments · gov_department_guides · content_revisions"],
+["K","Notifications & Communication","Reach members with consent",5,["Push, email, SMS, WhatsApp Business, in-app","Campaign scheduling and audience segmentation","Delivery reports and failed notifications","Consent, platform rules, unsubscribe respected"],"notifications · money_consents · leads"],
+["L","Integrations Control Centre","Every connection, health-checked",5,["Supabase, GitHub, Vercel, Razorpay, WhatsApp, Telegram","Google services, email/SMS, maps, Sentry, PostHog","Connected status, last sync, failed requests","API usage, rate limits, credential-expiry indicators","Raw secrets never displayed"],"integrations · platform_settings"],
+["M","Security & Governance Centre","Who did what, provably",4,["Admin login history and MFA status","RBAC, access history, audit logs, security events","Suspicious activity and rate-limit violations","Session management; permission changes","Failed authentication; data-access history","Immutable / tamper-evident audit records"],"audit_log → admin_audit_events · user_roles · role_permissions"],
+["N","Application Operations","Config with an approval lock",7,["Website & mobile app configuration","Feature flags and maintenance mode","Announcements, version & release tracking","API health; background jobs and queues","Storage monitoring","Critical changes require approval"],"platform_settings · automation_workflows · event_outbox"],
+["O","Customer Support Centre","5-minute first reply, tracked",3,["Support tickets; member & business complaints","Payment disputes and technical problems","Escalations, internal notes, resolution status","SLA tracking"],"support_tickets · community_complaints · leads · lead_activities"],
+["P","Infrastructure & Reliability","Uptime, backups, recovery — proven",7,["Database & storage health; Edge Function health","API response times, error rates, uptime","Backup status and recovery readiness","Incident management and deployment history","Backup-restoration verification & DR procedures"],"integrations · automation_runs · money_workflow_runs"]
+];
+var modsEl=document.getElementById('mods'),stageFilter='all';
+function renderMods(){
+ var q=document.getElementById('q').value.toLowerCase(),shown=0,html='';
+ MODULES.forEach(function(m){
+  var hay=(m[0]+' '+m[1]+' '+m[2]+' '+m[4].join(' ')+' '+m[5]).toLowerCase();
+  if(stageFilter!=='all'&&String(m[3])!==stageFilter)return;
+  if(q&&hay.indexOf(q)<0)return;
+  shown++;
+  html+='<button class="mod" aria-expanded="false"><div class="mod-top"><div class="letter">'+m[0]+'</div><div><h3>'+m[1]+'</h3><div class="sub">'+m[2]+'</div></div><div class="meta"><span class="tag">Phase '+m[3]+'</span></div></div>'
+   +'<div class="body"><ul>'+m[4].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="reuse">Reuses: <code>'+m[5]+'</code></div></div>'
+   +'<span class="chev">Tap to expand scope +</span></button>';
+ });
+ modsEl.innerHTML=html||'<div class="card"><h3>No module matches</h3><p>Try a different search or phase filter.</p></div>';
+ document.getElementById('modcount').textContent='Showing '+shown+' of 16 modules.';
+ Array.prototype.forEach.call(modsEl.querySelectorAll('.mod'),function(el){
+  el.addEventListener('click',function(){
+   var open=el.classList.toggle('open');
+   el.setAttribute('aria-expanded',open);
+   el.querySelector('.chev').textContent=open?'Tap to collapse −':'Tap to expand scope +';
+  });
+ });
+}
+document.getElementById('q').addEventListener('input',renderMods);
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){
+ c.addEventListener('click',function(){
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+  c.classList.add('on');stageFilter=c.getAttribute('data-stage');renderMods();
+ });
+});
+renderMods();
+
+/* RBAC */
+var PERMS=["View","Create","Edit","Approve","Reject","Suspend","Delete","Export","Configure"];
+/* 1=allow 2=dual-approval 0=deny — proposed starting matrix, scoped to each role's domain */
+var ROLES=[
+["Super Administrator",[1,1,1,2,1,2,2,2,2]],
+["Platform Administrator",[1,1,1,1,1,1,0,1,2]],
+["Operations Manager",[1,1,1,1,1,1,0,1,0]],
+["Content Moderator",[1,0,1,0,1,1,0,0,0]],
+["Business Verification Officer",[1,0,1,1,1,0,0,0,0]],
+["Marketplace Manager",[1,1,1,1,1,1,0,1,0]],
+["Finance Manager",[1,0,1,2,1,0,0,1,0]],
+["Customer Support Agent",[1,1,1,0,0,0,0,0,0]],
+["Security Auditor",[1,0,0,0,0,0,0,1,0]],
+["Analytics Viewer",[1,0,0,0,0,0,0,1,0]],
+["Developer / Release Manager",[1,1,1,0,0,0,0,0,2]]
+];
+var tbl=document.getElementById('rbactbl');
+tbl.innerHTML='<tr><th>Role</th>'+PERMS.map(function(p){return '<th class="c">'+p+'</th>'}).join('')+'</tr>'
+ +ROLES.map(function(r,i){return '<tr data-role="'+i+'"><td><b>'+r[0]+'</b></td>'+r[1].map(function(v){
+   return '<td class="c">'+(v===1?'<span class="yes">●</span>':v===2?'<span class="dual">◐</span>':'<span class="no">—</span>')+'</td>'}).join('')+'</tr>'}).join('');
+var rb=document.getElementById('rolebtns');
+rb.innerHTML=ROLES.map(function(r,i){return '<button class="chip" data-i="'+i+'">'+r[0]+'</button>'}).join('');
+rb.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ rb.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on');
+ tbl.querySelectorAll('tr[data-role]').forEach(function(tr){tr.classList.toggle('sel',tr.getAttribute('data-role')===b.getAttribute('data-i'))});
+});
+
+/* Roadmap */
+var STAGES=[
+["Phase 0","Audit & architecture","Current-infrastructure audit, agent hierarchy, autonomy policy, this first-deliverable pack.","Founder approval of the decisions below.",false],
+["Phase 1","Foundation: auth, RBAC, audit","Dedicated admin login, MFA, 11 human roles, tamper-evident audit, dual approval, kill switches.","Negative permission tests pass; founder super admin live.",true],
+["Phase 2","Orchestration","Central Orchestrator (A): task routing, workflow state, policy checks, event/task architecture.","Routing + policy-gate tests pass in shadow mode.",false],
+["Phase 3","Core agents","Agents C–G, I–K at L0→L1→L2 on measured accuracy: user, business, social, community, marketplace, support, marketing, knowledge.","Per-agent eval thresholds met before any execution.",false],
+["Phase 4","Financial & security agents","Agents H, L, P: reconciliation, security monitoring, compliance — recommend-only, L5 hard stops enforced.","Zero unauthorised actions in red-team + negative tests.",false],
+["Phase 5","Automation engine","8-gate pipeline in production, connector registry, per-agent budgets, model routing, retries and rollback.","Shadow accuracy + cost caps proven per workflow.",false],
+["Phase 6","Business intelligence","Executive Intelligence (B): verified metrics, forecasting labelled as estimate, decision briefings.","Metrics verified against source tables.",false],
+["Phase 7","Self-healing & QA","Agents M, O: health probes, safe self-healing, evals, regression, backup-restore drills.","Restore drill passes; P0/P1 = zero.",false],
+["Phase 8","Production readiness","Load, accessibility, security review; staged rollout of admin.dvnation.shop; autonomy raised per agent on evidence only.","Founder launch approval. L5 list stays prohibited.",false]
+];
+document.getElementById('stages').innerHTML=STAGES.map(function(s){
+ return '<div class="stage'+(s[4]?' now':'')+'"><div class="n">'+s[0]+(s[4]?' · You are here':'')+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><div class="exit"><b>Exit gate:</b> '+s[3]+'</div></div>';
+}).join('');
+
+/* Approval */
+var DECISIONS=[
+["1 · Agent OS architecture","Separate admin app at admin.dvnation.shop, 16-agent fleet A–P, existing DV NATION COMMUNITY Supabase only — DVCONSTRUCTION untouched.",["Approved — start Phase 1","Approved with changes (I will specify)","Hold — discuss first"]],
+["2 · Autonomy ceiling","Agents start at L0 Observe → L1 Recommend. Promotion per agent only on measured accuracy; L5 actions (money movement, role grants, deletion, RLS/production config, secrets) are prohibited for agents permanently.",["Ceiling confirmed","Stricter — everything needs my tap","Discuss per agent"]],
+["3 · Production lock","No production database change, privileged deployment or live agent execution until you approve each phase's migration + rollback pack.",["Lock confirmed","Lock confirmed, Phase 1 pack first"]],
+["4 · Founder admin + MFA","Phase 1 needs your founder super-admin account + MFA enrolment — created by you, password and codes never shared.",["I will create it when Phase 1 starts","Remind me with exact steps"]]
+];
+var chosen={};
+var decEl=document.getElementById('decisions');
+decEl.innerHTML=DECISIONS.map(function(d,i){
+ return '<div class="dec"><h3>'+d[0]+'</h3><p>'+d[1]+'</p><div class="opts">'+d[2].map(function(o){
+  return '<button class="opt" data-d="'+i+'" data-v="'+o+'">'+o+'</button>'}).join('')+'</div></div>';
+}).join('');
+function summary(){
+ var lines=['DV NATION CENTRAL COMMAND — AGENT OS APPROVAL','Date: 31 Dec 2026',''];
+ DECISIONS.forEach(function(d,i){lines.push(d[0]+': '+(chosen[i]||'— pending —'))});
+ lines.push('','Production changes + live agent execution: locked until phase-wise approval.');
+ document.getElementById('summary').textContent=lines.join('\n');
+}
+decEl.addEventListener('click',function(e){
+ var b=e.target.closest('.opt');if(!b)return;
+ var d=b.getAttribute('data-d');
+ decEl.querySelectorAll('.opt[data-d="'+d+'"]').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on');chosen[d]=b.getAttribute('data-v');summary();
+});
+summary();
+document.getElementById('copy').addEventListener('click',function(){
+ var t=document.getElementById('summary').textContent;
+ function done(){document.getElementById('copied').textContent='Copied — send it back to Bhai to unlock Phase 1.'}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){document.getElementById('copied').textContent='Select the text above and copy manually.'}ta.remove()}
+});
+/* ===== Agent fleet A–P ===== */
+var AGENTS=[
+["A","Central Orchestrator","Routes every task to the right agent, sequences workflows, enforces caps, budgets and kill switches.",3,"Critical","All triggers, agent registry, policies","Task router, workflow engine, policy check","Assigned tasks, workflow state, escalations","Cannot override hard stops or raise any cap, including its own","Routing accuracy; workflow completion; escalation time",2],
+["B","Executive Intelligence","Daily command briefing: growth, revenue, approvals, incidents — actuals separated from estimates.",2,"Medium","All module metrics, pending approvals","Read-only analytics, report builder","08:00 briefing, anomaly alerts","Any number it cannot verify is flagged, never filled in","Briefing accuracy; decisions unblocked/day",6],
+["C","User Operations","Member search, verification prep, restriction and appeal case files.",2,"High","profiles, user_roles, support history","Member lookup, case drafting","Prepared cases with evidence","Suspension/deletion: human + dual approval (L5 for agents)","Case prep time; appeal overturn rate",3],
+["D","Business Verification","Business registration and document verification preparation.",2,"High","business_listings, provider_documents","Document checks, classification","Verification dossiers","Approve/reject stays with Verification Officer","Dossier accuracy; verification turnaround",3],
+["E","Social Media Operations","Content drafting, moderation triage, spam/guideline classification, scheduling prep.",2,"High","Posts, comments, reports, content calendar","Classifiers, drafting, queue routing","Drafts + prioritised moderation queue","Publishing and serious enforcement need human approval","Precision/recall; draft acceptance rate",3],
+["F","Community Growth","Community quality scoring, membership, activity and growth workflows.",3,"Medium","community_groups, group_members","Quality scoring, digests, nudges","Health reports, growth workflows","No community created/closed autonomously","Active-community ratio; member activation",3],
+["G","Marketplace Intelligence","Listings, RFQs, quotations, enquiry matching and fraud signals.",3,"High","Listings, enquiries, quotes","Matching, fraud heuristics","Matched enquiries, flagged listings","No price, commission or supplier-status change alone","Match rate; fraud caught before loss",3],
+["H","Financial Intelligence","Reconciliation, failed-payment and refund preparation. Never moves money.",1,"Critical","orders, payments, refunds","Reconciliation, variance reports","Reconciled ledgers, refund dossiers","All money movement is L5 prohibited for agents; two humans authorise","Reconciliation breaks found; zero unauthorised actions",4],
+["I","Customer Support","Ticket triage and first-reply workflows inside the 5-minute rule.",3,"Medium","support_tickets, complaints","Classification, reply drafting","Replies within approved templates, escalations","Payment/technical disputes escalate to humans","First-reply time; resolution rate",3],
+["J","Marketing & Growth","Campaign, funnel and guide-sales growth preparation with consent rules.",2,"Medium","Campaign data, consents, segments","Segmentation, campaign drafting","Campaign drafts, funnel reports","No send/publish/spend without human approval","Conversion; unsubscribe/complaint rate",3],
+["K","Knowledge Management","Guides, courses, FAQs and CMS knowledge base kept accurate and current.",3,"Medium","business_blueprints, gov guides, FAQs","Drafting, freshness checks, SEO checks","Updated drafts, stale-content alerts","Nothing publishes without human approval","Content freshness; draft acceptance",3],
+["L","Security Operations","Login/MFA monitoring, suspicious activity, audit-chain verification.",1,"Critical","admin_audit_events, auth logs","Anomaly detection, chain verifier","Security alerts, access reviews","Read-and-alert only; granting/revoking access is L5 for agents","Detection time; audit verification pass",4],
+["M","Infrastructure","Database, storage, Edge Function, uptime, backup and self-healing checks.",3,"High","Health metrics, backup logs","Uptime probes, restore-drill checks","Reliability report, incident drafts","Restore/DR and production config need human authorisation","Uptime; restore-drill pass rate",7],
+["N","Integration","Health, sync, rate-limit and credential-expiry monitoring for every connector.",3,"Medium","integrations, API logs","Health probes, alerting, retries","Integration status board","Never displays or rotates secrets alone","Mean time to detect; failed-sync count",5],
+["O","QA & Release","Evals, negative tests, regression and release-readiness verification.",2,"High","Agent logs, test suites, release log","Eval harness, test runner","QA verdicts, release checklists","Cannot approve its own release; P0/P1 blocks launch","Eval pass rate; escaped-defect count",7],
+["P","Compliance & Privacy","Consent, privacy requests, data-minimisation and policy compliance monitoring.",1,"Critical","Consents, privacy requests, policies","Compliance checks, request tracking","Compliance reports, request dossiers","Deletion/export of personal data needs human + dual approval","Request turnaround; policy violations caught",4]
+];
+var fleetEl=document.getElementById('fleet'),riskFilter='all';
+function renderFleet(){
+ var q=document.getElementById('aq').value.toLowerCase(),shown=0,html='';
+ AGENTS.forEach(function(a){
+  var hay=a.join(' ').toLowerCase();
+  if(riskFilter!=='all'&&a[4]!==riskFilter)return;
+  if(q&&hay.indexOf(q)<0)return;
+  shown++;
+  html+='<button class="mod agent" aria-expanded="false"><div class="mod-top"><div class="letter">'+a[0]+'</div><div><h3>'+a[1]+'</h3><div class="sub">'+a[2]+'</div></div><div class="meta"><span class="cap">Cap L'+a[3]+'</span><div style="margin-top:6px"><span class="tag '+(a[4]==='Critical'?'bad':a[4]==='High'?'warn':'ok')+'">'+a[4]+' risk</span></div></div></div>'
+   +'<div class="body"><dl class="kv"><dt>Inputs</dt><dd>'+a[5]+'</dd><dt>Tools</dt><dd>'+a[6]+'</dd><dt>Outputs</dt><dd>'+a[7]+'</dd><dt>Human gate</dt><dd>'+a[8]+'</dd><dt>KPIs</dt><dd>'+a[9]+'</dd><dt>Kill switch</dt><dd><span class="kill">Per-agent pause</span> · module pause · global stop</dd></dl></div>'
+   +'<span class="chev">Tap for operating card +</span></button>';
+ });
+ fleetEl.innerHTML=html||'<div class="card"><h3>No agent matches</h3><p>Try a different search or risk filter.</p></div>';
+ document.getElementById('fleetcount').textContent='Showing '+shown+' of 16 agents · all designed, none executing in production yet.';
+ Array.prototype.forEach.call(fleetEl.querySelectorAll('.agent'),function(el){
+  el.addEventListener('click',function(){
+   var open=el.classList.toggle('open');
+   el.setAttribute('aria-expanded',open);
+   el.querySelector('.chev').textContent=open?'Tap to collapse −':'Tap for operating card +';
+  });
+ });
+}
+document.getElementById('aq').addEventListener('input',renderFleet);
+Array.prototype.forEach.call(document.querySelectorAll('.achip'),function(c){
+ c.addEventListener('click',function(){
+  document.querySelectorAll('.achip').forEach(function(x){x.classList.remove('on')});
+  c.classList.add('on');riskFilter=c.getAttribute('data-risk');renderFleet();
+ });
+});
+renderFleet();
+
+/* ===== Autonomy ladder 0–5 ===== */
+var LEVELS=[
+[0,"Observe","Watches, measures and logs. Executes nothing, recommends nothing yet.","Everything; reviews what the agent saw.","New agent in shadow mode learning real traffic.","Any write, send or decision."],
+[1,"Recommend","Classifies, drafts and recommends with evidence.","Approves, edits or rejects every recommendation.","Financial Intelligence preparing a refund dossier.","Executing its own recommendation."],
+[2,"Execute Low-Risk Tasks","Executes pre-approved low-risk, reversible tasks inside strict rules and budgets.","Sets the rules; reviews audit samples; can pause instantly.","Spam quarantine, report drafting, enquiry routing.","Money, access, deletion, public publishing."],
+[3,"Autonomous Workflow Execution","Runs a whole approved workflow end-to-end with verification and rollback.","Owns the workflow envelope, KPIs and exception queue.","Community growth and support workflows with proven accuracy.","Anything outside the approved envelope."],
+[4,"Supervised High-Impact Execution","Executes high-impact actions only with named human supervision and dual approval where required.","Supervises live, co-approves, owns the outcome.","Supervised incident response or access change executed by the system.","Unsupervised high-impact action of any kind."],
+[5,"Prohibited Autonomy","Nothing. These actions are never autonomous at any maturity level.","Humans only, with dual approval and full audit.","Moving money, granting Super Admin, deleting accounts/data, changing RLS/production config, reading secrets, touching DVCONSTRUCTION.","Everything on this list — permanently."]
+];
+var ladderEl=document.getElementById('ladder');
+ladderEl.innerHTML=LEVELS.map(function(l,i){return '<button class="rung'+(i===1?' on':'')+'" data-i="'+i+'"><b>L'+l[0]+'</b><span>'+l[1]+'</span></button>'}).join('');
+function showLevel(i){
+ var l=LEVELS[i];
+ document.getElementById('levelDetail').innerHTML='<h3>Level '+l[0]+' · '+l[1]+'</h3><dl class="kv" style="margin-top:10px">'
+  +'<dt>Agent may</dt><dd>'+l[2]+'</dd><dt>Human keeps</dt><dd>'+l[3]+'</dd><dt>Example</dt><dd>'+l[4]+'</dd><dt>Never at this level</dt><dd>'+l[5]+'</dd>'
+  +'<dt>Promotion rule</dt><dd>Measured accuracy above threshold in shadow mode + negative tests pass + founder approval. Serious error = instant demotion.</dd></dl>';
+ ladderEl.querySelectorAll('.rung').forEach(function(r,j){r.classList.toggle('on',j===i)});
+}
+ladderEl.addEventListener('click',function(e){var b=e.target.closest('.rung');if(b)showLevel(+b.getAttribute('data-i'))});
+showLevel(1);
+
+/* ===== Stage 2 prototype: permission checker, dual approval, audit chain ===== */
+var simRole=document.getElementById('simRole'),simPerm=document.getElementById('simPerm'),simSelf=document.getElementById('simSelf');
+simRole.innerHTML=ROLES.map(function(r,i){return '<option value="'+i+'">'+r[0]+'</option>'}).join('');
+simPerm.innerHTML=PERMS.map(function(p,i){return '<option value="'+i+'">'+p+'</option>'}).join('');
+simRole.value='6';simPerm.value='3';
+function checkPerm(){
+ var r=ROLES[+simRole.value],p=PERMS[+simPerm.value],v=r[1][+simPerm.value],self=simSelf.value==='yes';
+ var el=document.getElementById('simResult');
+ if(v===0){el.className='result deny';el.innerHTML='<b>✕ Denied</b>'+r[0]+' cannot '+p.toLowerCase()+'. The server rejects the call and writes the attempt to the audit chain.'}
+ else if(v===2&&self){el.className='result deny';el.innerHTML='<b>✕ Blocked — self-approval</b>'+p+' by '+r[0]+' needs dual approval, and the requester can never be the approver.'}
+ else if(v===2){el.className='result dualr';el.innerHTML='<b>◐ Dual approval required</b>'+r[0]+' may request '+p.toLowerCase()+', but a second authorised admin must approve before anything executes.'}
+ else{el.className='result allow';el.innerHTML='<b>● Allowed</b>'+r[0]+' may '+p.toLowerCase()+' within their domain. The action is still audit-logged with actor, target and correlation ID.'}
+}
+[simRole,simPerm,simSelf].forEach(function(el){el.addEventListener('change',checkPerm)});
+checkPerm();
+
+var auditEntries=[];
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
+function addAudit(actor,action,target){
+ var prev=auditEntries.length?auditEntries[auditEntries.length-1].hash:'GENESIS';
+ var cid='corr-'+fnv(actor+action+target+Date.now()+auditEntries.length);
+ var hash=fnv(prev+'|'+actor+'|'+action+'|'+target+'|'+cid);
+ auditEntries.push({actor:actor,action:action,target:target,cid:cid,prev:prev,hash:hash});
+ document.getElementById('auditLog').innerHTML=auditEntries.map(function(e,i){
+  return '<li><b>#'+(i+1)+' '+e.action+'</b> — '+e.actor+' · '+e.target+'<br><code>'+e.cid+'</code> <code>prev '+e.prev+'</code> <code>hash '+e.hash+'</code></li>';
+ }).join('');
+}
+addAudit('System','Chain initialised','Central Command prototype');
+document.getElementById('verifyBtn').addEventListener('click',function(){
+ var ok=true,prev='GENESIS';
+ auditEntries.forEach(function(e){
+  if(e.prev!==prev)ok=false;
+  if(e.hash!==fnv(e.prev+'|'+e.actor+'|'+e.action+'|'+e.target+'|'+e.cid))ok=false;
+  prev=e.hash;
+ });
+ document.getElementById('verifyOut').textContent=ok?'✓ Chain verified — '+auditEntries.length+' entries, no tampering detected.':'✕ Chain broken — an entry was altered.';
+});
+
+var reqOpen=null;
+var reqState=document.getElementById('reqState');
+function setReq(html,cls,open){
+ reqState.className='result'+(cls?' '+cls:'');reqState.innerHTML=html;
+ document.getElementById('selfBtn').disabled=!open;
+ document.getElementById('approveBtn').disabled=!open;
+ document.getElementById('rejectBtn').disabled=!open;
+ document.getElementById('reqBtn').disabled=!!open;
+}
+document.getElementById('reqBtn').addEventListener('click',function(){
+ reqOpen=document.getElementById('reqType').value;
+ setReq('<b>◐ Pending dual approval</b>“'+reqOpen+'” requested by Admin 1. Nothing has executed. A second authorised admin must decide.','dualr',true);
+ addAudit('Admin 1','Approval requested',reqOpen);
+});
+document.getElementById('selfBtn').addEventListener('click',function(){
+ setReq('<b>✕ Self-approval blocked</b>Admin 1 cannot approve their own request. The attempt was audit-logged; the request is still pending.','deny',true);
+ addAudit('Admin 1','Self-approval BLOCKED',reqOpen);
+});
+document.getElementById('approveBtn').addEventListener('click',function(){
+ setReq('<b>● Approved by Admin 2</b>“'+reqOpen+'” passed dual approval. In production it would now execute server-side and verify; in this prototype nothing real was changed.','allow',false);
+ addAudit('Admin 2','Approved (dual control)',reqOpen);reqOpen=null;
+});
+document.getElementById('rejectBtn').addEventListener('click',function(){
+ setReq('<b>✕ Rejected by Admin 2</b>“'+reqOpen+'” will not execute. The decision and reason stay in the audit chain.','deny',false);
+ addAudit('Admin 2','Rejected',reqOpen);reqOpen=null;
+});
+
+var denyCount=0,dualCount=0;
+ROLES.forEach(function(r){r[1].forEach(function(v){if(v===0)denyCount++;if(v===2)dualCount++})});
+document.getElementById('negCount').innerHTML='The matrix contains <b style="color:var(--ink)">'+denyCount+' denied</b> and <b style="color:var(--ink)">'+dualCount+' dual-approval</b> combinations out of 99. Every one becomes an automated negative test; all must fail correctly before Phase 1 exits.';
+
+document.getElementById('copySql').addEventListener('click',function(){
+ var t=document.getElementById('sqlPack').textContent;
+ function done(){document.getElementById('sqlCopied').textContent='Copied — proposed only, run nothing until approved.'}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){document.getElementById('sqlCopied').textContent='Select the SQL above and copy manually.'}ta.remove()}
+});
+</script>
+</body>
+</html>
