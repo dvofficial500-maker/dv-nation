@@ -2546,6 +2546,51 @@ body[data-tab="market"] .bar .cart-btn{display:inline-flex}
 .disc-sec-head a{color:var(--gold2);font-weight:800;font-size:14px;
   text-decoration:none;white-space:nowrap}
 .plan-price{font-size:22px;font-weight:800;color:var(--gold2);margin:10px 0 4px}
+/* Trust Score (earned only) + DV Nation Green Tick (₹369/month, separate) */
+.gt-wrap{--green:#3ecf72;display:grid;gap:20px;margin:0 0 22px}
+html[data-theme="light"] .gt-wrap{--green:#12733a}
+@media(min-width:900px){.gt-wrap{grid-template-columns:1.15fr .85fr;align-items:stretch}}
+.gt-panel{border:1px solid color-mix(in srgb,var(--green) 55%,transparent);border-radius:var(--r);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--green) 12%,var(--panel2)),var(--panel) 62%);
+  padding:28px 26px;box-shadow:var(--shadow-sm)}
+.gt-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;justify-content:space-between}
+.gt-title{display:flex;gap:14px;align-items:center;min-width:0}
+.gt-tick{flex:none;width:46px;height:46px;border-radius:50%;background:var(--green);display:grid;place-items:center;
+  box-shadow:0 10px 26px color-mix(in srgb,var(--green) 35%,transparent)}
+.gt-tick svg{width:24px;height:24px;fill:none;stroke:#04150a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="light"] .gt-tick svg{stroke:#fff}
+.gt-title h3,.gt-title h4{margin:0;font-size:clamp(22px,3.4vw,28px);line-height:1.15}
+.gt-title p{color:var(--muted);font-size:14px;margin-top:3px}
+.gt-price{text-align:right;flex:none}
+.gt-price b{font-family:Marcellus,serif;font-weight:400;font-size:38px;line-height:1;color:var(--ink)}
+.gt-price span{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-top:4px}
+.gt-soon{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:.14em;
+  border:1px solid color-mix(in srgb,var(--green) 60%,transparent);color:var(--green);
+  border-radius:999px;padding:4px 11px;text-transform:uppercase}
+.perk-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px}
+@media(min-width:640px){.perk-list{grid-template-columns:1fr 1fr}}
+.perk-list li{position:relative;padding-left:26px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.perk-list li b{color:var(--ink)}
+.perk-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:900}
+.gt-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
+.gt-foot p{flex:1 1 260px;color:var(--muted);font-size:13.5px}
+.btn.soon[disabled]{opacity:1;cursor:not-allowed;background:transparent;color:var(--muted);
+  border-color:color-mix(in srgb,var(--ink) 30%,transparent);box-shadow:none}
+.trust-panel{border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;
+  background:linear-gradient(160deg,rgba(201,162,75,.12),var(--panel) 60%);box-shadow:var(--shadow-sm)}
+.trust-panel h3,.trust-panel h4{margin:0 0 8px;font-size:clamp(22px,3.4vw,28px);line-height:1.15}
+.trust-panel>p{color:var(--muted);font-size:14.5px}
+.trust-panel>p b{color:var(--gold2)}
+.earn-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.earn-list li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line2);align-items:flex-start}
+.earn-list .n{flex:none;width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;
+  display:grid;place-items:center;color:var(--gold2);font-family:Marcellus,serif;font-size:14px;margin-top:1px}
+.earn-list b{display:block;color:var(--ink);font-size:15px}
+.earn-list span{color:var(--muted);font-size:13.5px;line-height:1.5}
+.earn-drop{margin-top:16px;border:1px solid rgba(255,154,138,.45);background:rgba(255,154,138,.07);
+  border-radius:14px;padding:14px 16px;color:var(--muted);font-size:13.5px}
+.earn-drop b{color:var(--err)}
+@media(max-width:560px){.gt-price{text-align:left}.gt-panel,.trust-panel{padding:24px 20px}}
 </style>
 </head>
 <body>
@@ -3716,7 +3761,27 @@ Official updates from DV NATION | Join the OFFICIAL channel too. Come, let us bu
       <h2>Choose the plan that fits your work</h2>
       <p>Every plan includes monthly <b class="gold">lead credits</b> — 1 credit unlocks one matched requirement's contact. All prices are <b class="gold">+ GST</b>; at checkout the full 18% GST breakup is shown clearly upfront, with no hidden charges.</p>
     </div>
-    <div class="note" style="margin-bottom:26px"><b>Start free today.</b> The full community is open on the Free plan — profile, directory, opportunities and chat. Paid plans open soon — prices are confirmed at launch and shown with a full GST breakup, no hidden charges.</div>
+    <div class="note" style="margin-bottom:26px"><b>Start free today.</b> The full community is open on the Free plan — profile, directory, opportunities and chat. Paid plans open soon — payment is in final testing, so no payment is being taken yet. Prices are confirmed at launch and shown with a full GST breakup, no hidden charges.</div>
+    <div class="gt-wrap" style="grid-template-columns:1fr">
+      <article class="gt-panel" aria-label="DV Nation Green Tick for businesses, 369 rupees per month, opening soon">
+        <div class="gt-head">
+          <div class="gt-title">
+            <span class="gt-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+            <div><h3>DV Nation Green Tick</h3><p>For businesses · separate from Trust Score</p></div>
+          </div>
+          <div class="gt-price"><b>₹369</b><span>per month</span><span class="gt-soon">Opening soon</span></div>
+        </div>
+        <ul class="perk-list">
+          <li><b>Verified green tick badge</b> on your business profile</li>
+          <li><b>Clear business profile identity</b> — members recognise your business at a glance</li>
+          <li><b>A little more visibility</b> for your business profile</li>
+        </ul>
+        <div class="gt-foot">
+          <p>Opening soon — payment is in final testing and no payment is being taken yet. This is the starting Green Tick plan; higher plans will follow later with more perks — benefits will grow only as the price grows. <b style="color:var(--ink)">Trust Score is earned only and can never be bought</b> — complete your profile, get verified, post genuine work, reply within 5 minutes and complete deals with good ratings; valid complaints pull it down.</p>
+          <button class="btn soon" type="button" disabled aria-disabled="true">Green Tick · Opening soon</button>
+        </div>
+      </article>
+    </div>
     <div class="bill-toggle" role="group" aria-label="Billing period">
       <button type="button" id="billMonthly" aria-pressed="true">Monthly</button>
       <button type="button" id="billYearly" aria-pressed="false">Yearly · save more</button>
@@ -4501,11 +4566,50 @@ Official updates from DV NATION | Join the OFFICIAL channel too. Come, let us bu
           <a class="btn action" href="#profile" data-go="profile">Create your profile</a>
         </div>
       </div>
+<!-- Trust Score (earned only) + Green Tick (₹369/month) — fixed place on Profile -->
+      <div class="gt-wrap" style="margin-top:44px">
+        <article class="trust-panel" aria-label="How to increase your Trust Score">
+          <p class="eyebrow">Trust Score · Earned only</p>
+          <h3>How your Trust Score increases</h3>
+          <p><b>Trust Score is earned, never buyable.</b> No plan and no payment can purchase it — the Green Tick included. Only your real work moves it.</p>
+          <ol class="earn-list">
+            <li><span class="n">1</span><div><b>Complete your profile</b><span>Business details, city, category, photos and past work.</span></div></li>
+            <li><span class="n">2</span><div><b>Get verified</b><span>Complete identity and business verification checks.</span></div></li>
+            <li><span class="n">3</span><div><b>Post genuine work</b><span>Regular posts, photos and updates from your real business.</span></div></li>
+            <li><span class="n">4</span><div><b>Reply within 5 minutes</b><span>Answer enquiries fast — within 5 minutes is the DV Nation standard.</span></div></li>
+            <li><span class="n">5</span><div><b>Complete deals, earn ratings</b><span>Confirmed deals and good ratings from real customers.</span></div></li>
+          </ol>
+          <p class="earn-drop"><b>Score drops</b> on valid complaints, fake information, late replies and warnings.</p>
+          <div class="cta-row" style="margin-top:18px">
+            <a class="btn action sm" href="#trust" data-go="trust">View Trust status</a>
+            <button class="btn ghost sm" type="button" data-trust-formula>Trust score formula</button>
+          </div>
+        </article>
+        <article class="gt-panel" aria-label="DV Nation Green Tick for businesses, 369 rupees per month, opening soon">
+          <div class="gt-head">
+            <div class="gt-title">
+              <span class="gt-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+              <div><h3>DV Nation Green Tick</h3><p>For businesses · separate perks</p></div>
+            </div>
+            <div class="gt-price"><b>₹369</b><span>per month</span><span class="gt-soon">Opening soon</span></div>
+          </div>
+          <ul class="perk-list">
+            <li><b>Verified green tick badge</b> on your business profile</li>
+            <li><b>Clear business profile identity</b> — members recognise your business at a glance</li>
+          <li><b>A little more visibility</b> for your business profile</li>
+          </ul>
+          <div class="gt-foot">
+            <p>Opening soon — payment is in final testing and no payment is being taken yet. This is the starting Green Tick plan; higher plans will follow later with more perks — benefits will grow only as the price grows. Your Trust Score still has to be earned.</p>
+            <button class="btn soon" type="button" disabled aria-disabled="true">Green Tick · Opening soon</button>
+          </div>
+        </article>
+      </div>
+
 <nav class="hub" aria-label="Your account">
         <h3>Account &amp; settings</h3>
         <div class="hub-list">
         <a href="#trust" data-go="trust"><span><b>Trust &amp; Verification</b><small>Badge, reviews and trust score</small></span><span class="arr" aria-hidden="true">→</span></a>
-        <a href="#plans" data-go="plans"><span><b>Plans &amp; Credits</b><small>Membership plans and credits</small></span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#plans" data-go="plans"><span><b>Plans &amp; Credits</b><small>Membership plans, credits and Green Tick ₹369/month · opening soon</small></span><span class="arr" aria-hidden="true">→</span></a>
         <a href="#billing" data-go="billing"><span><b>Billing</b><small>Payments and invoices</small></span><span class="arr" aria-hidden="true">→</span></a>
         <a href="#mydata" data-go="mydata"><span><b>My Data</b><small>Consent, download and delete</small></span><span class="arr" aria-hidden="true">→</span></a>
         <a href="#admin" data-go="admin" id="adminNavLink" class="admin-link" hidden><span><b>Admin Panel</b><small>Control the complete system from here</small></span><span class="arr" aria-hidden="true">→</span></a>
@@ -5454,7 +5558,7 @@ Official updates from DV NATION | Join the OFFICIAL channel too. Come, let us bu
         <div class="card"><h3>3 valid reports = temporary suspension</h3><p>On 3 valid reports within 12 months, the profile is automatically temporarily suspended — it is removed from the directory and new enquiries stop. It reopens only after team review.</p></div>
         <div class="card"><h3>Warn, suspend, ban</h3><p>A warning on the first mistake, suspension on repetition, and a direct ban for fraud or fake documents. A banned member's phone number goes on the blocklist — joining again with the same number is not possible.</p></div>
       </div>
-      <div class="note" style="margin-top:22px"><b>The trust-score formula is open:</b> verification 40 + reviews 30 + profile completeness 15 + response rate 10 + confirmed deals 5, minus points for valid reports and warnings. <button class="link-btn" type="button" data-trust-formula>View the complete formula</button></div>
+      <div class="note" style="margin-top:22px"><b>Trust Score is earned only — never buyable.</b> It rises when you complete your profile, get verified, post genuine work, reply to enquiries within 5 minutes and complete deals with good ratings. It drops on valid complaints, fake information, late replies and warnings. The ₹369/month Green Tick is separate — a verified green tick badge, clear business profile identity and a little more visibility, opening soon — and it gives no trust points. <b>The formula is open:</b> verification 40 + reviews 30 + profile completeness &amp; genuine posts 15 + response rate 10 + confirmed deals 5, minus points for valid reports and warnings. <button class="link-btn" type="button" data-trust-formula>View the complete formula</button></div>
     </div>
   </section>
 </div>
@@ -7544,7 +7648,45 @@ Official updates from DV NATION | Join the OFFICIAL channel too. Come, let us bu
     <div class="disc-sec" id="discPlans">
       <div class="disc-sec-head"><h3>DV Nation Plans</h3>
         <a href="#plans" data-go="plans">Plan details →</a></div>
-      <p class="muted" style="margin:-6px 0 18px">Membership is free. Paid plans open soon — prices are confirmed at launch and shown with a full GST breakup, no hidden charges. Every plan includes monthly lead credits: 1 credit unlocks one matched requirement's contact.</p>
+      <p class="muted" style="margin:-6px 0 18px">Membership is free. Two different things live here: your <b style="color:var(--ink)">Trust Score</b>, which is earned by your work and can never be bought, and the <b style="color:var(--ink)">DV Nation Green Tick</b> for businesses at ₹369/month, which brings its own separate perks. Paid plans open soon — payment is in final testing, so no payment is being taken yet.</p>
+      <div class="gt-wrap">
+        <article class="gt-panel" aria-label="DV Nation Green Tick for businesses, 369 rupees per month, opening soon">
+          <div class="gt-head">
+            <div class="gt-title">
+              <span class="gt-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+              <div><h4>DV Nation Green Tick</h4><p>For businesses · separate from Trust Score</p></div>
+            </div>
+            <div class="gt-price"><b>₹369</b><span>per month</span><span class="gt-soon">Opening soon</span></div>
+          </div>
+          <ul class="perk-list">
+            <li><b>Verified green tick badge</b> on your business profile</li>
+            <li><b>Clear business profile identity</b> — members recognise your business at a glance</li>
+          <li><b>A little more visibility</b> for your business profile</li>
+          </ul>
+          <div class="gt-foot">
+            <p>Opening soon — payment is in final testing and no payment is being taken yet. This is the starting Green Tick plan; higher plans will follow later with more perks — benefits will grow only as the price grows. The tick does not buy Trust Score points.</p>
+            <button class="btn soon" type="button" disabled aria-disabled="true">Green Tick · Opening soon</button>
+          </div>
+        </article>
+        <article class="trust-panel" aria-label="Trust Score is earned only and can never be bought">
+          <p class="eyebrow">Trust Score · Earned only</p>
+          <h4>How your Trust Score increases</h4>
+          <p><b>Trust Score is earned, never buyable.</b> No plan and no payment can purchase it — only your real work moves it.</p>
+          <ol class="earn-list">
+            <li><span class="n">1</span><div><b>Complete your profile</b><span>Business details, city, category, photos and past work — a complete profile earns more.</span></div></li>
+            <li><span class="n">2</span><div><b>Get verified</b><span>Complete identity and business verification checks.</span></div></li>
+            <li><span class="n">3</span><div><b>Post genuine work</b><span>Regular posts, photos and updates from your real business.</span></div></li>
+            <li><span class="n">4</span><div><b>Reply within 5 minutes</b><span>Fast replies to enquiries show members you are active and serious.</span></div></li>
+            <li><span class="n">5</span><div><b>Complete deals, earn ratings</b><span>Confirmed deals and good ratings from real customers raise your score.</span></div></li>
+          </ol>
+          <p class="earn-drop"><b>Score drops</b> on valid complaints, fake information, late replies and warnings.</p>
+          <div class="cta-row" style="margin-top:18px">
+            <button class="btn ghost sm" type="button" data-trust-formula>Trust score formula</button>
+            <a class="btn ghost sm" href="#trust" data-go="trust">Trust &amp; verification</a>
+          </div>
+        </article>
+      </div>
+      <p class="muted" style="margin:0 0 18px">Membership plans below include monthly lead credits: 1 credit unlocks one matched requirement's contact. Prices are confirmed at launch and shown with a full GST breakup, no hidden charges.</p>
       <div class="grid c2">
         <article class="card"><p class="num">FREE</p><h3>Free</h3>
           <p class="plan-price">Free</p>
@@ -7756,11 +7898,11 @@ Official updates from DV NATION | Join the OFFICIAL channel too. Come, let us bu
   <div class="fd-body">
     <p class="eyebrow">Trust Score · 100 points</p>
     <h3 id="trustFormulaTitle">How the trust score is built</h3>
-    <p class="muted" style="margin-bottom:14px">The score is calculated in the database — a paid plan gives no trust points. Every badge expires in 12 months, and on expiry its points are removed.</p>
+    <p class="muted" style="margin-bottom:14px"><b style="color:var(--ink)">Trust Score is earned only — it can never be bought.</b> No paid plan, including the ₹369/month Green Tick, gives trust points. Complete your profile, get verified, post genuine work, reply within 5 minutes and complete deals with good ratings to raise it; valid complaints pull it down. Every verification badge expires in 12 months, and on expiry its points are removed.</p>
     <div class="fd-row"><span><b style="color:var(--ink)">Verification</b> — L1 Phone 10 · L2 Documents 30 · L3 Site 40</span><b>40</b></div>
     <div class="fd-row"><span><b style="color:var(--ink)">Reviews</b> — based on your average stars, at full weight from 3 reviews. Reviews open only after an accepted enquiry or a confirmed deal</span><b>30</b></div>
-    <div class="fd-row"><span><b style="color:var(--ink)">Profile completeness</b> — the more complete your profile, the more points</span><b>15</b></div>
-    <div class="fd-row"><span><b style="color:var(--ink)">Response rate</b> — how often you answer enquiries</span><b>10</b></div>
+    <div class="fd-row"><span><b style="color:var(--ink)">Profile completeness &amp; genuine posts</b> — a complete profile with real photos, past work and regular genuine posts earns more</span><b>15</b></div>
+    <div class="fd-row"><span><b style="color:var(--ink)">Response rate</b> — how often and how fast you answer enquiries; replying within 5 minutes is the standard</span><b>10</b></div>
     <div class="fd-row"><span><b style="color:var(--ink)">Confirmed deals</b> — 1 point for every confirmed deal</span><b>5</b></div>
     <div class="fd-row"><span><b style="color:var(--ink)">Valid reports</b> — deduction for every valid report in 12 months (maximum −30). 3 valid reports mean temporary suspension</span><b>−10 each</b></div>
     <div class="fd-row"><span><b style="color:var(--ink)">Warnings</b> — deduction for every warning in 12 months (maximum −15)</span><b>−5 each</b></div>

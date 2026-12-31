@@ -368,6 +368,38 @@ button.list-item:hover{border-color:#3a3a40;background:#18181b}
   .post-actions button{font-size:12px;gap:5px;padding:10px 2px}
   .feed-media .fm-title{font-size:17px}
 }
+
+/* ---------- Trust Score (earned) + DV Nation Green Tick (₹369/month) ---------- */
+:root{--green:#2fbf71;--green-soft:rgba(47,191,113,.13)}
+.green-tick-badge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#06130b;flex:none;vertical-align:-5px}
+.green-tick-badge .ic{width:13px;height:13px;stroke-width:3}
+.green-tick-badge.lg{width:44px;height:44px}
+.green-tick-badge.lg .ic{width:24px;height:24px}
+.tag.green{color:var(--green);background:var(--green-soft)}
+.greentick-card{border-color:rgba(47,191,113,.5);background:linear-gradient(135deg,rgba(47,191,113,.09),#151517 55%);margin-bottom:16px}
+.greentick-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.greentick-head .who{flex:1;min-width:200px}
+.greentick-price{font-size:26px;font-weight:900;line-height:1.15;color:var(--text)}
+.greentick-price span{font-size:14px;font-weight:700;color:var(--muted)}
+.perk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:16px 0;padding:0;list-style:none}
+.perk-grid li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--muted)}
+.perk-grid li b{color:var(--text)}
+.perk-grid .green-tick-badge{width:20px;height:20px;margin-top:1px}
+.perk-grid .green-tick-badge .ic{width:11px;height:11px}
+.trust-card{border-color:rgba(212,175,55,.45)}
+.trust-rules{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:6px}
+.trust-rules h3{margin:14px 0 4px}
+.trust-rules ul{margin:0;padding:0;list-style:none}
+.trust-rules li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--muted)}
+.trust-rules li:last-child{border-bottom:0}
+.trust-rules li b{color:var(--text)}
+.trust-mark{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:1px}
+.trust-mark.up{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(212,175,55,.5)}
+.trust-mark.down{background:rgba(224,82,82,.12);color:#e88a8a;border:1px solid rgba(224,82,82,.45)}
+.never-buyable{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:16px}
+.never-buyable .ic{color:var(--gold);margin-top:2px}
+.tick-preview{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px;flex-wrap:wrap}
+@media(max-width:680px){.perk-grid,.trust-rules{grid-template-columns:1fr}.greentick-price{font-size:23px}}
 </style>
 </head>
 <body>
@@ -401,6 +433,7 @@ button.list-item:hover{border-color:#3a3a40;background:#18181b}
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5v6c0 4.6-3 7.7-7 9.5-4-1.8-7-4.9-7-9.5v-6z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></symbol>
 <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1.5 1.5 0 0 1 1.5 1.5V21"/><path d="M2.5 21h19"/><path d="M7.5 7h2M11 7h2M7.5 11h2M11 11h2M7.5 15h2M11 15h2"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3.5 12.5 8.5 4.2 8.5-4.2"/><path d="m3.5 17 8.5 4.2L20.5 17"/></symbol>
 </defs></svg>
@@ -489,6 +522,7 @@ button.list-item:hover{border-color:#3a3a40;background:#18181b}
     <button type="button" onclick="scrollToId('disc-requirements')">Requirements</button>
     <button type="button" onclick="scrollToId('disc-opportunities')">Opportunities</button>
     <button type="button" onclick="scrollToId('disc-plans')">DV Nation Plans</button>
+    <button type="button" onclick="scrollToId('disc-trust')">Trust Score</button>
   </div>
 
   <div class="section-head" id="disc-trending"><h2>Trending Businesses</h2><span class="demo-tag">Demo</span></div>
@@ -509,13 +543,62 @@ button.list-item:hover{border-color:#3a3a40;background:#18181b}
   </div>
 
   <div class="section-head" id="disc-plans"><h2>DV Nation Plans</h2><span class="tag">Opening soon</span></div>
-  <p style="max-width:640px">Membership plans are being finalised. Prices will be announced here before any payment opens — nothing is charged today.</p>
+  <p style="max-width:640px">Explore free. Businesses can add the DV Nation Green Tick for ₹369/month when it opens — payment is in final testing, so nothing is charged today. Other membership prices will be announced here before any payment opens.</p>
+
+  <!-- Green Tick ₹369/month: minimal perks only — verified badge, business profile identity, and a little more visibility. More perks only with higher-priced plans later. Separate from Trust Score, which is earned and never buyable. -->
+  <div class="card greentick-card">
+    <div class="greentick-head">
+      <span class="green-tick-badge lg" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+      <div class="who">
+        <span class="tag green">For businesses · Opening soon</span>
+        <h3 style="font-size:20px;margin-top:8px">DV Nation Green Tick</h3>
+        <p style="margin:4px 0 0">Just the verified green tick badge, a clear business profile identity, and a little more visibility. Nothing more at this price.</p>
+      </div>
+      <div><div class="greentick-price">₹369<span>/month</span></div><div class="meta">Payment in final testing</div></div>
+    </div>
+    <ul class="perk-grid">
+      <li><span class="green-tick-badge" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Verified green tick badge</b> beside your business name</span></li>
+      <li><span class="green-tick-badge" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Business profile identity</b> — your business, clearly recognised on DV Nation</span></li>
+      <li><span class="green-tick-badge" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>A little more visibility</b> for your business profile</span></li>
+    </ul>
+    <div class="row"><button type="button" class="btn" onclick="show('messages')">Join Green Tick Interest List</button><span class="meta">Opening soon — no payment is taken today. Higher plans with more perks will come later, at a higher price.</span></div>
+  </div>
+
   <div class="grid">
     <div class="card plan-card"><span class="tag" style="align-self:flex-start">Free</span><h3 style="margin-top:10px">Explore</h3><p class="plan-price">Free to explore</p><ul><li>Business feed — videos, posts, thoughts</li><li>Browse Marketplace &amp; guides</li><li>Ask DV AI</li><li>Discover trending businesses</li></ul><div class="card-foot"><button type="button" class="btn small ghost" onclick="show('home')">Start Exploring</button></div></div>
     <div class="card plan-card"><span class="tag" style="align-self:flex-start">Opening soon</span><h3 style="margin-top:10px">Member</h3><p class="plan-price">Price to be announced</p><ul><li>Verified business profile</li><li>Post videos, posts &amp; thoughts</li><li>Industry communities</li><li>Post &amp; answer requirements</li></ul><div class="card-foot"><button type="button" class="btn small" onclick="show('messages')">Join Interest List</button></div></div>
-    <div class="card plan-card"><span class="tag" style="align-self:flex-start">Opening soon</span><h3 style="margin-top:10px">Business</h3><p class="plan-price">Price to be announced</p><ul><li>Business page &amp; catalogue</li><li>Quotation &amp; enquiry tools</li><li>Priority listing in Marketplace</li><li>Business growth support</li></ul><div class="card-foot"><button type="button" class="btn small" onclick="show('messages')">Join Interest List</button></div></div>
+    <div class="card plan-card"><span class="tag" style="align-self:flex-start">Opening soon</span><h3 style="margin-top:10px">Business</h3><p class="plan-price">Price to be announced</p><ul><li>Business page &amp; catalogue</li><li>Quotation &amp; enquiry tools</li><li>More perks than Green Tick — details later</li></ul><div class="card-foot"><button type="button" class="btn small" onclick="show('messages')">Join Interest List</button></div></div>
   </div>
   <p class="meta" style="margin-top:14px">Plan features and prices are confirmed only when plans open. Join the interest list and we will notify you first.</p>
+
+  <!-- Trust Score: earned by work, never buyable. Green Tick does not buy it. -->
+  <div class="section-head" id="disc-trust"><h2>Trust Score</h2><span class="tag">Earned, never buyable</span></div>
+  <div class="card trust-card">
+    <p style="margin-top:0">Every profile earns a <b style="color:var(--text)">Trust Score</b> from real work on DV Nation. It is separate from the Green Tick: the tick only gives a verified badge, business identity and a little more visibility, but no plan or payment can buy trust.</p>
+    <div class="trust-rules">
+      <div>
+        <h3>How your Trust Score increases</h3>
+        <ul>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Complete your profile</b> — business, category, city and offer</span></li>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Get verified</b> — identity and business details checked</span></li>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Post regularly</b> — videos, posts and thoughts in the feed</span></li>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Reply within 5 minutes</b> to enquiries in working hours</span></li>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Complete deals</b> and earn good ratings from buyers</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>What makes it drop</h3>
+        <ul>
+          <li><span class="trust-mark down" aria-hidden="true">↓</span><span><b>Complaints</b> from buyers or members</span></li>
+          <li><span class="trust-mark down" aria-hidden="true">↓</span><span><b>Slow or missing replies</b> to enquiries</span></li>
+          <li><span class="trust-mark down" aria-hidden="true">↓</span><span><b>Incomplete or wrong information</b> on your profile</span></li>
+          <li><span class="trust-mark down" aria-hidden="true">↓</span><span><b>Poor ratings</b> after completed work</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="never-buyable"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Trust is earned, never sold.</b> There is no button to buy a higher Trust Score — only profile, verification, posts, fast replies and completed deals raise it.</span></div>
+    <p class="where">Your Trust Score &amp; Green Tick: Profile tab</p>
+  </div>
 </section>
 
 
@@ -630,6 +713,53 @@ button.list-item:hover{border-color:#3a3a40;background:#18181b}
     <button type="button" class="list-item" onclick="show('notifications')"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span class="grow"><b>Notifications</b><p>Updates for you.</p></span><span class="count-badge" id="notifBadge">3</span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
     <button type="button" class="list-item" onclick="show('settings')"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span><span class="grow"><b>Settings</b><p>Preferences and install.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
   </div>
+  <!-- Trust Score (earned) + Green Tick ₹369/month (badge, identity, a little more visibility) — two separate things -->
+  <div class="section-head"><h2>Trust Score</h2><span class="tag">Earned, never buyable</span></div>
+  <div class="card trust-card">
+    <p style="margin-top:0">Your <b style="color:var(--text)">Trust Score</b> shows how much buyers can rely on your profile. It grows only from real work — it cannot be bought with any plan.</p>
+    <div class="trust-rules">
+      <div>
+        <h3>How to increase it</h3>
+        <ul>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Complete your profile</b> below — name, business, category, city, offer</span></li>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Get verified</b> — identity and business details checked</span></li>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Post regularly</b> — videos, posts and thoughts from Home</span></li>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Reply within 5 minutes</b> to enquiries in working hours</span></li>
+          <li><span class="trust-mark up" aria-hidden="true">↑</span><span><b>Complete deals</b> and earn good ratings</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>What makes it drop</h3>
+        <ul>
+          <li><span class="trust-mark down" aria-hidden="true">↓</span><span><b>Complaints</b> from buyers or members</span></li>
+          <li><span class="trust-mark down" aria-hidden="true">↓</span><span><b>Slow or missing replies</b> to enquiries</span></li>
+          <li><span class="trust-mark down" aria-hidden="true">↓</span><span><b>Wrong or incomplete</b> profile information</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="never-buyable"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>No one can buy a Trust Score.</b> Work earns it, complaints reduce it.</span></div>
+  </div>
+
+  <div class="section-head"><h2>DV Nation Green Tick</h2><span class="tag green">₹369/month · Opening soon</span></div>
+  <div class="card greentick-card" style="margin-bottom:0">
+    <div class="greentick-head">
+      <span class="green-tick-badge lg" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+      <div class="who">
+        <h3 style="font-size:18px">Green Tick for businesses</h3>
+        <p style="margin:4px 0 0">Separate from your Trust Score — for ₹369/month you get only the verified badge, business profile identity, and a little more visibility.</p>
+      </div>
+      <div><div class="greentick-price">₹369<span>/month</span></div><div class="meta">Payment in final testing</div></div>
+    </div>
+    <div class="tick-preview"><span class="meta">Preview:</span><b>Your Business Name</b><span class="green-tick-badge" aria-label="Green Tick preview"><svg class="ic"><use href="#i-check"/></svg></span><span class="meta">shown beside your name across DV Nation</span></div>
+    <ul class="perk-grid">
+      <li><span class="green-tick-badge" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Verified green tick badge</b> beside your business name</span></li>
+      <li><span class="green-tick-badge" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Business profile identity</b> — your business, clearly recognised</span></li>
+      <li><span class="green-tick-badge" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>A little more visibility</b> for your business profile</span></li>
+    </ul>
+    <div class="row"><button type="button" class="btn" onclick="show('messages')">Join Green Tick Interest List</button><span class="meta">Opening soon — no payment is taken today. More perks come only with higher-priced plans later. The Green Tick does not buy or raise your Trust Score.</span></div>
+    <p class="where">All plans: Discover tab › DV Nation Plans</p>
+  </div>
+
   <div class="section-head"><h2>Create Your Profile</h2><span class="meta">Preview before verification</span></div>
   <div class="card">
     <div class="two">
@@ -1136,6 +1266,8 @@ document.getElementById("aiInput").addEventListener("keydown",function(e){
 });
 var searchIndex=[
  ["Trending Businesses & Plans","Trending businesses, requirements, opportunities and DV Nation Plans","discover","Discover tab"],
+ ["DV Nation Green Tick — ₹369/month","Verified green tick badge, business profile identity and a little more visibility for businesses. Opening soon","discover","Discover tab › DV Nation Plans"],
+ ["Trust Score","Earned by complete profile, verification, posts, 5-minute replies and completed deals. Never buyable","profile","Profile tab › Trust Score"],
  ["Businesses & Opportunities","Construction, manufacturing, retail & trading, services, digital products","marketplace","Marketplace tab"],
  ["Post a Requirement (RFQ)","Post a requirement and compare supplier quotations","marketplace","Marketplace tab"],
  ["Business Guides","Start and grow your business — ₹199","guides","Marketplace tab › Guides"],
