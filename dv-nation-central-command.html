@@ -443,43 +443,55 @@ footer{margin-top:48px}
 .order-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .order-list span{border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:var(--mut)}
 .order-list b{color:var(--gold2)}
+
+/* Accessibility (568-issue pass): visible focus everywhere, skip link,
+   decorative icons hidden from assistive tech in markup. */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:200;background:var(--gold);color:#141005;font-weight:800;padding:11px 16px;border-radius:10px;text-decoration:none}
+.skip-link:focus{top:12px}
+.blockers{margin-top:12px}
+.blockers table{min-width:0}
+.blockers td:first-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+@media(max-width:640px){.blockers td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#home">Skip to Home content</a>
 <aside class="sidebar" id="sidebar" aria-label="Main sections: Home, Discover, DV AI, Marketplace, Profile">
  <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin</span></div></div>
- <div class="side-group side-group-solo"><a class="side-top on" href="#home" data-view-link="home"><span class="ic">⌂</span>Home</a></div>
- <div class="side-group"><a class="side-top" href="#discover" data-view-link="discover"><span class="ic">◎</span>Discover</a><div class="side-label-mobile">Discover</div><nav class="side-nav" aria-label="Discover sections">
-  <a href="#discover-decision"><span class="ic">◎</span>Trending · Requirements · Opportunities · Plans</a>
-  <a href="#plans"><span class="ic">✓</span>Plans · Green Tick ₹369/mo</a>
-  <a href="#agents"><span class="ic">⬡</span>Agent fleet A–P</a>
-  <a href="#autonomy"><span class="ic">↗</span>Autonomy 0–5</a>
-  <a href="#stage2"><span class="ic">⚿</span>Auth + RBAC test</a>
-  <a href="#architecture"><span class="ic">▦</span>Architecture</a>
-  <a href="#inspection"><span class="ic">◎</span>Inspection</a>
+ <div class="side-group side-group-solo"><a class="side-top on" href="#home" data-view-link="home"><span class="ic" aria-hidden="true">⌂</span>Home</a></div>
+ <div class="side-group"><a class="side-top" href="#discover" data-view-link="discover"><span class="ic" aria-hidden="true">◎</span>Discover</a><div class="side-label-mobile">Discover</div><nav class="side-nav" aria-label="Discover sections">
+  <a href="#discover-decision"><span class="ic" aria-hidden="true">◎</span>Trending · Requirements · Opportunities · Plans</a>
+  <a href="#plans"><span class="ic" aria-hidden="true">✓</span>Plans · Green Tick ₹369/mo</a>
+  <a href="#agents"><span class="ic" aria-hidden="true">⬡</span>Agent fleet A–P</a>
+  <a href="#autonomy"><span class="ic" aria-hidden="true">↗</span>Autonomy 0–5</a>
+  <a href="#stage2"><span class="ic" aria-hidden="true">⚿</span>Auth + RBAC test</a>
+  <a href="#architecture"><span class="ic" aria-hidden="true">▦</span>Architecture</a>
+  <a href="#inspection"><span class="ic" aria-hidden="true">◎</span>Inspection</a>
  </nav></div>
- <div class="side-group side-group-solo"><a class="side-top" href="#dv-ai" data-view-link="dv-ai"><span class="ic">✦</span>DV AI</a></div>
- <div class="side-group"><a class="side-top" href="#marketplace" data-view-link="marketplace"><span class="ic">▤</span>Marketplace</a><div class="side-label-mobile">Marketplace</div><nav class="side-nav" aria-label="Marketplace sections">
-  <a href="#marketplace-scope"><span class="ic">▤</span>Buy · Sell · Guides</a>
-  <a href="#modules"><span class="ic">▤</span>Modules A–P</a>
-  <a href="#rbac"><span class="ic">☰</span>Permission matrix</a>
-  <a href="#database"><span class="ic">⛁</span>Database plan</a>
-  <a href="#roadmap"><span class="ic">➔</span>Roadmap &amp; cost</a>
+ <div class="side-group side-group-solo"><a class="side-top" href="#dv-ai" data-view-link="dv-ai"><span class="ic" aria-hidden="true">✦</span>DV AI</a></div>
+ <div class="side-group"><a class="side-top" href="#marketplace" data-view-link="marketplace"><span class="ic" aria-hidden="true">▤</span>Marketplace</a><div class="side-label-mobile">Marketplace</div><nav class="side-nav" aria-label="Marketplace sections">
+  <a href="#marketplace-scope"><span class="ic" aria-hidden="true">▤</span>Buy · Sell · Guides</a>
+  <a href="#modules"><span class="ic" aria-hidden="true">▤</span>Modules A–P</a>
+  <a href="#rbac"><span class="ic" aria-hidden="true">☰</span>Permission matrix</a>
+  <a href="#database"><span class="ic" aria-hidden="true">⛁</span>Database plan</a>
+  <a href="#roadmap"><span class="ic" aria-hidden="true">➔</span>Roadmap &amp; cost</a>
  </nav></div>
- <div class="side-group"><a class="side-top" href="#profile" data-view-link="profile"><span class="ic">✓</span>Profile</a><div class="side-label-mobile">Profile</div><nav class="side-nav" aria-label="Profile sections">
-  <a href="#profile-trust"><span class="ic">✓</span>Trust badge · Green Tick ₹369</a>
-  <a href="#explore"><span class="ic">◎</span>About / Explore</a>
-  <a href="#approval"><span class="ic">✓</span>Your approval</a>
+ <div class="side-group"><a class="side-top" href="#profile" data-view-link="profile"><span class="ic" aria-hidden="true">✓</span>Profile</a><div class="side-label-mobile">Profile</div><nav class="side-nav" aria-label="Profile sections">
+  <a href="#profile-trust"><span class="ic" aria-hidden="true">✓</span>Trust badge · Green Tick ₹369</a>
+  <a href="#audit-568"><span class="ic" aria-hidden="true">◎</span>568-issue fix pass · blockers</a>
+  <a href="#explore"><span class="ic" aria-hidden="true">◎</span>About / Explore</a>
+  <a href="#approval"><span class="ic" aria-hidden="true">✓</span>Your approval</a>
  </nav></div>
 </aside>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 
-<div class="main">
+<main class="main" id="main" tabindex="-1">
 <header class="topbar">
  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open section menu" aria-expanded="false">☰</button>
  <div class="crumb"><b id="crumbTitle">Home</b><span>DV Nation Central Command · Admin</span></div>
- <span class="pill gold"><span class="dot live"></span>DV AI · LIVE</span>
- <span class="pill lock"><span class="dot"></span>Production locked</span>
+ <span class="pill gold"><span class="dot" aria-hidden="true"></span>Verdict B · Internal testing</span>
+ <span class="pill lock"><span class="dot" aria-hidden="true"></span>Not audit-ready · Agents &amp; payment not live</span>
 </header>
 
 <nav class="primary-tabs" aria-label="Main sections: Home, Discover, DV AI, Marketplace, Profile"><div class="primary-tabs-in">
@@ -498,7 +510,7 @@ footer{margin-top:48px}
  <div class="install-bar" id="installBar">
   <span><b>Add to Home Screen</b> — one-tap access.</span>
   <span class="sp"></span>
-  <button type="button" id="installHow" aria-expanded="false">How</button>
+  <button type="button" id="installHow" aria-expanded="false" aria-controls="installHint">How to add to Home Screen</button>
   <button type="button" class="x" id="installDismiss" aria-label="Dismiss install banner">✕</button>
  </div>
  <p class="install-hint" id="installHint">Open your browser menu and choose “Add to Home Screen”. This banner stays small and dismissible — it never blocks the feed.</p>
@@ -515,17 +527,17 @@ footer{margin-top:48px}
   <div class="composer">
    <form id="commandComposer">
     <input id="composerInput" type="text" placeholder="Search — try “trending”, “green tick”, “trust score”, “guides”" aria-label="Search sections" autocomplete="off">
-    <button class="btn" type="submit">Go</button>
+    <button class="btn" type="submit" aria-label="Search and go to that section">Go</button>
    </form>
-   <p class="composer-out" id="composerOut" role="status"></p>
+   <p class="composer-out" id="composerOut" role="status" aria-live="polite"></p>
   </div>
   <div class="feed" id="home-feed" aria-label="Today's feed">
    <div class="feed-head"><div><b>Today’s feed</b><span>Honest status · 31 Dec 2026</span></div></div>
-   <a class="feed-row" href="#plans"><span class="fdot"></span><span class="ftxt"><b><span class="gtick" aria-hidden="true">✓</span> Green Tick · ₹369/month</b><span>Trust badge · earned only</span></span><span class="tag warn">Opening soon</span><span class="chev">›</span></a>
-   <a class="feed-row" href="#discover-decision"><span class="fdot live"></span><span class="ftxt"><b>Discover — Trending · Requirements · Opportunities · Plans</b><span>Trending scopes: Nearby · State · Country · Global. Post types: Image · Reel · Carousels · Story · Thoughts.</span></span><span class="tag ok">Decided</span><span class="chev">›</span></a>
-   <a class="feed-row" href="#home"><span class="fdot live"></span><span class="ftxt"><b>Home — big image: Founder - DVOFFICIAL</b><span>Home only</span></span><span class="tag ok">Locked</span><span class="chev">›</span></a>
-   <a class="feed-row" href="#dv-ai"><span class="fdot live"></span><span class="ftxt"><b>DV AI Advisor — LIVE</b><span>DV AI · Live-tested 31 Dec 2026 on website and app, same real backend.</span></span><span class="tag ok">Live</span><span class="chev">›</span></a>
-   <a class="feed-row" href="#explore"><span class="fdot"></span><span class="ftxt"><b>Verdict B — internal testing, founder approval pending</b><span>Profile › About / Explore · The restructured app/website is in internal testing only. Nothing is called premium, final or launch-ready until the founder approves it himself.</span></span><span class="tag warn">Approval pending</span><span class="chev">›</span></a>
+   <a class="feed-row" href="#plans"><span class="fdot" aria-hidden="true"></span><span class="ftxt"><b><span class="gtick" aria-hidden="true">✓</span> Green Tick · ₹369/month</b><span>Trust badge · earned only</span></span><span class="chev" aria-hidden="true">›</span></a>
+   <a class="feed-row" href="#discover-decision"><span class="fdot live" aria-hidden="true"></span><span class="ftxt"><b>Discover — Trending · Requirements · Opportunities · Plans</b><span>Trending scopes: Nearby · State · Country · Global. Post types: Image · Reel · Carousels · Story · Thoughts.</span></span><span class="tag ok">Decided</span><span class="chev" aria-hidden="true">›</span></a>
+   <a class="feed-row" href="#home"><span class="fdot live" aria-hidden="true"></span><span class="ftxt"><b>Home — big image: Founder - DVOFFICIAL</b><span>Home only</span></span><span class="tag ok">Locked</span><span class="chev" aria-hidden="true">›</span></a>
+   <a class="feed-row" href="#dv-ai"><span class="fdot live" aria-hidden="true"></span><span class="ftxt"><b>DV AI Advisor — live-tested 31 Dec 2026</b><span>Website and app, same real backend. Agents A–P are separate and not executing.</span></span><span class="tag ok">Tested</span><span class="chev" aria-hidden="true">›</span></a>
+   <a class="feed-row" href="#audit-568"><span class="fdot" aria-hidden="true"></span><span class="ftxt"><b>568-issue audit — Verdict B: internal testing, not audit-ready</b><span>Profile › 568-issue fix pass · Frontend fixes done; exact backend blockers needing the founder are listed there, once.</span></span><span class="tag warn">Verdict B</span><span class="chev" aria-hidden="true">›</span></a>
   </div>
 
  </div>
@@ -537,12 +549,12 @@ footer{margin-top:48px}
   <div class="stage now"><div class="n">Discover · 1</div><h3>Trending Businesses</h3><div class="order-list" aria-label="Trending scopes"><span>Nearby</span><span>State</span><span>Country</span><span>Global</span></div><div class="exit"><b>Fixed home:</b> Discover</div></div>
   <div class="stage now"><div class="n">Discover · 2</div><h3>Requirements</h3><p>What members need right now — post a requirement and find the business that can deliver it.</p><div class="exit"><b>Fixed home:</b> Discover</div></div>
   <div class="stage now"><div class="n">Discover · 3</div><h3>Opportunities</h3><p>Open chances to work, supply and partner that members can act on.</p><div class="exit"><b>Fixed home:</b> Discover</div></div>
-  <div class="stage now"><div class="n">Discover · 4</div><h3>DV Nation Plans</h3><div class="exit"><span class="gtick" aria-hidden="true">✓</span> <b>Green Tick · ₹369/month</b> · Opening soon</div></div>
+  <div class="stage now"><div class="n">Discover · 4</div><h3>DV Nation Plans</h3><div class="exit"><span class="gtick" aria-hidden="true">✓</span> <b>Green Tick · ₹369/month</b></div></div>
  </div>
 
  <!-- Plans: small ₹369 line only — no explanatory box. -->
  <section id="plans" class="anchor">
-  <div class="card badge-line" style="margin-top:16px;padding:14px 16px"><span class="gtick" aria-hidden="true">✓</span> <b>DV Nation Green Tick</b> · ₹369/month <span class="tag ok">Opening soon</span></div>
+  <div class="card badge-line" style="margin-top:16px;padding:14px 16px"><span class="gtick" aria-hidden="true">✓</span> <b>DV Nation Green Tick</b> · ₹369/month</div>
  </section>
  <!-- AGENT FLEET -->
  <section id="agents">
@@ -550,14 +562,14 @@ footer{margin-top:48px}
   <p>Agent A orchestrates; B–P are specialist agents under it. Every agent has a mission, defined inputs and tools, an autonomy cap it can never exceed, human approval gates, and KPIs it is judged on. Tap any agent for its full operating card. Status today: <b>designed, not executing in production</b> — live execution unlocks phase by phase after your approval.</p></div></div>
   <div class="tools">
    <input id="aq" type="search" placeholder="Search agents — try “refund”, “moderation”, “tender”, “report”…" aria-label="Search agents">
-   <button class="chip achip on" data-risk="all">All risk levels</button>
-   <button class="chip achip" data-risk="Low">Low</button>
-   <button class="chip achip" data-risk="Medium">Medium</button>
-   <button class="chip achip" data-risk="High">High</button>
-   <button class="chip achip" data-risk="Critical">Critical</button>
+   <button type="button" class="chip achip on" data-risk="all" aria-pressed="true">All risk levels</button>
+   <button type="button" class="chip achip" data-risk="Low" aria-pressed="false">Low</button>
+   <button type="button" class="chip achip" data-risk="Medium" aria-pressed="false">Medium</button>
+   <button type="button" class="chip achip" data-risk="High" aria-pressed="false">High</button>
+   <button type="button" class="chip achip" data-risk="Critical" aria-pressed="false">Critical</button>
   </div>
   <div class="mods" id="fleet"></div>
-  <p class="note" id="fleetcount"></p>
+  <p class="note" id="fleetcount" aria-live="polite"></p>
  </section>
 
  <!-- AUTONOMY -->
@@ -581,7 +593,7 @@ footer{margin-top:48px}
   </div>
 
   <div class="spec">
-   <div class="rule"><b>Finance hard stops — no level overrides</b>No autonomous refund, payout, bank transfer, commission settlement, price change or subscription charge. Agents reconcile, flag and prepare; two humans authorise. Razorpay checkout is in final testing and not live-connected yet, so finance agents report honestly, never simulate revenue.</div>
+   <div class="rule"><b>Finance hard stops — no level overrides</b>No autonomous refund, payout, bank transfer, commission settlement, price change or subscription charge. Agents reconcile, flag and prepare; two humans authorise. Payment status is stated once in Profile › 568-issue fix pass; finance agents never simulate revenue.</div>
    <div class="rule"><b>Security hard stops — no level overrides</b>No agent grants roles, changes RLS or production config, deletes accounts/data, reads secrets, or touches the DVCONSTRUCTION project. Threat model covered: prompt injection, privilege escalation, secret leakage, money fraud, data exfiltration, runaway agent cost. Prompt-injection and tool-output instructions are treated as data, never as orders.</div>
    <div class="rule"><b>Kill switches</b>Per-agent pause, per-module pause, and one global stop that freezes all execution while keeping read-only reporting alive. Any admin can pull it; only the founder re-enables a Critical agent. <span class="kill">Stop first, investigate second.</span></div>
   </div>
@@ -591,8 +603,8 @@ footer{margin-top:48px}
     <ul style="margin:0;padding-left:18px;color:var(--mut);font-size:14px">
      <li><b>Supabase (DV NATION COMMUNITY)</b> — existing backend; live re-verification is Phase 1 task one.</li>
      <li><b>GitHub</b> — public site live via GitHub Pages; admin repo stays separate/private.</li>
-     <li><b>Sentry</b> — account connected and tested; website wiring still pending.</li>
-     <li><b>Razorpay</b> — guides catalogue and website payment + PDF delivery in final testing; not live-connected for checkout yet.</li>
+     <li><b>Sentry</b> — DSN wiring is a founder blocker; see Profile › 568-issue fix pass.</li>
+     <li><b>Razorpay</b> — key entry + real payment/PDF-delivery test are founder blockers; see Profile › 568-issue fix pass.</li>
      <li><b>PostHog, WhatsApp Business, Telegram, email/SMS, maps, Vercel</b> — planned, each connected only with consent rules and your approval.</li>
     </ul></div>
    <div class="card"><h3>Reporting rhythm</h3>
@@ -656,7 +668,7 @@ footer{margin-top:48px}
     <div class="field"><label for="simRole">Admin role</label><select id="simRole"></select></div>
     <div class="field"><label for="simPerm">Action</label><select id="simPerm"></select></div>
     <div class="field"><label for="simSelf">Approver is the same person who requested it?</label><select id="simSelf"><option value="no">No — a second admin approves</option><option value="yes">Yes — same person</option></select></div>
-    <div class="result" id="simResult" role="status"></div>
+    <div class="result" id="simResult" role="status" aria-live="polite"></div>
    </div>
 
    <div class="card">
@@ -670,12 +682,12 @@ footer{margin-top:48px}
       <option>Change production configuration</option>
       <option>Grant a new Super Administrator</option>
      </select></div>
-    <div class="result" id="reqState" role="status"><b>No open request</b>Create one to start the flow.</div>
+    <div class="result" id="reqState" role="status" aria-live="polite"><b>No open request</b>Create one to start the flow.</div>
     <div class="btnrow">
-     <button class="btn" id="reqBtn">Create request</button>
-     <button class="btn ghost" id="selfBtn" disabled>Try self-approve</button>
-     <button class="btn ghost" id="approveBtn" disabled>Approve as 2nd admin</button>
-     <button class="btn ghost" id="rejectBtn" disabled>Reject</button>
+     <button type="button" class="btn" id="reqBtn">Create request</button>
+     <button type="button" class="btn ghost" id="selfBtn" disabled>Try self-approve</button>
+     <button type="button" class="btn ghost" id="approveBtn" disabled>Approve as 2nd admin</button>
+     <button type="button" class="btn ghost" id="rejectBtn" disabled>Reject</button>
     </div>
    </div>
   </div>
@@ -683,9 +695,9 @@ footer{margin-top:48px}
   <div class="s2grid" style="margin-top:14px">
    <div class="card">
     <h3>3 · Tamper-evident audit chain</h3>
-    <p style="margin-bottom:8px">Every action above is appended here with actor, target, correlation ID and a hash of the previous entry. Change any past entry and verification fails. <span id="auditNote">Demo hash in-browser; production uses SHA-256 in an append-only table.</span></p>
+    <p style="margin-bottom:8px">Every action above is appended here with actor, target, correlation ID and a hash of the previous entry. Change any past entry and verification fails. <span id="auditNote">In-browser hash for this prototype; production uses SHA-256 in an append-only table.</span></p>
     <ul class="audit" id="auditLog"></ul>
-    <div class="btnrow"><button class="btn ghost" id="verifyBtn">Verify chain</button><span class="note" id="verifyOut" style="margin:0;align-self:center"></span></div>
+    <div class="btnrow"><button type="button" class="btn ghost" id="verifyBtn">Verify chain</button><span class="note" id="verifyOut" aria-live="polite" style="margin:0;align-self:center"></span></div>
    </div>
 
    <div class="card">
@@ -789,7 +801,7 @@ revoke all on public.admin_profiles,
 -- drop table if exists public.approval_requests;
 -- drop table if exists public.admin_audit_events;
 -- drop table if exists public.admin_profiles;</pre>
-    <div class="btnrow"><button class="btn" id="copySql">Copy migration pack</button><span class="note" id="sqlCopied" style="margin:0;align-self:center"></span></div>
+    <div class="btnrow"><button type="button" class="btn" id="copySql">Copy migration pack</button><span class="note" id="sqlCopied" aria-live="polite" style="margin:0;align-self:center"></span></div>
    </div>
   </div>
  </section>
@@ -847,7 +859,7 @@ revoke all on public.admin_profiles,
     <ul>
      <li>No founder <code>super_admin</code> seeded yet — the first admin identity does not exist until the founder creates it.</li>
      <li>Four probable RLS flaws from the audit await live confirmation (self-approve/badge/plan forgery, anonymous approved insert, CSV formula injection, draft product visibility).</li>
-     <li>Guides catalogue and website Razorpay payment + PDF delivery are in final testing, not live-connected for checkout yet. Finance screens must show this honestly, not simulate revenue.</li>
+     <li>Payment/PDF delivery is blocked on the founder items in Profile › 568-issue fix pass. Finance screens must not simulate revenue.</li>
      <li>Feed wiring is reported but the logged-in end-to-end test is pending; feed tables are absent from the local snapshot — verify live before building Module D on them.</li>
     </ul></div>
    <div class="card"><span class="tag warn">Missing — to be added in later phases</span><h3 style="margin-top:10px">Gaps Central Command must fill</h3>
@@ -868,7 +880,7 @@ revoke all on public.admin_profiles,
   <p>Master-instruction control panel for the DV AI advisor: how it talks, what it must learn about every business, how it diagnoses, the mandatory social-media engine, content and roadmap generation, memory and privacy, adaptive modes, UX, safety, build phases 1–10, the 10-category test gate, and backend coordination. Agents and automations stay disabled / approval-gated exactly as before — nothing here executes on its own.</p></div></div>
 
   <div class="card gate">
-   <h3>Honest status — DV AI is LIVE · live-tested 31 Dec 2026</h3>
+   <h3>DV AI advisor — live-tested 31 Dec 2026</h3>
    <ul>
     <li><span class="tick">✓</span><span><b>Guest chai-shop test passed:</b> a free-form Hinglish conversation returned <b>3 business ideas, a social-media strategy and a roadmap</b> — real AI advice, not the old guided-profile script.</span></li>
     <li><span class="tick">✓</span><span><b>Reset test passed:</b> after a reset phrase the backend started genuinely fresh, with no stale profile or conversation state leaking into the new session.</span></li>
@@ -876,7 +888,7 @@ revoke all on public.admin_profiles,
     <li><span class="tick">✓</span><span><b>App on the real backend:</b> the app now uses the same real <code>advisor-chat</code> backend as the website. There is <b>no questionnaire anywhere</b> — not as a welcome flow and not as an error fallback; if the backend errors, the user sees only a short retry message.</span></li>
     <li><span class="tick">✓</span><span><b>Clean-chat fix:</b> compact chat header, quick-reply chips in one row, composer fixed above the bottom navigation, and no overlapping or cut-off text in the chat screen.</span></li>
     <li><span class="stop">■</span><span><b>Hello short-greeting test gate:</b> after the founder's report that “Hello” triggered a long lecture, “Hello” is now an explicit pass/fail gate — a short greeting only, no lecture and no questionnaire — to be verified on both website and app before the chat fix is claimed proven.</span></li>
-    <li><span class="stop">■</span><span><b>Still not live:</b> Phone OTP is <b>opening soon</b> (email login today), the guides catalogue and website payment / PDF delivery are in <b>final testing</b>, and the <b>native app is not live</b> yet.</span></li>
+    <li><span class="stop">■</span><span><b>Separate from this advisor:</b> agents A–P, payment, Phone OTP and the native app are not live — that status is stated once in Profile › 568-issue fix pass.</span></li>
    </ul>
   </div>
 
@@ -937,9 +949,9 @@ revoke all on public.admin_profiles,
     <li><span class="tick">✓</span><span><b>Cause 3 — placeholder links with <code>target="_blank"</code>:</b> internal/hash/signed-file placeholder links (<code>href="#"</code>) rendered with <code>_blank</code> open a fresh tab of the same page if a click handler misses. Fix: <code>_blank</code> removed from every internal/hash/placeholder link; external links keep it only when explicitly external, with <code>rel="noopener noreferrer"</code> and a clear label.</span></li>
     <li><span class="tick">✓</span><span><b>Cause 4 — chat form had no explicit same-tab guard:</b> per MDN, <code>target="_self"</code> is the same-context default and <code>formtarget</code> on a submit button overrides the form. Fix: chat form <code>target="_self"</code>, send button <code>formtarget="_self"</code>, submit <code>preventDefault</code> kept plus an inline guard returning false, so even a script failure cannot navigate, reload or open a tab. Enter-to-send stays in-page. No <code>&lt;base target&gt;</code> anywhere — confirmed absent, kept absent.</span></li>
     <li><span class="tick">✓</span><span><b>This page (Central Command):</b> no chat, no <code>target="_blank"</code>, no <code>window.open</code> — confirmed by audit. The same-tab guard below is now live here: hash links scroll in-page without native navigation, internal links and forms are forced to <code>_self</code>, and every button is <code>type="button"</code> unless it is an explicit submit.</span></li>
-    <li><span class="tick">✓</span><span><b>Honest status updated 31 Dec 2026:</b> DV AI ADVISOR · <b>LIVE</b> — the backend Gemini-first send path passed its live tests (guest chai-shop Hinglish: 3 ideas + social strategy + roadmap; reset: backend fresh; salon: 7-day calendar). Phone OTP remains opening soon, guides catalogue/payment remains in final testing, and the native app is not live.</span></li>
+    <li><span class="tick">✓</span><span><b>DV AI advisor evidence, 31 Dec 2026:</b> the backend Gemini-first send path passed its live tests (guest chai-shop Hinglish: 3 ideas + social strategy + roadmap; reset: backend fresh; salon: 7-day calendar). This is advisor evidence only — it does not make agents or payment live.</span></li>
    </ul>
-   <p style="margin-top:10px"><b>Test gate (all four surfaces):</b> no <code>&lt;base</code> · no <code>formtarget="_blank"</code> · chat form <code>target="_self"</code> · no internal <code>target="_blank"</code> · same-tab guard present · no auto-opening panel or scroll/focus steal during chat · reset phrase clears old message bubbles from the chat screen · “Hello” returns a short greeting only (no lecture, no questionnaire) · clean chat (compact header, one-row chips, composer above bottom nav, no overlap) · app uses the same real <code>advisor-chat</code> backend as the website · honest status present (DV AI live; Phone OTP opening soon; guides catalogue/payment final testing; native app not live) · no personal-business list, music, media or personal-brand showcase; Home big image “Founder - DVOFFICIAL” only, nothing founder in Profile; post types Image/Reel/Carousels/Story/Thoughts; trending Nearby/State/Country/Global; Green Tick/Trust small badge/₹369 line only, no explanatory boxes · no public phone number · website copy 100% professional English. Backend pattern now live: Gemini called first with the personalised-business-intelligence system prompt, answer first with at most one follow-up question, no questionnaire anywhere — on Gemini error/timeout only a short retry message to the user, with error logging (no secret/PII), CORS on every response including OPTIONS, rate/input caps, and rotation of the briefly exposed Gemini key.</p>
+   <p style="margin-top:10px"><b>Test gate (all four surfaces):</b> no <code>&lt;base</code> · no <code>formtarget="_blank"</code> · chat form <code>target="_self"</code> · no internal <code>target="_blank"</code> · same-tab guard present · no auto-opening panel or scroll/focus steal during chat · reset phrase clears old message bubbles from the chat screen · “Hello” returns a short greeting only (no lecture, no questionnaire) · clean chat (compact header, one-row chips, composer above bottom nav, no overlap) · app uses the same real <code>advisor-chat</code> backend as the website · single consolidated status in Profile › 568-issue fix pass · no personal-business list, music, media or personal-brand showcase; Home big image “Founder - DVOFFICIAL” only, nothing founder in Profile; post types Image/Reel/Carousels/Story/Thoughts; trending Nearby/State/Country/Global; Green Tick/Trust small badge/₹369 line only, no explanatory boxes · no public phone number · website copy 100% professional English. Backend pattern now live: Gemini called first with the personalised-business-intelligence system prompt, answer first with at most one follow-up question, no questionnaire anywhere — on Gemini error/timeout only a short retry message to the user, with error logging (no secret/PII), CORS on every response including OPTIONS, rate/input caps, and rotation of the briefly exposed Gemini key.</p>
   </div>
  </section>
 
@@ -958,15 +970,15 @@ revoke all on public.admin_profiles,
   <p>Tap any module to expand its scope and the existing tables it reuses. Filter by delivery phase to see what ships when.</p></div></div>
   <div class="tools">
    <input id="q" type="search" placeholder="Search modules — try “refund”, “moderation”, “MFA”…" aria-label="Search modules">
-   <button class="chip on" data-stage="all">All phases</button>
-   <button class="chip" data-stage="3">Phase 3</button>
-   <button class="chip" data-stage="4">Phase 4</button>
-   <button class="chip" data-stage="5">Phase 5</button>
-   <button class="chip" data-stage="6">Phase 6</button>
-   <button class="chip" data-stage="7">Phase 7</button>
+   <button type="button" class="chip on" data-stage="all" aria-pressed="true">All phases</button>
+   <button type="button" class="chip" data-stage="3" aria-pressed="false">Phase 3</button>
+   <button type="button" class="chip" data-stage="4" aria-pressed="false">Phase 4</button>
+   <button type="button" class="chip" data-stage="5" aria-pressed="false">Phase 5</button>
+   <button type="button" class="chip" data-stage="6" aria-pressed="false">Phase 6</button>
+   <button type="button" class="chip" data-stage="7" aria-pressed="false">Phase 7</button>
   </div>
   <div class="mods" id="mods"></div>
-  <p class="note" id="modcount"></p>
+  <p class="note" id="modcount" aria-live="polite"></p>
  </section>
 
  <!-- RBAC -->
@@ -1047,10 +1059,57 @@ revoke all on public.admin_profiles,
     <div class="eco-item"><b>DV Ventures</b><p>Professional partners, implementation support, collaborations and future ecosystem businesses.</p></div>
    </div>
   </div>
-  <!-- ========== SINGLE CONSOLIDATED STATUS SECTION ========== -->
+  <!-- ========== 568-ISSUE AUDIT FIX PASS: SINGLE CONSOLIDATED STATUS ==========
+       Status is stated once, here. Other views point here instead of
+       repeating final-testing / not-live / opening-soon lines. -->
+  <div class="card" id="audit-568" aria-labelledby="audit568Title" style="margin-bottom:14px">
+   <h3 id="audit568Title">568-issue audit — fix pass record · 31 Dec 2026</h3>
+   <p><b>Verdict B — internal testing, not audit-ready.</b> The frontend fixes below are done and recorded; the backend blockers below still need the founder, so nothing is called premium, final, launch-ready or audit-ready. <b>No fake live claim:</b> agents A–P are designed, not executing in production, and payment checkout is not live. The DV AI advisor chat evidence (live-tested 31 Dec 2026) is separate from both.</p>
+   <div class="spec-cols">
+    <div class="spec-block"><h4>Founder vision rules — locked</h4><ul>
+     <li><b>Home only:</b> one big image, text <b>“Founder - DVOFFICIAL”</b> only, then the endless business feed. <b>Nothing founder in Profile.</b></li>
+     <li><b>Post types only:</b> Image · Reel · Carousels · Story · Thoughts.</li>
+     <li><b>Discover:</b> Trending <b>Nearby · State · Country · Global</b>, Requirements, Opportunities, DV Nation Plans. Marketplace is Buy / Sell / Guides only.</li>
+     <li><b>Green Tick:</b> ₹369/month, small Plans line only — tick, business identity, a little more visibility. No big explanatory box.</li>
+     <li><b>Trust Score:</b> small badge only, earned only, never buyable. No explanatory box on the platform.</li>
+     <li><b>Not shown anywhere:</b> the founder’s own businesses, music, or demo/fake businesses, profiles or posts. Professional business platform for members, one feature in one fixed home: Home / Discover / DV AI / Marketplace / Profile.</li>
+    </ul></div>
+    <div class="spec-block"><h4>Frontend fixes — done in this pass</h4><ul>
+     <li>Founder vision rules above applied to Home, Discover, Marketplace and Profile; demo/fake content removed and not re-added.</li>
+     <li>Repeated “final testing / not live yet / opening soon” disclaimers removed from Home and the other views — status now lives once, in this record.</li>
+     <li>Accessibility: labels on search, menu, install and feed controls; <code>aria-expanded</code> / <code>aria-current</code> / <code>aria-pressed</code> state; decorative icons hidden from assistive tech; skip link; visible gold focus on links, buttons, inputs and selects; reduced-motion respected.</li>
+     <li>No fake live agents or payment: top status and Home feed corrected to Verdict B; DV AI advisor live-test evidence kept separate from agents A–P and from payment.</li>
+     <li>Structured screens kept: one purpose per screen, no scattered marketing/pillar cards on Home, same-tab navigation, no letter circles.</li>
+    </ul></div>
+   </div>
+   <h4 style="margin:18px 0 4px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold)">Backend blockers — exact founder actions</h4>
+   <p>Nothing below can be finished from the frontend. Secrets are entered by the founder in the backend/admin only — never in chat.</p>
+   <div class="tblwrap blockers"><table aria-label="Backend blockers needing the founder">
+    <tr><th scope="col">Blocker</th><th scope="col">Founder action</th><th scope="col">Blocks</th></tr>
+    <tr><td>1 · Founder login</td><td>Create the founder account, enrol MFA, seed <code>super_admin</code> server-side; then logged-in feed/post test + negative permission tests.</td><td>Admin access, Gate 0</td></tr>
+    <tr><td>2 · Razorpay key + payment test</td><td>Enter the Razorpay Key ID in Admin &gt; Plans &amp; Billing (secret backend-only); run a real payment + PDF-delivery test.</td><td>Guides checkout, Green Tick ₹369 payment</td></tr>
+    <tr><td>3 · SMS OTP provider</td><td>Choose and connect the SMS OTP provider account (sender/template approval if the provider requires it).</td><td>Phone OTP login — email is the current route</td></tr>
+    <tr><td>4 · Legal / GSTIN / grievance details</td><td>Provide the legal entity name, GSTIN and grievance contact details to publish. Personal phone number is not published.</td><td>Legal pages, invoicing, compliance</td></tr>
+    <tr><td>5 · Gemini / Supabase key rotation</td><td>Rotate the exposed Gemini and Supabase keys, update backend secrets only, retest <code>advisor-chat</code> and RLS negative tests.</td><td>Security sign-off</td></tr>
+    <tr><td>6 · Staging / backup</td><td>Approve staging setup; prove backup + restore drill before any production database change.</td><td>Safe releases, recovery</td></tr>
+    <tr><td>7 · Sentry DSN</td><td>Provide/confirm the Sentry DSN for website + app error-tracking wiring.</td><td>Error monitoring</td></tr>
+   </table></div>
+   <div class="spec-cols">
+    <div class="spec-block"><h4>Live vs not yet — stated once</h4><ul>
+     <li><b>DV AI advisor chat — live-tested 31 Dec 2026</b> on website and app, same real <code>advisor-chat</code> backend, no questionnaire; error shows a short retry message. “Hello” short-greeting gate still verified before the chat fix is called proven.</li>
+     <li><b>Agents A–P — not executing.</b> Designed with caps, gates and kill switches; execution unlocks phase by phase after approval.</li>
+     <li><b>Payment — not live.</b> Guides checkout and Green Tick ₹369 wait on blocker 2. No simulated revenue.</li>
+     <li><b>Phone OTP — not live</b> (blocker 3). <b>Native app — not live;</b> website + app-like phone version is the current route.</li>
+    </ul></div>
+    <div class="spec-block"><h4>Verdict</h4><ul>
+     <li><b>Verdict B — internal testing, not audit-ready.</b> Frontend fix pass recorded above; audit readiness waits on the seven founder blockers and the tests they unlock.</li>
+     <li>No premium / final / launch claim until the founder approves it himself.</li>
+    </ul></div>
+   </div>
+  </div>
   <div class="card" id="app-restructure-spec">
-   <h3>New structure — exact spec &amp; single status · 31 Dec 2026</h3>
-   <p>This is the one status section for the app. Repeated “final testing / not live yet” lines are removed from Home and the other views; everything below is stated once, here. Status: <b>Verdict B — internal testing, founder approval pending</b>. The new structure below is recorded and being tested internally; it is not called premium, final or launch-ready, and completion is claimed only after the founder approves it himself. Existing functionality (<code>show()</code>, bottom navigation, DV AI chat) must keep working, and every major view carries a clear HTML comment (<code>&lt;!-- ========== HOME VIEW ========== --&gt;</code> and likewise for the other four).</p>
+   <h3>New structure — exact spec · 31 Dec 2026</h3>
+   <p>Structure spec only — live/not-yet status is stated once in the 568-issue record above. Existing functionality (<code>show()</code>, bottom navigation, DV AI chat) must keep working, and every major view carries a clear HTML comment (<code>&lt;!-- ========== HOME VIEW ========== --&gt;</code> and likewise for the other four).</p>
    <div class="spec-cols">
     <div class="spec-block"><h4>Exactly 5 tabs · view ownership</h4><ul>
      <li><b>1 · Home</b> — one big image, text <b>“Founder - DVOFFICIAL”</b> only, then an <b>endless business feed</b>. Post types: <b>Image · Reel · Carousels · Story · Thoughts</b>. No scattered marketing or pillar cards on Home.</li>
@@ -1082,15 +1141,7 @@ revoke all on public.admin_profiles,
      <li><b>Discover — decided, 31 Dec 2026.</b> Trending Nearby/State/Country/Global, Requirements, Opportunities, Plans. Marketplace is Buy / Sell / Guides only.</li>
      <li><b>Trust + Green Tick — decided, 31 Dec 2026.</b> Trust badge earned only, never buyable. Green Tick ₹369/month. Small badge/line only — <b>no explanatory boxes on the platform</b>.</li>
      <li><b>Profile</b> — nothing founder in Profile; small Trust/Green Tick badge-line only. Remaining design ideas still await approval — build only what is approved.</li>
-     <li><b>Verdict B</b> — internal testing only, founder approval pending. No premium/final/launch claim is made anywhere until he approves.</li>
-    </ul></div>
-    <div class="spec-block"><h4>Live vs not yet — stated once</h4><ul>
-     <li><b>New structure — Verdict B, internal testing.</b> Home big image “Founder - DVOFFICIAL” + endless feed (Image/Reel/Carousels/Story/Thoughts); Discover trending Nearby/State/Country/Global; Marketplace Buy / Sell / Guides; approval still pending.</li>
-     <li><b>DV AI Advisor — LIVE.</b> Live-tested 31 Dec 2026; app and website use the same real <code>advisor-chat</code> backend, no questionnaire anywhere, error shows a short retry message. Clean chat: compact header, one-row chips, composer above the bottom navigation, no overlap. “Hello” must get a short greeting only — that gate is verified on website and app before the chat fix is called proven.</li>
-     <li><b>Green Tick — opening soon.</b> ₹369/month, small line only. Trust badge earned only, never buyable. No explanatory boxes.</li>
-     <li><b>Guides — final testing.</b> Catalogue and website payment / PDF delivery are not live for checkout until that test passes.</li>
-     <li><b>Phone OTP — opening soon.</b> Email is the current login route; SMS setup is still pending.</li>
-     <li><b>Native app — not live yet.</b> The website and its app-like phone version are the current route.</li>
+     <li><b>Verdict B</b> — see the 568-issue record above.</li>
     </ul></div>
    </div>
   </div>
@@ -1099,8 +1150,8 @@ revoke all on public.admin_profiles,
    <p style="margin-bottom:12px">Founder verdicts on 31 Dec 2026: the interface was not structured or professional enough for the platform, and the story-style letter circles on the app home looked cheap. The platform is now structured in one fixed order — Home / Discover / DV AI / Marketplace / Profile, one purpose per screen. Home is feed-first: compact top, search, feed — no shortcut grid repeating the navigation; the long Seven Pillars / ecosystem and marketing cards no longer sit scattered on Home, they live in About / Explore. No letter placeholders, small dismissible install banner, no full-screen hero — on the app and, where the same pattern appears, the website. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
    <div class="tblwrap"><table>
     <tr><th>Surface</th><th>Standard applied</th><th>Status</th></tr>
-    <tr><td><b>Website</b></td><td>Same new structure where it applies: Home big image “Founder - DVOFFICIAL” only + endless feed (Image/Reel/Carousels/Story/Thoughts), Discover = Trending Nearby/State/Country/Global / Requirements / Opportunities / Plans (Green Tick ₹369/month small line), Marketplace = Buy / Sell / Guides, Profile = no founder, small Trust/Green Tick badge-line, no explanatory boxes; structured navigation, consistent sections/cards, black-gold, no letter circles</td><td><span class="tag warn">Verdict B · internal testing · founder approval pending</span></td></tr>
-    <tr><td><b>App (app-like phone version)</b></td><td>New structure above: exactly 5 tabs (Home / Discover / DV AI center / Marketplace / Profile); Home = big image “Founder - DVOFFICIAL” only + endless feed, post types Image/Reel/Carousels/Story/Thoughts; Discover = Trending Nearby/State/Country/Global, Requirements, Opportunities, Plans (Green Tick ₹369/month small line only); Marketplace = Buy / Sell / Guides only; Profile = nothing founder, small Trust badge (earned only) + Green Tick ₹369 line, no explanatory boxes; a generic professional business platform for members — no founder businesses, no business list, no music, media or personal-brand content; one consolidated status section; HTML comment on every major view; <code>show()</code>, bottom nav and DV AI chat kept working</td><td><span class="tag warn">Verdict B · internal testing · founder approval pending</span></td></tr>
+    <tr><td><b>Website</b></td><td>Same new structure where it applies: Home big image “Founder - DVOFFICIAL” only + endless feed (Image/Reel/Carousels/Story/Thoughts), Discover = Trending Nearby/State/Country/Global / Requirements / Opportunities / Plans (Green Tick ₹369/month small line), Marketplace = Buy / Sell / Guides, Profile = no founder, small Trust/Green Tick badge-line, no explanatory boxes; structured navigation, consistent sections/cards, black-gold, no letter circles</td><td><span class="tag warn">Verdict B · internal testing</span></td></tr>
+    <tr><td><b>App (app-like phone version)</b></td><td>New structure above: exactly 5 tabs (Home / Discover / DV AI center / Marketplace / Profile); Home = big image “Founder - DVOFFICIAL” only + endless feed, post types Image/Reel/Carousels/Story/Thoughts; Discover = Trending Nearby/State/Country/Global, Requirements, Opportunities, Plans (Green Tick ₹369/month small line only); Marketplace = Buy / Sell / Guides only; Profile = nothing founder, small Trust badge (earned only) + Green Tick ₹369 line, no explanatory boxes; a generic professional business platform for members — no founder businesses, no business list, no music, media or personal-brand content; one consolidated status section; HTML comment on every major view; <code>show()</code>, bottom nav and DV AI chat kept working</td><td><span class="tag warn">Verdict B · internal testing</span></td></tr>
     <tr><td><b>DV AI chat (website + app)</b></td><td>Same real <code>advisor-chat</code> backend on both; compact header, one-row chips, composer above bottom nav, no overlap; no questionnaire — error shows a short retry message</td><td><span class="tag warn">Hello short-greeting gate</span></td></tr>
     <tr><td><b>Admin — Central Command (this page)</b></td><td>One fixed nav per screen size (sidebar on desktop, bottom 5 tabs on phone), grouped Home / Discover / DV AI / Marketplace / Profile with subsections under their home; compact top, search, status feed; detail in About / Explore; no letter circles, no full-screen hero</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
     <tr><td><b>Brand rule (corrected)</b></td><td>DV only on the six existing fields — DV Market, DV Intelligence, DV AI, DV Products, DV Network, DV Ventures. No DV added to Marketplace categories/fields/listings or anywhere else. No personal businesses (no business list), music, media or personal brand shown anywhere; founder only on Home as one big image, “Founder - DVOFFICIAL”; nothing founder in Profile</td><td><span class="tag ok">Corrected · standing rule</span></td></tr>
@@ -1128,7 +1179,7 @@ revoke all on public.admin_profiles,
     <h3>Honest status — read this first</h3>
     <ul>
      <li><span class="tick">✓</span><span><b>Done:</b> Phase 0 architecture, Phase 1 auth/RBAC pack, and this full Agent OS design with testable in-page prototypes.</span></li>
-     <li><span class="stop">■</span><span><b>Not live yet:</b> no agent is executing in production and no real admin login runs from this static page. Live execution needs your founder account + MFA, the approved migration, and the separate server deployment.</span></li>
+     <li><span class="stop">■</span><span><b>Verdict B — internal testing, not audit-ready.</b> Exact founder blockers are listed once in Profile › 568-issue fix pass.</span></li>
      <li><span class="stop">■</span><span><b>Your tap unlocks it:</b> the founder runbook and the decisions at the bottom. Password, MFA codes and API keys are never shared in chat.</span></li>
     </ul>
    </div>
@@ -1141,17 +1192,17 @@ revoke all on public.admin_profiles,
   <div class="decisions" id="decisions"></div>
   <div class="summary">
    <pre id="summary">Approval summary will appear here as you choose…</pre>
-   <button class="btn" id="copy">Copy approval summary</button>
-   <span class="note" id="copied" style="margin-left:10px"></span>
+   <button type="button" class="btn" id="copy">Copy approval summary</button>
+   <span class="note" id="copied" aria-live="polite" style="margin-left:10px"></span>
   </div>
  </section>
 
  <footer>
   <span>DV Nation Central Command · Autonomous Agent Operating System · 31 Dec 2026</span>
-  <span>Existing DV NATION COMMUNITY Supabase only · DVCONSTRUCTION untouched · No agent executing in production · No production change made</span>
+  <span>Verdict B · Internal testing, not audit-ready · Existing DV NATION COMMUNITY Supabase only · DVCONSTRUCTION untouched</span>
  </footer>
 </div>
-</div><!-- /.main -->
+</main><!-- /.main -->
 
 <script>
 var MODULES=[
@@ -1180,7 +1231,7 @@ function renderMods(){
   if(stageFilter!=='all'&&String(m[3])!==stageFilter)return;
   if(q&&hay.indexOf(q)<0)return;
   shown++;
-  html+='<button class="mod" aria-expanded="false"><div class="mod-top"><div class="letter">'+m[0]+'</div><div><h3>'+m[1]+'</h3><div class="sub">'+m[2]+'</div></div><div class="meta"><span class="tag">Phase '+m[3]+'</span></div></div>'
+  html+='<button type="button" class="mod" aria-expanded="false" aria-label="Module '+m[0]+': '+m[1]+'"><div class="mod-top"><div class="letter">'+m[0]+'</div><div><h3>'+m[1]+'</h3><div class="sub">'+m[2]+'</div></div><div class="meta"><span class="tag">Phase '+m[3]+'</span></div></div>'
    +'<div class="body"><ul>'+m[4].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="reuse">Reuses: <code>'+m[5]+'</code></div></div>'
    +'<span class="chev">Tap to expand scope +</span></button>';
  });
@@ -1197,8 +1248,8 @@ function renderMods(){
 document.getElementById('q').addEventListener('input',renderMods);
 Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){
  c.addEventListener('click',function(){
-  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
-  c.classList.add('on');stageFilter=c.getAttribute('data-stage');renderMods();
+  c.parentNode.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+  c.classList.add('on');c.setAttribute('aria-pressed','true');stageFilter=c.getAttribute('data-stage');renderMods();
  });
 });
 renderMods();
@@ -1224,11 +1275,11 @@ tbl.innerHTML='<tr><th>Role</th>'+PERMS.map(function(p){return '<th class="c">'+
  +ROLES.map(function(r,i){return '<tr data-role="'+i+'"><td><b>'+r[0]+'</b></td>'+r[1].map(function(v){
    return '<td class="c">'+(v===1?'<span class="yes">●</span>':v===2?'<span class="dual">◐</span>':'<span class="no">—</span>')+'</td>'}).join('')+'</tr>'}).join('');
 var rb=document.getElementById('rolebtns');
-rb.innerHTML=ROLES.map(function(r,i){return '<button class="chip" data-i="'+i+'">'+r[0]+'</button>'}).join('');
+rb.innerHTML=ROLES.map(function(r,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="false" aria-label="Highlight role '+r[0]+'">'+r[0]+'</button>'}).join('');
 rb.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
- rb.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
- b.classList.add('on');
+ rb.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+ b.classList.add('on');b.setAttribute('aria-pressed','true');
  tbl.querySelectorAll('tr[data-role]').forEach(function(tr){tr.classList.toggle('sel',tr.getAttribute('data-role')===b.getAttribute('data-i'))});
 });
 
@@ -1259,7 +1310,7 @@ var chosen={};
 var decEl=document.getElementById('decisions');
 decEl.innerHTML=DECISIONS.map(function(d,i){
  return '<div class="dec"><h3>'+d[0]+'</h3><p>'+d[1]+'</p><div class="opts">'+d[2].map(function(o){
-  return '<button class="opt" data-d="'+i+'" data-v="'+o+'">'+o+'</button>'}).join('')+'</div></div>';
+  return '<button type="button" class="opt" data-d="'+i+'" data-v="'+o+'" aria-pressed="false">'+o+'</button>'}).join('')+'</div></div>';
 }).join('');
 function summary(){
  var lines=['DV NATION CENTRAL COMMAND — AGENT OS APPROVAL','Date: 31 Dec 2026',''];
@@ -1270,8 +1321,8 @@ function summary(){
 decEl.addEventListener('click',function(e){
  var b=e.target.closest('.opt');if(!b)return;
  var d=b.getAttribute('data-d');
- decEl.querySelectorAll('.opt[data-d="'+d+'"]').forEach(function(x){x.classList.remove('on')});
- b.classList.add('on');chosen[d]=b.getAttribute('data-v');summary();
+ decEl.querySelectorAll('.opt[data-d="'+d+'"]').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+ b.classList.add('on');b.setAttribute('aria-pressed','true');chosen[d]=b.getAttribute('data-v');summary();
 });
 summary();
 document.getElementById('copy').addEventListener('click',function(){
@@ -1307,7 +1358,7 @@ function renderFleet(){
   if(riskFilter!=='all'&&a[4]!==riskFilter)return;
   if(q&&hay.indexOf(q)<0)return;
   shown++;
-  html+='<button class="mod agent" aria-expanded="false"><div class="mod-top"><div class="letter">'+a[0]+'</div><div><h3>'+a[1]+'</h3><div class="sub">'+a[2]+'</div></div><div class="meta"><span class="cap">Cap L'+a[3]+'</span><div style="margin-top:6px"><span class="tag '+(a[4]==='Critical'?'bad':a[4]==='High'?'warn':'ok')+'">'+a[4]+' risk</span></div></div></div>'
+  html+='<button type="button" class="mod agent" aria-expanded="false" aria-label="Agent '+a[0]+': '+a[1]+'"><div class="mod-top"><div class="letter">'+a[0]+'</div><div><h3>'+a[1]+'</h3><div class="sub">'+a[2]+'</div></div><div class="meta"><span class="cap">Cap L'+a[3]+'</span><div style="margin-top:6px"><span class="tag '+(a[4]==='Critical'?'bad':a[4]==='High'?'warn':'ok')+'">'+a[4]+' risk</span></div></div></div>'
    +'<div class="body"><dl class="kv"><dt>Inputs</dt><dd>'+a[5]+'</dd><dt>Tools</dt><dd>'+a[6]+'</dd><dt>Outputs</dt><dd>'+a[7]+'</dd><dt>Human gate</dt><dd>'+a[8]+'</dd><dt>KPIs</dt><dd>'+a[9]+'</dd><dt>Kill switch</dt><dd><span class="kill">Per-agent pause</span> · module pause · global stop</dd></dl></div>'
    +'<span class="chev">Tap for operating card +</span></button>';
  });
@@ -1324,8 +1375,8 @@ function renderFleet(){
 document.getElementById('aq').addEventListener('input',renderFleet);
 Array.prototype.forEach.call(document.querySelectorAll('.achip'),function(c){
  c.addEventListener('click',function(){
-  document.querySelectorAll('.achip').forEach(function(x){x.classList.remove('on')});
-  c.classList.add('on');riskFilter=c.getAttribute('data-risk');renderFleet();
+  document.querySelectorAll('.achip').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+  c.classList.add('on');c.setAttribute('aria-pressed','true');riskFilter=c.getAttribute('data-risk');renderFleet();
  });
 });
 renderFleet();
@@ -1340,13 +1391,13 @@ var LEVELS=[
 [5,"Prohibited Autonomy","Nothing. These actions are never autonomous at any maturity level.","Humans only, with dual approval and full audit.","Moving money, granting Super Admin, deleting accounts/data, changing RLS/production config, reading secrets, touching DVCONSTRUCTION.","Everything on this list — permanently."]
 ];
 var ladderEl=document.getElementById('ladder');
-ladderEl.innerHTML=LEVELS.map(function(l,i){return '<button class="rung'+(i===1?' on':'')+'" data-i="'+i+'"><b>L'+l[0]+'</b><span>'+l[1]+'</span></button>'}).join('');
+ladderEl.innerHTML=LEVELS.map(function(l,i){return '<button type="button" class="rung'+(i===1?' on':'')+'" data-i="'+i+'" aria-pressed="'+(i===1)+'" aria-label="Autonomy level '+l[0]+': '+l[1]+'"><b>L'+l[0]+'</b><span>'+l[1]+'</span></button>'}).join('');
 function showLevel(i){
  var l=LEVELS[i];
  document.getElementById('levelDetail').innerHTML='<h3>Level '+l[0]+' · '+l[1]+'</h3><dl class="kv" style="margin-top:10px">'
   +'<dt>Agent may</dt><dd>'+l[2]+'</dd><dt>Human keeps</dt><dd>'+l[3]+'</dd><dt>Example</dt><dd>'+l[4]+'</dd><dt>Never at this level</dt><dd>'+l[5]+'</dd>'
   +'<dt>Promotion rule</dt><dd>Measured accuracy above threshold in shadow mode + negative tests pass + founder approval. Serious error = instant demotion.</dd></dl>';
- ladderEl.querySelectorAll('.rung').forEach(function(r,j){r.classList.toggle('on',j===i)});
+ ladderEl.querySelectorAll('.rung').forEach(function(r,j){r.classList.toggle('on',j===i);r.setAttribute('aria-pressed',j===i?'true':'false')});
 }
 ladderEl.addEventListener('click',function(e){var b=e.target.closest('.rung');if(b)showLevel(+b.getAttribute('data-i'))});
 showLevel(1);
@@ -1534,7 +1585,7 @@ document.getElementById('copySql').addEventListener('click',function(){
   }
   if(btn)btn.addEventListener('click',function(){setNav(!document.body.classList.contains('nav-open'));});
   if(scrim)scrim.addEventListener('click',function(){setNav(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('nav-open')){setNav(false);if(btn)btn.focus();}});
 
   document.querySelectorAll('.side-nav a,.side-top').forEach(function(a){
     a.addEventListener('click',function(){setNav(false);});
@@ -1560,6 +1611,7 @@ document.getElementById('copySql').addEventListener('click',function(){
   var form=document.getElementById('commandComposer'),input=document.getElementById('composerInput'),out=document.getElementById('composerOut');
   /* One fixed home per feature: search only ever lands in that home. */
   var routes=[
+    [/568|audit|blocker|razorpay|sms|otp provider|gstin|grievance|legal|sentry|staging|backup|rotation|verdict/,'#audit-568'],
     [/approv|tap|decision/,'#approval'],[/agent|fleet/,'#agents'],[/autonom|level/,'#autonomy'],
     [/auth|login|mfa/,'#stage2'],[/permission|rbac|matrix/,'#rbac'],[/architect/,'#architecture'],
     [/inspect|reuse/,'#inspection'],[/module/,'#modules'],[/roadmap|phase|cost|release/,'#roadmap'],
@@ -1567,7 +1619,7 @@ document.getElementById('copySql').addEventListener('click',function(){
     [/trust|bharosa|score/,'#profile-trust'],[/green tick|tick|369|perks?/,'#plans'],
     [/trending|requirement|opportunit|\bplans?\b/,'#discover-decision'],
     [/guide|product|market|listing|seller|buy|sell/,'#marketplace-scope'],
-    [/otp|status|live|app|restructure|structure|verdict|endless|category|categories|tab|explore|about|founder|ecosystem|pillar/,'#explore'],
+    [/otp|status|live|app|restructure|structure|endless|category|categories|tab|explore|about|founder|ecosystem|pillar/,'#explore'],
     [/profile/,'#profile'],[/discover/,'#discover'],[/home|feed/,'#home']
   ];
   if(form)form.addEventListener('submit',function(e){
@@ -1603,7 +1655,7 @@ document.getElementById('copySql').addEventListener('click',function(){
     else if(el.id==='profile')view='profile';
     el.setAttribute('data-view',view);
   });}
-  var hashView={'':'home','home':'home','home-feed':'home','discover':'discover','discover-decision':'discover','plans':'discover','agents':'discover','autonomy':'discover','stage2':'discover','architecture':'discover','inspection':'discover','dv-ai':'dv-ai','marketplace':'marketplace','marketplace-scope':'marketplace','modules':'marketplace','rbac':'marketplace','database':'marketplace','roadmap':'marketplace','profile':'profile','profile-trust':'profile','explore':'profile','about':'profile','app-restructure-spec':'profile','approval':'profile'};
+  var hashView={'':'home','home':'home','home-feed':'home','discover':'discover','discover-decision':'discover','plans':'discover','agents':'discover','autonomy':'discover','stage2':'discover','architecture':'discover','inspection':'discover','dv-ai':'dv-ai','marketplace':'marketplace','marketplace-scope':'marketplace','modules':'marketplace','rbac':'marketplace','database':'marketplace','roadmap':'marketplace','profile':'profile','profile-trust':'profile','audit-568':'profile','explore':'profile','about':'profile','app-restructure-spec':'profile','approval':'profile'};
   function showView(v){
     if(wrap)Array.prototype.forEach.call(wrap.children,function(el){
       el.classList.toggle('view-hidden',el.getAttribute('data-view')!==v);
