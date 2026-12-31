@@ -339,7 +339,7 @@ footer{margin-top:48px}
 
 /* ===== Structured platform order: Home / Discover / DV AI / Marketplace / Profile =====
    Home is feed-first: compact welcome, composer, feed, compact shortcuts.
-   Long detail (status, ecosystem, About Founder) lives in Explore, not on Home.
+   Long detail (status, ecosystem, About) lives in Explore, not on Home.
    DV prefix only on the six existing fields: DV Market, DV Intelligence,
    DV AI, DV Products, DV Network, DV Ventures. Nothing else gets DV added. */
 .anchor{scroll-margin-top:calc(var(--topbar) + 64px)}
@@ -402,54 +402,70 @@ footer{margin-top:48px}
  .topbar .pill{white-space:nowrap;flex:none}
 }
 
+/* One feature, one fixed home: Home / Discover / DV AI / Marketplace / Profile.
+   Desktop: the fixed sidebar is the only primary nav (grouped by those five
+   homes, subsections indented under their home). Phone: the fixed bottom
+   5-tab bar is the only primary nav; the drawer holds subsections only.
+   No shortcut grid, no second entry point to the same feature. */
+@media(min-width:921px){.primary-tabs{display:none}
+ .anchor,#home,section{scroll-margin-top:calc(var(--topbar) + 12px)}}
+.side-top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:800;padding:10px;border-radius:8px;min-height:40px}
+.side-top:hover{background:var(--panel2)}
+.side-top.on{color:var(--gold2);background:var(--goldbg)}
+.side-top .ic{width:18px;text-align:center;flex:none;color:var(--dim);font-size:13px}
+.side-top.on .ic{color:var(--gold)}
+.side-group .side-nav{margin:2px 0 8px 19px;padding-left:8px;border-left:1px solid var(--line)}
+.view-head{padding:28px 0 0}
+.view-head h2{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+.view-head p{color:var(--mut);font-size:13.5px;margin:0;max-width:72ch}
+@media(max-width:920px){.view-head{padding-top:20px}.view-head h2{font-size:22px}}
+.side-label-mobile{display:none}
+@media(max-width:920px){
+ .sidebar .side-top{display:none}
+ .sidebar .side-group-solo{display:none}
+ .side-label-mobile{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);padding:14px 10px 6px}
+}
+
 /* One screen, one purpose: tabs switch views, only that screen shows. */
 .view-hidden{display:none!important}
 @media print{.view-hidden{display:block!important}.primary-tabs{display:none}}
 </style>
 </head>
 <body>
-<aside class="sidebar" id="sidebar" aria-label="Central Command navigation">
+<aside class="sidebar" id="sidebar" aria-label="Main sections: Home, Discover, DV AI, Marketplace, Profile">
  <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin</span></div></div>
- <div class="side-group"><div class="side-label">Overview</div><nav class="side-nav">
-  <a href="#home"><span class="ic">⌂</span>Home</a>
+ <div class="side-group side-group-solo"><a class="side-top on" href="#home" data-view-link="home"><span class="ic">⌂</span>Home</a></div>
+ <div class="side-group"><a class="side-top" href="#discover" data-view-link="discover"><span class="ic">◎</span>Discover</a><div class="side-label-mobile">Discover</div><nav class="side-nav" aria-label="Discover sections">
   <a href="#agents"><span class="ic">⬡</span>Agent fleet A–P</a>
   <a href="#autonomy"><span class="ic">↗</span>Autonomy 0–5</a>
- </nav></div>
- <div class="side-group"><div class="side-label">Control</div><nav class="side-nav">
-  <a href="#stage2"><span class="ic">⚿</span>Auth + RBAC</a>
+  <a href="#stage2"><span class="ic">⚿</span>Auth + RBAC test</a>
   <a href="#architecture"><span class="ic">▦</span>Architecture</a>
   <a href="#inspection"><span class="ic">◎</span>Inspection</a>
  </nav></div>
- <div class="side-group"><div class="side-label">DV AI</div><nav class="side-nav">
-  <a href="#dv-ai"><span class="ic">✦</span>DV AI control</a>
- </nav></div>
- <div class="side-group"><div class="side-label">Marketplace &amp; System</div><nav class="side-nav">
+ <div class="side-group side-group-solo"><a class="side-top" href="#dv-ai" data-view-link="dv-ai"><span class="ic">✦</span>DV AI</a></div>
+ <div class="side-group"><a class="side-top" href="#marketplace" data-view-link="marketplace"><span class="ic">▤</span>Marketplace</a><div class="side-label-mobile">Marketplace</div><nav class="side-nav" aria-label="Marketplace sections">
   <a href="#modules"><span class="ic">▤</span>Modules A–P</a>
   <a href="#rbac"><span class="ic">☰</span>Permission matrix</a>
-  <a href="#database"><span class="ic">⛁</span>Database</a>
-  <a href="#roadmap"><span class="ic">➔</span>Roadmap 0–8</a>
+  <a href="#database"><span class="ic">⛁</span>Database plan</a>
+  <a href="#roadmap"><span class="ic">➔</span>Roadmap &amp; cost</a>
  </nav></div>
- <div class="side-group"><div class="side-label">Profile</div><nav class="side-nav">
+ <div class="side-group"><a class="side-top" href="#profile" data-view-link="profile"><span class="ic">✓</span>Profile</a><div class="side-label-mobile">Profile</div><nav class="side-nav" aria-label="Profile sections">
   <a href="#explore"><span class="ic">◎</span>About / Explore</a>
   <a href="#approval"><span class="ic">✓</span>Your approval</a>
  </nav></div>
- <div class="side-foot"><div class="side-status">
-  <b>Production locked</b>
-  <p>DV AI is live and live-tested. Agents are designed, not executing. Money, publishing and deletion stop for your tap.</p>
- </div></div>
 </aside>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 
 <div class="main">
 <header class="topbar">
- <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+ <button class="menu-btn" id="menuBtn" type="button" aria-label="Open section menu" aria-expanded="false">☰</button>
  <div class="crumb"><b id="crumbTitle">Home</b><span>DV Nation Central Command · Admin</span></div>
  <span class="pill gold"><span class="dot live"></span>DV AI · LIVE</span>
  <span class="pill lock"><span class="dot"></span>Production locked</span>
 </header>
 
-<nav class="primary-tabs" aria-label="Platform sections"><div class="primary-tabs-in">
- <a href="#home" class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>Home</span></a>
+<nav class="primary-tabs" aria-label="Main sections: Home, Discover, DV AI, Marketplace, Profile"><div class="primary-tabs-in">
+ <a href="#home" class="on" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>Home</span></a>
  <a href="#discover" data-tab="discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Discover</span></a>
  <a href="#dv-ai" class="ai" data-tab="dv-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.7 5L17.5 9.7l-4.8 1.7L11 16.5l-1.7-5.1L4.5 9.7l4.8-1.7L11 3z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg><span>DV AI</span></a>
  <a href="#marketplace" data-tab="marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span>Marketplace</span></a>
@@ -457,10 +473,10 @@ footer{margin-top:48px}
 </div></nav>
 
 <div class="wrap">
- <!-- HOME (feed-first, structured): compact welcome, composer, feed,
-      compact shortcut grid. Long detail lives in About / Explore below.
-      Section order everywhere: Home / Discover / DV AI / Marketplace / Profile.
-      No story-style letter circles anywhere on this surface. -->
+ <!-- ========== HOME VIEW ==========
+      Feed-first: compact welcome, search, today's feed. Nothing else lives
+      here — every feature has one fixed home in the order Home / Discover /
+      DV AI / Marketplace / Profile, and Home only points to that home. -->
  <div class="install-bar" id="installBar">
   <span><b>Add to Home Screen</b> — one-tap access.</span>
   <span class="sp"></span>
@@ -474,26 +490,22 @@ footer{margin-top:48px}
   <p class="lede">16 agents (A–P) · autonomy 0–5 · money, publishing and deletion stop for your tap.</p>
   <div class="composer">
    <form id="commandComposer">
-    <input id="composerInput" type="text" placeholder="Ask or jump to… try “approvals”, “agents”, “DV AI”, “guides”" aria-label="Ask or jump to a section" autocomplete="off">
+    <input id="composerInput" type="text" placeholder="Search — try “approvals”, “agents”, “DV AI”, “guides”" aria-label="Search sections" autocomplete="off">
     <button class="btn" type="submit">Go</button>
    </form>
    <p class="composer-out" id="composerOut" role="status"></p>
   </div>
   <div class="feed" id="home-feed" aria-label="Today's feed">
-   <div class="feed-head"><div><b>Today’s feed</b><span>Honest status · 31 Dec 2026</span></div><a href="#explore">Explore all →</a></div>
-   <a class="feed-row" href="#dv-ai"><span class="fdot live"></span><span class="ftxt"><b>DV AI Advisor — LIVE</b><span>Live-tested 31 Dec 2026 on website and app, same real backend.</span></span><span class="tag ok">Live</span><span class="chev">›</span></a>
-   <a class="feed-row" href="#explore"><span class="fdot"></span><span class="ftxt"><b>App restructure — exact spec recorded</b><span>One consolidated status section in Explore: 5 tabs, only the five real categories, view ownership and what is live vs not yet.</span></span><span class="tag warn">In progress</span><span class="chev">›</span></a>
+   <div class="feed-head"><div><b>Today’s feed</b><span>Honest status · 31 Dec 2026</span></div></div>
+   <a class="feed-row" href="#dv-ai"><span class="fdot live"></span><span class="ftxt"><b>DV AI Advisor — LIVE</b><span>DV AI · Live-tested 31 Dec 2026 on website and app, same real backend.</span></span><span class="tag ok">Live</span><span class="chev">›</span></a>
+   <a class="feed-row" href="#explore"><span class="fdot"></span><span class="ftxt"><b>App restructure — exact spec recorded</b><span>Profile › About / Explore · One consolidated status section: 5 fixed homes, member platform scope, view ownership and what is live vs not yet.</span></span><span class="tag warn">In progress</span><span class="chev">›</span></a>
   </div>
-  <nav class="shortcuts" aria-label="DV Nation shortcuts">
-   <a class="shortcut" href="#discover"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16.2 5.3a3.5 3.5 0 0 1 0 5.9M18.4 15.3c1.7.7 2.6 2.2 2.6 4.7"/></svg></span><span><b>Discover</b><span>Agents · autonomy · system</span></span><span class="chev">›</span></a>
-   <a class="shortcut primary" href="#dv-ai"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.7 5L17.5 9.7l-4.8 1.7L11 16.5l-1.7-5.1L4.5 9.7l4.8-1.7L11 3z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></span><span><b>DV AI</b><span>Live · advisor control</span></span><span class="chev">›</span></a>
-   <a class="shortcut" href="#marketplace"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span><span><b>Marketplace</b><span>Module control</span></span><span class="chev">›</span></a>
-   <a class="shortcut" href="#marketplace"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span><b>Guides</b><span>Digital products · Marketplace</span></span><span class="chev">›</span></a>
-   <a class="shortcut" href="#approval"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Approvals</b><span>Your tap decides</span></span><span class="chev">›</span></a>
-  </nav>
+
  </div>
 
+ <!-- ========== DISCOVER VIEW ========== -->
  <div class="anchor" id="discover"></div>
+ <div class="view-head"><h2>Discover</h2><p>Agent fleet, autonomy levels, auth + RBAC test, architecture and inspection — always here, in this order.</p></div>
  <!-- AGENT FLEET -->
  <section id="agents">
   <div class="sec-head"><div><div class="num">AGENT FLEET A–P</div><h2 class="serif">Sixteen agents, each with a cap and a kill switch</h2>
@@ -812,6 +824,7 @@ revoke all on public.admin_profiles,
  </section>
 
  <!-- MODULES -->
+ <!-- ========== DV AI VIEW ========== -->
  <section id="dv-ai">
   <div class="sec-head"><div><div class="num">DV AI · PRIVATE ADMIN CONTROL &amp; AUDIT · NOT PUBLIC</div><h2 class="serif">DV AI — Personalized Business Intelligence</h2>
   <p>Master-instruction control panel for the DV AI advisor: how it talks, what it must learn about every business, how it diagnoses, the mandatory social-media engine, content and roadmap generation, memory and privacy, adaptive modes, UX, safety, build phases 1–10, the 10-category test gate, and backend coordination. Agents and automations stay disabled / approval-gated exactly as before — nothing here executes on its own.</p></div></div>
@@ -845,7 +858,7 @@ revoke all on public.admin_profiles,
   <div class="card" style="margin-top:14px">
    <h3>Build phases 1–10</h3>
    <p>Phase 1 Audit existing implementation · Phase 2 Design conversational discovery · Phase 3 Adaptive personality &amp; prompting · Phase 4 Personalised business intelligence · Phase 5 Mandatory social media strategy engine · Phase 6 Persistent user business profiles · Phase 7 Integrate app &amp; website interfaces · Phase 8 Test all major categories &amp; scenarios · Phase 9 Security, privacy &amp; performance testing · Phase 10 Deployment readiness. Existing frontend, backend, Supabase, auth and AI components are reused — no duplicate tables/APIs/features, no broken functionality, production data preserved, every change tested. A UI mockup or welcome-message change never counts as implementation.</p>
-   <p style="margin-top:8px"><b>Current position:</b> DV AI is live on the backend Gemini-first send path, evidenced by the chai-shop, reset and salon live tests above, and the app now runs on that same real <code>advisor-chat</code> backend as the website, with no questionnaire anywhere (error = short retry message) and the clean-chat fix applied (compact header, one-row chips, composer above the bottom nav, no overlap). The Hello short-greeting gate must pass on website and app before that chat fix is called proven. The remaining categories in the test matrix below continue to be tested honestly — live for the tested flows is not a claim that every category has passed. Founder awards on record (exactly two): Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year.</p>
+   <p style="margin-top:8px"><b>Current position:</b> DV AI is live on the backend Gemini-first send path, evidenced by the chai-shop, reset and salon live tests above, and the app now runs on that same real <code>advisor-chat</code> backend as the website, with no questionnaire anywhere (error = short retry message) and the clean-chat fix applied (compact header, one-row chips, composer above the bottom nav, no overlap). The Hello short-greeting gate must pass on website and app before that chat fix is called proven. The remaining categories in the test matrix below continue to be tested honestly — live for the tested flows is not a claim that every category has passed.</p>
   </div>
 
   <h3 style="margin:26px 0 10px">Test gate — 10 categories, pass criteria</h3>
@@ -888,13 +901,15 @@ revoke all on public.admin_profiles,
     <li><span class="tick">✓</span><span><b>This page (Central Command):</b> no chat, no <code>target="_blank"</code>, no <code>window.open</code> — confirmed by audit. The same-tab guard below is now live here: hash links scroll in-page without native navigation, internal links and forms are forced to <code>_self</code>, and every button is <code>type="button"</code> unless it is an explicit submit.</span></li>
     <li><span class="tick">✓</span><span><b>Honest status updated 31 Dec 2026:</b> DV AI ADVISOR · <b>LIVE</b> — the backend Gemini-first send path passed its live tests (guest chai-shop Hinglish: 3 ideas + social strategy + roadmap; reset: backend fresh; salon: 7-day calendar). Phone OTP remains opening soon, guides catalogue/payment remains in final testing, and the native app is not live.</span></li>
    </ul>
-   <p style="margin-top:10px"><b>Test gate (all four surfaces):</b> no <code>&lt;base</code> · no <code>formtarget="_blank"</code> · chat form <code>target="_self"</code> · no internal <code>target="_blank"</code> · same-tab guard present · no auto-opening panel or scroll/focus steal during chat · reset phrase clears old message bubbles from the chat screen · “Hello” returns a short greeting only (no lecture, no questionnaire) · clean chat (compact header, one-row chips, composer above bottom nav, no overlap) · app uses the same real <code>advisor-chat</code> backend as the website · honest status present (DV AI live; Phone OTP opening soon; guides catalogue/payment final testing; native app not live) · founder awards exactly two (Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year) · no public phone number · website copy 100% professional English. Backend pattern now live: Gemini called first with the personalised-business-intelligence system prompt, answer first with at most one follow-up question, no questionnaire anywhere — on Gemini error/timeout only a short retry message to the user, with error logging (no secret/PII), CORS on every response including OPTIONS, rate/input caps, and rotation of the briefly exposed Gemini key.</p>
+   <p style="margin-top:10px"><b>Test gate (all four surfaces):</b> no <code>&lt;base</code> · no <code>formtarget="_blank"</code> · chat form <code>target="_self"</code> · no internal <code>target="_blank"</code> · same-tab guard present · no auto-opening panel or scroll/focus steal during chat · reset phrase clears old message bubbles from the chat screen · “Hello” returns a short greeting only (no lecture, no questionnaire) · clean chat (compact header, one-row chips, composer above bottom nav, no overlap) · app uses the same real <code>advisor-chat</code> backend as the website · honest status present (DV AI live; Phone OTP opening soon; guides catalogue/payment final testing; native app not live) · no personal-business, music, media or personal-brand showcase; founder identity minimal · no public phone number · website copy 100% professional English. Backend pattern now live: Gemini called first with the personalised-business-intelligence system prompt, answer first with at most one follow-up question, no questionnaire anywhere — on Gemini error/timeout only a short retry message to the user, with error logging (no secret/PII), CORS on every response including OPTIONS, rate/input caps, and rotation of the briefly exposed Gemini key.</p>
   </div>
  </section>
 
  <!-- ABOUT / EXPLORE: long detail lives here, never scattered on Home -->
 
+ <!-- ========== MARKETPLACE VIEW ========== -->
  <div class="anchor" id="marketplace"></div>
+ <div class="view-head"><h2>Marketplace</h2><p>Modules A–P, permission matrix, database plan, and roadmap &amp; cost — always here, in this order. Guides and digital products are controlled from here.</p></div>
  <section id="modules">
   <div class="sec-head"><div><div class="num">03 · MODULE INVENTORY</div><h2 class="serif">Sixteen modules, A to P</h2>
   <p>Tap any module to expand its scope and the existing tables it reuses. Filter by delivery phase to see what ships when.</p></div></div>
@@ -968,10 +983,12 @@ revoke all on public.admin_profiles,
  </section>
 
 <!-- DV AI PERSONALIZED BUSINESS INTELLIGENCE -->
+ <!-- ========== PROFILE VIEW ========== -->
  <div class="anchor" id="profile"></div>
+ <div class="view-head"><h2>Profile</h2><p>About / Explore and your approval decisions — always here, in this order.</p></div>
  <section id="explore">
   <div class="sec-head"><div><div class="num">ABOUT / EXPLORE · HONEST PUBLIC STATUS · 31 DEC 2026</div><h2 class="serif">Explore the platform, in one place</h2>
-  <p>Everything that used to be scattered across Home now sits here, under one heading: the ecosystem fields, what is live and what is not yet, the structure standard, and About Founder. Home stays feed-first.</p></div></div>
+  <p>Everything that used to be scattered across Home now sits here, under one heading: the ecosystem fields, what is live and what is not yet, and the structure standard. DV Nation is a professional business platform for its members — not a personal showcase. Home stays feed-first.</p></div></div>
   <div class="card" style="margin-bottom:14px">
    <h3>The ecosystem fields</h3>
    <p style="margin-bottom:8px">DV sits on these six fields only — exactly as they already are. No other category, field or listing gets DV added to it.</p>
@@ -991,22 +1008,27 @@ revoke all on public.admin_profiles,
    <div class="spec-cols">
     <div class="spec-block"><h4>Exactly 5 tabs · view ownership</h4><ul>
      <li><b>1 · Home</b> — clean hero, single status banner, Quick Actions, Today’s Business Step, Feed, Start Here cards. Nothing else scattered here.</li>
-     <li><b>2 · Discover</b> — Businesses &amp; Opportunities (only the real categories opposite) + Communities.</li>
+     <li><b>2 · Discover</b> — member Businesses &amp; Opportunities + Communities.</li>
      <li><b>3 · DV AI</b> (center) — full AI chat experience.</li>
      <li><b>4 · Marketplace</b> — RFQ / Requirements + Digital Products. Guides live here, not in a separate buried view.</li>
      <li><b>5 · Profile</b> — Profile + Messages + Notifications + Settings.</li>
     </ul></div>
-    <div class="spec-block"><h4>Only real categories</h4><ul>
-     <li><b>Construction</b> — government contracting, tenders, machinery rental.</li>
-     <li><b>Manufacturing</b> — paver blocks, interlocking tiles, building materials.</li>
-     <li><b>Digital Products &amp; Guides</b> — business guides, tender guides.</li>
-     <li><b>Personal Brand &amp; Content (DV Official)</b></li>
-     <li><b>Music &amp; Media</b></li>
-     <li>No invented or example categories — no Salon, no Restaurant, no Coaching, and nothing like them, anywhere as an app category.</li>
+    <div class="spec-block"><h4>Platform scope — for members</h4><ul>
+     <li><b>Member businesses &amp; opportunities</b> — whatever field a member works in, presented professionally and generically.</li>
+     <li><b>Communities</b> — member groups, discussions and connections.</li>
+     <li><b>Marketplace</b> — requirements, enquiries and quotations between members.</li>
+     <li><b>Digital Products &amp; Guides</b> — practical business and tender guides.</li>
+     <li><b>DV AI</b> — the advisor every member can ask.</li>
+     <li>No personal-business showcase, and no music, media or personal-brand content anywhere on the app or website. Founder identity stays minimal.</li>
+    </ul></div>
+    <div class="spec-block"><h4>UX principle — one feature, one fixed home</h4><ul>
+     <li><b>The user never has to think where a feature is.</b> Every feature has exactly one fixed location, with an obvious label, in the fixed order Home / Discover / DV AI / Marketplace / Profile. This is what makes DV Nation professional.</li>
+     <li>No duplicate entry points: no shortcut grid repeating the tabs, no second menu with different names for the same place. Desktop uses the fixed sidebar, phone uses the fixed bottom 5 tabs — same five homes, same labels, same order.</li>
+     <li>Subsections sit indented under their one home; each screen names itself and lists what always lives there. Search and feed updates only point to that fixed home, they never create a second one.</li>
     </ul></div>
     <div class="spec-block"><h4>Brand rules</h4><ul>
      <li><b>DV only on the six existing fields</b> — DV Market, DV Intelligence, DV AI, DV Products, DV Network, DV Ventures. DV is not added to any category, field or listing.</li>
-     <li><b>Business names only in About Founder</b> — never on Home, feed, shortcuts or Discover. Internal admin references that protect project separation stay in this admin only and are never public copy.</li>
+     <li><b>No personal showcase</b> — the founder’s own businesses, music, media and personal brand are not shown anywhere on the platform; founder identity is minimal. Internal admin references that protect project separation stay in this admin only and are never public copy.</li>
      <li>Feed-first home, one purpose per screen, no story-style letter circles, no full-screen hero, small dismissible install banner only.</li>
     </ul></div>
     <div class="spec-block"><h4>Live vs not yet — stated once</h4><ul>
@@ -1019,21 +1041,20 @@ revoke all on public.admin_profiles,
   </div>
   <div class="card" style="margin-top:14px">
    <h3>Interface redesign — big-platform structured professional standard</h3>
-   <p style="margin-bottom:12px">Founder verdicts on 31 Dec 2026: the interface was not structured or professional enough for the platform, and the story-style letter circles on the app home looked cheap. The platform is now structured in one fixed order — Home / Discover / DV AI / Marketplace / Profile, one purpose per screen. Home is feed-first: compact top, composer, feed, then a compact shortcut grid; the long Seven Pillars / ecosystem and marketing cards no longer sit scattered on Home, they live in About / Explore. No letter placeholders, small dismissible install banner, no full-screen hero — on the app and, where the same pattern appears, the website. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
+   <p style="margin-bottom:12px">Founder verdicts on 31 Dec 2026: the interface was not structured or professional enough for the platform, and the story-style letter circles on the app home looked cheap. The platform is now structured in one fixed order — Home / Discover / DV AI / Marketplace / Profile, one purpose per screen. Home is feed-first: compact top, search, feed — no shortcut grid repeating the navigation; the long Seven Pillars / ecosystem and marketing cards no longer sit scattered on Home, they live in About / Explore. No letter placeholders, small dismissible install banner, no full-screen hero — on the app and, where the same pattern appears, the website. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
    <div class="tblwrap"><table>
     <tr><th>Surface</th><th>Standard applied</th><th>Status</th></tr>
     <tr><td><b>Website</b></td><td>Structured navigation, consistent sections/cards, premium black-gold; same no-letter-circles, feed-first home standard where it applies</td><td><span class="tag warn">Redesign in progress</span></td></tr>
-    <tr><td><b>App (app-like phone version)</b></td><td>Exact restructure spec above: exactly 5 tabs (Home / Discover / DV AI center / Marketplace / Profile) with fixed view ownership; only Construction, Manufacturing, Digital Products &amp; Guides, Personal Brand &amp; Content (DV Official) and Music &amp; Media — no Salon / Restaurant / Coaching or other example categories; Guides inside Marketplace; one consolidated status section; HTML comment on every major view; <code>show()</code>, bottom nav and DV AI chat kept working</td><td><span class="tag warn">Spec locked · redesign in progress</span></td></tr>
+    <tr><td><b>App (app-like phone version)</b></td><td>Exact restructure spec above: exactly 5 tabs (Home / Discover / DV AI center / Marketplace / Profile) with fixed view ownership; a generic professional business platform for members — no personal-business showcase and no music, media or personal-brand content; founder identity minimal; Guides inside Marketplace; one consolidated status section; HTML comment on every major view; <code>show()</code>, bottom nav and DV AI chat kept working</td><td><span class="tag warn">Spec locked · redesign in progress</span></td></tr>
     <tr><td><b>DV AI chat (website + app)</b></td><td>Same real <code>advisor-chat</code> backend on both; compact header, one-row chips, composer above bottom nav, no overlap; no questionnaire — error shows a short retry message</td><td><span class="tag warn">Hello short-greeting gate</span></td></tr>
-    <tr><td><b>Admin — Central Command (this page)</b></td><td>Sidebar + topbar shell, compact top, composer, status feed, compact shortcut grid; detail moved to About / Explore; no letter circles, no full-screen hero</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
-    <tr><td><b>Brand rule (corrected)</b></td><td>DV only on the six existing fields — DV Market, DV Intelligence, DV AI, DV Products, DV Network, DV Ventures. No DV added to Marketplace categories/fields/listings or anywhere else. Own business names only in About Founder; off Home, feed, shortcuts and Discover</td><td><span class="tag ok">Corrected · standing rule</span></td></tr>
+    <tr><td><b>Admin — Central Command (this page)</b></td><td>One fixed nav per screen size (sidebar on desktop, bottom 5 tabs on phone), grouped Home / Discover / DV AI / Marketplace / Profile with subsections under their home; compact top, search, status feed; detail in About / Explore; no letter circles, no full-screen hero</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
+    <tr><td><b>Brand rule (corrected)</b></td><td>DV only on the six existing fields — DV Market, DV Intelligence, DV AI, DV Products, DV Network, DV Ventures. No DV added to Marketplace categories/fields/listings or anywhere else. No personal businesses, music, media or personal brand shown anywhere; founder identity minimal</td><td><span class="tag ok">Corrected · standing rule</span></td></tr>
     <tr><td><b>Features</b></td><td>Every existing feature kept; redesign changes structure, not capability</td><td><span class="tag ok">Not reduced</span></td></tr>
    </table></div>
   </div>
-  <div class="card" style="margin-top:14px" id="about-founder">
-   <h3>About Founder</h3>
-   <p style="margin-bottom:8px">The founder’s businesses are named here, and only here: <b>DV Construction · DV Blockworks · DV Nation · DV Official · DV Worldwide</b>.</p>
-   <p>Founder awards: Apollo Carmix Italy — Best Influencer of the Year 2026 &nbsp;·&nbsp; IIFA LNCT — Best Educator of the Year</p>
+  <div class="card" style="margin-top:14px" id="about">
+   <h3>About</h3>
+   <p>DV Nation is a professional business platform for its members: discover businesses and opportunities, join communities, trade through the marketplace, learn from practical guides, and ask DV AI. Founded by Dinesh Vishwakarma.</p>
   </div>
  </section>
 
@@ -1454,32 +1475,15 @@ document.getElementById('copySql').addEventListener('click',function(){
   var btn=document.getElementById('menuBtn'),scrim=document.getElementById('scrim');
   function setNav(open){
     document.body.classList.toggle('nav-open',open);
-    if(btn){btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close navigation':'Open navigation');}
+    if(btn){btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close section menu':'Open section menu');}
   }
   if(btn)btn.addEventListener('click',function(){setNav(!document.body.classList.contains('nav-open'));});
   if(scrim)scrim.addEventListener('click',function(){setNav(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
 
-  var links={};
-  document.querySelectorAll('.side-nav a').forEach(function(a){
-    links[a.getAttribute('href').slice(1)]=a;
+  document.querySelectorAll('.side-nav a,.side-top').forEach(function(a){
     a.addEventListener('click',function(){setNav(false);});
   });
-  var crumb=document.getElementById('crumbTitle');
-  function activate(id){
-    Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===id);});
-    if(crumb&&links[id]){var c=links[id].cloneNode(true);var ic=c.querySelector('.ic');if(ic)ic.remove();crumb.textContent=c.textContent.trim();}
-  }
-  activate('home');
-  if(window.IntersectionObserver){
-    var seen={};
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){seen[en.target.id]=en.isIntersecting;});
-      var order=Object.keys(links);
-      for(var i=0;i<order.length;i++){if(seen[order[i]]){activate(order[i]);break;}}
-    },{rootMargin:'-70px 0px -65% 0px'});
-    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
-  }
 })();
 </script>
 <script>
@@ -1499,26 +1503,39 @@ document.getElementById('copySql').addEventListener('click',function(){
 /* Home composer: type a word, jump straight to that section. In-page only. */
 (function(){
   var form=document.getElementById('commandComposer'),input=document.getElementById('composerInput'),out=document.getElementById('composerOut');
+  /* One fixed home per feature: search only ever lands in that home. */
   var routes=[
     [/approv|tap|decision/,'#approval'],[/agent|fleet/,'#agents'],[/autonom|level/,'#autonomy'],
-    [/auth|rbac|permission|login|mfa/,'#stage2'],[/architect/,'#architecture'],[/inspect|reuse/,'#inspection'],
-    [/market|module|listing|seller/,'#marketplace'],[/roadmap|phase|cost|release/,'#roadmap'],
+    [/auth|login|mfa/,'#stage2'],[/permission|rbac|matrix/,'#rbac'],[/architect/,'#architecture'],
+    [/inspect|reuse/,'#inspection'],[/module/,'#modules'],[/roadmap|phase|cost|release/,'#roadmap'],
     [/database|sql|table/,'#database'],[/\bai\b|chat|advisor|hello/,'#dv-ai'],
-    [/guide|product|market|rfq|requirement/,'#marketplace'],
-    [/otp|status|live|app|restructure|category|categories|tab|explore|about|founder|profile|award|ecosystem|pillar/,'#explore'],
-    [/discover/,'#discover'],[/home|feed/,'#home']
+    [/guide|product|market|listing|seller|rfq|requirement/,'#marketplace'],
+    [/otp|status|live|app|restructure|category|categories|tab|explore|about|founder|ecosystem|pillar/,'#explore'],
+    [/profile/,'#profile'],[/discover/,'#discover'],[/home|feed/,'#home']
   ];
   if(form)form.addEventListener('submit',function(e){
     e.preventDefault();
     var q=(input.value||'').toLowerCase().trim();
     for(var i=0;i<routes.length;i++){ if(routes[i][0].test(q)){ out.className='composer-out'; location.hash=routes[i][1]; return; } }
-    out.textContent='No matching section for “'+input.value+'” — try approvals, agents, DV AI, marketplace or guides.';
+    out.textContent='No match for “'+input.value+'”. Everything lives in Home, Discover, DV AI, Marketplace or Profile — try approvals, agents or guides.';
     out.className='composer-out on';
   });
   /* Primary tabs: Home / Discover / DV AI / Marketplace / Profile */
-  var tabs={};document.querySelectorAll('.primary-tabs a').forEach(function(a){tabs[a.getAttribute('data-tab')]=a;});
-  function setTab(id){Object.keys(tabs).forEach(function(k){tabs[k].classList.toggle('on',k===id);});}
-  Object.keys(tabs).forEach(function(k){tabs[k].addEventListener('click',function(){setTab(k);});});
+  var tabs={},labels={home:'Home',discover:'Discover','dv-ai':'DV AI',marketplace:'Marketplace',profile:'Profile'};
+  document.querySelectorAll('.primary-tabs a').forEach(function(a){tabs[a.getAttribute('data-tab')]=a;});
+  var sideTops={};document.querySelectorAll('.side-top').forEach(function(a){sideTops[a.getAttribute('data-view-link')]=a;});
+  var crumb=document.getElementById('crumbTitle');
+  function setTab(id){
+    Object.keys(tabs).forEach(function(k){
+      tabs[k].classList.toggle('on',k===id);
+      if(k===id)tabs[k].setAttribute('aria-current','page');else tabs[k].removeAttribute('aria-current');
+    });
+    Object.keys(sideTops).forEach(function(k){
+      sideTops[k].classList.toggle('on',k===id);
+      if(k===id)sideTops[k].setAttribute('aria-current','page');else sideTops[k].removeAttribute('aria-current');
+    });
+    if(crumb&&labels[id])crumb.textContent=labels[id];
+  }
   /* Distinct screens in fixed order: Home / Discover / DV AI / Marketplace / Profile.
      Each top-level block belongs to exactly one screen; tabs show only that screen. */
   var wrap=document.querySelector('.wrap'),view='home';
@@ -1529,7 +1546,7 @@ document.getElementById('copySql').addEventListener('click',function(){
     else if(el.id==='profile')view='profile';
     el.setAttribute('data-view',view);
   });}
-  var hashView={'':'home','home':'home','home-feed':'home','discover':'discover','agents':'discover','autonomy':'discover','stage2':'discover','architecture':'discover','inspection':'discover','dv-ai':'dv-ai','marketplace':'marketplace','modules':'marketplace','rbac':'marketplace','database':'marketplace','roadmap':'marketplace','profile':'profile','explore':'profile','about-founder':'profile','approval':'profile'};
+  var hashView={'':'home','home':'home','home-feed':'home','discover':'discover','agents':'discover','autonomy':'discover','stage2':'discover','architecture':'discover','inspection':'discover','dv-ai':'dv-ai','marketplace':'marketplace','modules':'marketplace','rbac':'marketplace','database':'marketplace','roadmap':'marketplace','profile':'profile','explore':'profile','about':'profile','about-founder':'profile','app-restructure-spec':'profile','approval':'profile'};
   function showView(v){
     if(wrap)Array.prototype.forEach.call(wrap.children,function(el){
       el.classList.toggle('view-hidden',el.getAttribute('data-view')!==v);
@@ -1539,12 +1556,17 @@ document.getElementById('copySql').addEventListener('click',function(){
   function route(){
     var id=(location.hash||'').slice(1),v=hashView[id]||'home';
     showView(v);
+    document.querySelectorAll('.side-nav a').forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;
+      a.classList.toggle('on',on);
+      if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+    });
     var el=id&&document.getElementById(id);
     if(el)requestAnimationFrame(function(){el.scrollIntoView();});
     else window.scrollTo(0,0);
   }
-  Object.keys(tabs).forEach(function(k){tabs[k].addEventListener('click',function(){showView(k);});});
-  document.querySelectorAll('.side-nav a,.shortcut,.feed-row,.feed-head a').forEach(function(a){
+  Object.keys(tabs).forEach(function(k){tabs[k].addEventListener('click',function(){showView(k);window.scrollTo(0,0);});});
+  document.querySelectorAll('.side-nav a,.side-top,.feed-row').forEach(function(a){
     a.addEventListener('click',function(){
       var id=(a.getAttribute('href')||'').slice(1);
       if(hashView[id])showView(hashView[id]);
