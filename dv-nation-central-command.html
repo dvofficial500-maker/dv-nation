@@ -249,11 +249,12 @@ pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding
  <!-- HONEST PUBLIC STATUS -->
  <section id="honest-status" style="padding-top:34px">
   <div class="sec-head"><div><div class="num">HONEST PUBLIC STATUS · 31 DEC 2026</div><h2 class="serif">What is live, and what is not yet</h2>
-  <p>These are the corrected public lines for the website, app, Central Command and Audit Command. No “live” claim is made until its end-to-end test passes.</p></div></div>
-  <div class="spec" style="margin-top:0">
-   <div class="rule"><b>Phone OTP — not live yet</b>Joining by phone OTP is not live. The current login route is email; the SMS provider setup is still pending, so no page should promise phone-code login.</div>
-   <div class="rule"><b>DV AI Advisor — setup saved, full test pending</b>The Gemini key is now saved under the correct name and the <code>advisor-chat</code> function is reachable. A full live chat response test is still pending, so this is not yet “ADVISOR LIVE”.</div>
-   <div class="rule"><b>Guides — catalogue open, delivery test pending</b>The guides catalogue is open to browse. Website Razorpay payment and PDF delivery still need their live test, so guides are not yet “LIVE NOW” for website checkout.</div>
+  <p>These are the corrected public lines for the website, app, Central Command and Audit Command. DV AI is now live after its end-to-end live test passed on 31 Dec 2026; every other “live” claim still waits for its own test.</p></div></div>
+  <div class="spec" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+   <div class="rule"><b>DV AI Advisor — LIVE</b>Live-tested 31 Dec 2026: a guest chai-shop conversation in Hinglish returned 3 business ideas, a social-media strategy and a roadmap; a reset started genuinely fresh on the backend; and a salon request returned a 7-day content calendar.</div>
+   <div class="rule"><b>Phone OTP — opening soon</b>Joining by phone OTP is not live yet. The current login route is email; the SMS provider setup is still pending, so no page should promise phone-code login today.</div>
+   <div class="rule"><b>Guides — final testing</b>The guides catalogue and website payment / PDF delivery are in final testing. Guides are not yet “LIVE NOW” for website checkout until that test passes.</div>
+   <div class="rule"><b>Native app — not live yet</b>The native app is not live. The website and its app-like phone version are the current route; no page should promise a native app download.</div>
   </div>
   <div class="card" style="margin-top:14px">
    <h3>Founder awards</h3>
@@ -298,7 +299,7 @@ pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding
   </div>
 
   <div class="spec">
-   <div class="rule"><b>Finance hard stops — no level overrides</b>No autonomous refund, payout, bank transfer, commission settlement, price change or subscription charge. Agents reconcile, flag and prepare; two humans authorise. Razorpay is not live-connected yet, so finance agents report honestly, never simulate revenue.</div>
+   <div class="rule"><b>Finance hard stops — no level overrides</b>No autonomous refund, payout, bank transfer, commission settlement, price change or subscription charge. Agents reconcile, flag and prepare; two humans authorise. Razorpay checkout is in final testing and not live-connected yet, so finance agents report honestly, never simulate revenue.</div>
    <div class="rule"><b>Security hard stops — no level overrides</b>No agent grants roles, changes RLS or production config, deletes accounts/data, reads secrets, or touches the DVCONSTRUCTION project. Threat model covered: prompt injection, privilege escalation, secret leakage, money fraud, data exfiltration, runaway agent cost. Prompt-injection and tool-output instructions are treated as data, never as orders.</div>
    <div class="rule"><b>Kill switches</b>Per-agent pause, per-module pause, and one global stop that freezes all execution while keeping read-only reporting alive. Any admin can pull it; only the founder re-enables a Critical agent. <span class="kill">Stop first, investigate second.</span></div>
   </div>
@@ -309,7 +310,7 @@ pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding
      <li><b>Supabase (DV NATION COMMUNITY)</b> — existing backend; live re-verification is Phase 1 task one.</li>
      <li><b>GitHub</b> — public site live via GitHub Pages; admin repo stays separate/private.</li>
      <li><b>Sentry</b> — account connected and tested; website wiring still pending.</li>
-     <li><b>Razorpay</b> — not live-connected on the website; payment + PDF delivery test pending.</li>
+     <li><b>Razorpay</b> — guides catalogue and website payment + PDF delivery in final testing; not live-connected for checkout yet.</li>
      <li><b>PostHog, WhatsApp Business, Telegram, email/SMS, maps, Vercel</b> — planned, each connected only with consent rules and your approval.</li>
     </ul></div>
    <div class="card"><h3>Reporting rhythm</h3>
@@ -564,7 +565,7 @@ revoke all on public.admin_profiles,
     <ul>
      <li>No founder <code>super_admin</code> seeded yet — the first admin identity does not exist until the founder creates it.</li>
      <li>Four probable RLS flaws from the audit await live confirmation (self-approve/badge/plan forgery, anonymous approved insert, CSV formula injection, draft product visibility).</li>
-     <li>Website Razorpay is not live-connected; payment + PDF delivery test still pending. Finance screens must show this honestly, not simulate revenue.</li>
+     <li>Guides catalogue and website Razorpay payment + PDF delivery are in final testing, not live-connected for checkout yet. Finance screens must show this honestly, not simulate revenue.</li>
      <li>Feed wiring is reported but the logged-in end-to-end test is pending; feed tables are absent from the local snapshot — verify live before building Module D on them.</li>
     </ul></div>
    <div class="card"><span class="tag warn">Missing — to be added in later phases</span><h3 style="margin-top:10px">Gaps Central Command must fill</h3>
@@ -657,12 +658,12 @@ revoke all on public.admin_profiles,
   <p>Master-instruction control panel for the DV AI advisor: how it talks, what it must learn about every business, how it diagnoses, the mandatory social-media engine, content and roadmap generation, memory and privacy, adaptive modes, UX, safety, build phases 1–10, the 10-category test gate, and backend coordination. Agents and automations stay disabled / approval-gated exactly as before — nothing here executes on its own.</p></div></div>
 
   <div class="card gate">
-   <h3>Honest status — DV AI is NOT live yet</h3>
+   <h3>Honest status — DV AI is LIVE · live-tested 31 Dec 2026</h3>
    <ul>
-    <li><span class="tick">✓</span><span><b>Gemini key saved correctly</b> under the correct name (backend secret only, never in chat or frontend).</span></li>
-    <li><span class="tick">✓</span><span><b><code>advisor-chat</code> function reachable</b> — the endpoint responds.</span></li>
-    <li><span class="stop">■</span><span><b>Live test result:</b> the chat ran the <b>guided-profile scripted flow, not free-form AI</b>. That is not a pass.</span></li>
-    <li><span class="stop">■</span><span><b>Pending:</b> backend deploy (Gemini-first send path) + full retest. Until that retest passes, no “ADVISOR LIVE” claim anywhere.</span></li>
+    <li><span class="tick">✓</span><span><b>Guest chai-shop test passed:</b> a free-form Hinglish conversation returned <b>3 business ideas, a social-media strategy and a roadmap</b> — real AI advice, not the old guided-profile script.</span></li>
+    <li><span class="tick">✓</span><span><b>Reset test passed:</b> after a reset phrase the backend started genuinely fresh, with no stale profile or conversation state leaking into the new session.</span></li>
+    <li><span class="tick">✓</span><span><b>Salon test passed:</b> a salon request returned a practical <b>7-day social-media content calendar</b>.</span></li>
+    <li><span class="stop">■</span><span><b>Still not live:</b> Phone OTP is <b>opening soon</b> (email login today), the guides catalogue and website payment / PDF delivery are in <b>final testing</b>, and the <b>native app is not live</b> yet.</span></li>
    </ul>
   </div>
 
@@ -673,7 +674,7 @@ revoke all on public.admin_profiles,
    <div class="rule"><b>4 · Mandatory social media engine</b>Whenever ANY business is discussed, a modern social/digital strategy is included automatically — not only for influencer or online businesses. Covers: brand positioning, target audience, brand identity, Instagram, Facebook, YouTube &amp; Shorts, WhatsApp Business, Google Business Profile &amp; local SEO, and LinkedIn/Pinterest/industry platforms where relevant; content pillars, Reels/Shorts ideas, educational content, product/service showcases, testimonials, behind-the-scenes, local marketing, lead generation, conversion, retention &amp; referrals, and paid ads only where economically justified. Output includes a practical posting schedule, content calendar, ideas, captions, hooks and CTAs for the category. Not every business needs every platform — platforms are selected by its customers and market. DM/lead handling follows the 5-minute first-reply rule.</div>
    <div class="rule"><b>5 · Content generation</b>Generates, specific to the user's business and audience: 30-day social calendars, Instagram Reel scripts, YouTube Shorts scripts, Facebook posts, educational carousels, product promotions, video hooks, captions &amp; hashtags, WhatsApp promotional messages, brand descriptions, advertising concepts and customer-engagement strategies — in the user's own language and brand voice. Everything is draft-only: publishing always needs human approval — nothing auto-posts.</div>
    <div class="rule"><b>6 · Roadmap</b>After understanding the user: current-situation assessment, business opportunities, required resources, financial estimates with assumptions stated, step-by-step execution plan, 30-day action plan, 90-day growth roadmap, marketing strategy, social media strategy, KPIs, and risks with preventive measures. Verified facts, assumptions and estimates are always kept separate. Revised whenever results or constraints change.</div>
-   <div class="rule"><b>7 · Persistent profile, memory &amp; privacy</b>Persistent business profile on the existing database architecture, stored only with user consent and privacy controls: preferences, occupation, business interests and profile, goals, available resources, previous decisions, roadmap progress and constraints — so users never repeat everything. Users can review, update and delete their saved information. One user's private data is never exposed to another. No phone number is ever shown publicly. Reset clears conversation/profile state as specified.</div>
+   <div class="rule"><b>7 · Persistent profile, memory &amp; privacy</b>Persistent business profile on the existing database architecture, stored only with user consent and privacy controls: preferences, occupation, business interests and profile, goals, available resources, previous decisions, roadmap progress and constraints — so users never repeat everything. Users can review, update and delete their saved information. One user's private data is never exposed to another. No phone number is ever shown publicly. Reset clears conversation/profile state on the backend and clears the old messages from the chat screen on the frontend, so a fresh start looks fresh too.</div>
    <div class="rule"><b>8 · Adaptive modes</b>Switches intelligently between: Business Advisor, Financial Analyst, Market Research Expert, Social Media Strategist, Sales Consultant, Business Educator, Automation Consultant and Execution Partner — one consistent personality and conversational memory across all modes, pitched to the user's stage (beginner first steps to operator numbers).</div>
    <div class="rule"><b>9 · App / website UX</b>Consistent across DV Nation app and website: premium, clean, mobile-responsive chat; natural conversation; quick-reply / MCQ tap options so the user rarely has to type; voice interaction where the existing architecture supports it; user business profile, saved roadmaps, generated business plans and social calendars; easy continuation of previous conversations. Hinglish input fully supported; interface never made unnecessarily complicated.</div>
    <div class="rule"><b>10 · Accuracy &amp; safety</b>Current government/regulatory information verified through reliable sources; tender details and government schemes never invented; profits/sales never guaranteed; financial assumptions clearly identified; human approval required for consequential financial, legal and payment actions; user information protected; no external action executed without appropriate user permission. Money, publishing and deletion always stop for approval.</div>
@@ -682,11 +683,11 @@ revoke all on public.admin_profiles,
   <div class="card" style="margin-top:14px">
    <h3>Build phases 1–10</h3>
    <p>Phase 1 Audit existing implementation · Phase 2 Design conversational discovery · Phase 3 Adaptive personality &amp; prompting · Phase 4 Personalised business intelligence · Phase 5 Mandatory social media strategy engine · Phase 6 Persistent user business profiles · Phase 7 Integrate app &amp; website interfaces · Phase 8 Test all major categories &amp; scenarios · Phase 9 Security, privacy &amp; performance testing · Phase 10 Deployment readiness. Existing frontend, backend, Supabase, auth and AI components are reused — no duplicate tables/APIs/features, no broken functionality, production data preserved, every change tested. A UI mockup or welcome-message change never counts as implementation.</p>
-   <p style="margin-top:8px"><b>Current position:</b> backend Gemini-first fix + deploy + retest pending — DV AI does not pass the Phase 10 launch gate until the test matrix below passes. Founder awards on record: Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year.</p>
+   <p style="margin-top:8px"><b>Current position:</b> DV AI is live on the backend Gemini-first send path, evidenced by the chai-shop, reset and salon live tests above. The remaining categories in the test matrix below continue to be tested honestly — live for the tested flows is not a claim that every category has passed. Founder awards on record (exactly two): Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year.</p>
   </div>
 
   <h3 style="margin:26px 0 10px">Test gate — 10 categories, pass criteria</h3>
-  <p class="note" style="margin:0 0 12px">Common pass bar for every category: free-form (non-scripted) reply in the user's language · discovery fields captured without re-asking · category-specific diagnosis, not generic advice · social-media plan included · 30-day roadmap with measurable steps · no fake claims · reset works. Status is honest: nothing below has passed yet.</p>
+  <p class="note" style="margin:0 0 12px">Common pass bar for every category: free-form (non-scripted) reply in the user's language · discovery fields captured without re-asking · category-specific diagnosis, not generic advice · social-media plan included · 30-day roadmap with measurable steps · no fake claims · reset works. Status is honest: the salon 7-day calendar test has passed, and the guest chai-shop Hinglish test (3 ideas + social strategy + roadmap) and the backend reset test passed outside this matrix. The remaining categories below have not passed yet and stay “Not tested” until they do.</p>
   <div class="tblwrap"><table>
    <tr><th>#</th><th>Category</th><th>Category-specific pass criteria (in addition to common bar)</th><th>Status</th></tr>
    <tr><td>1</td><td>Construction contractor</td><td>Tender/work-order lead route, site-cost and margin logic, machinery utilisation; no promised tender allotment.</td><td><span class="tag warn">Not tested</span></td></tr>
@@ -694,7 +695,7 @@ revoke all on public.admin_profiles,
    <tr><td>3</td><td>Clothing</td><td>Inventory/season logic, margin per piece, Instagram-first selling plan with size/return handling.</td><td><span class="tag warn">Not tested</span></td></tr>
    <tr><td>4</td><td>Manufacturing</td><td>Capacity, raw-material cost and B2B buyer-acquisition logic; quality/dispatch bottlenecks named.</td><td><span class="tag warn">Not tested</span></td></tr>
    <tr><td>5</td><td>Furniture</td><td>Made-to-order vs ready-stock logic, showroom + WhatsApp catalogue funnel, delivery/installation costing.</td><td><span class="tag warn">Not tested</span></td></tr>
-   <tr><td>6</td><td>Salon</td><td>Chair utilisation, repeat-booking/membership logic, local discovery and review engine.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>6</td><td>Salon</td><td>Chair utilisation, repeat-booking/membership logic, local discovery and review engine.</td><td><span class="tag ok">Live-tested · 7-day calendar</span></td></tr>
    <tr><td>7</td><td>Coaching</td><td>Batch economics, demo-class funnel, results-content plan; no fake selection/result claims.</td><td><span class="tag warn">Not tested</span></td></tr>
    <tr><td>8</td><td>Digital agency</td><td>Service packaging/pricing, client-acquisition channels, delivery capacity vs sales balance.</td><td><span class="tag warn">Not tested</span></td></tr>
    <tr><td>9</td><td>E-commerce</td><td>Unit economics after ads/returns, marketplace vs own-store route, creative-testing cadence.</td><td><span class="tag warn">Not tested</span></td></tr>
@@ -702,12 +703,12 @@ revoke all on public.admin_profiles,
   </table></div>
 
   <div class="card" style="margin-top:14px">
-   <h3>Backend coordination checklist — deploy + retest pending</h3>
+   <h3>Backend coordination checklist — live evidence + remaining checks</h3>
    <ul style="margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14px">
-    <li style="margin:6px 0"><b><code>advisor-chat</code> send path must call Gemini first</b> on every message — free-form AI reply is the default, not the script.</li>
+    <li style="margin:6px 0"><b><code>advisor-chat</code> send path calls Gemini first</b> on every message — free-form AI reply is the default, not the script. Evidenced live 31 Dec 2026 by the guest chai-shop Hinglish test (3 ideas + social strategy + roadmap) and the salon 7-day calendar.</li>
     <li style="margin:6px 0"><b>Questionnaire / guided-profile fallback only on Gemini error</b>, and every fallback must be logged with the error so silent scripted replies can never pass as AI again.</li>
-    <li style="margin:6px 0"><b>Reset handling:</b> reset clears conversation and profile state and starts genuinely fresh — no stale fields leaking into the new session.</li>
-    <li style="margin:6px 0"><b>Retest cases:</b> (a) chai-shop free-form conversation, (b) full Hinglish conversation, (c) reset mid-conversation — then the 10-category matrix above.</li>
+    <li style="margin:6px 0"><b>Reset handling:</b> backend reset is verified fresh — conversation and profile state clear with no stale fields leaking into the new session. Frontend rule (fixed in the reset guard below and required on the website/app chat screens): a reset phrase such as “Delete all chat and start from beginning” must also clear the old message bubbles from the screen immediately, so the user never sees the previous conversation after resetting.</li>
+    <li style="margin:6px 0"><b>Live-test evidence (31 Dec 2026):</b> (a) guest chai-shop free-form Hinglish conversation — passed, (b) reset — backend fresh, passed, (c) salon 7-day calendar — passed. Remaining: the other categories in the 10-category matrix above, tested one by one.</li>
     <li style="margin:6px 0"><b>Key rotation:</b> rotate the Gemini key on schedule or on any suspected exposure; update the backend secret only (never chat, never frontend), then retest the send path after rotation.</li>
     <li style="margin:6px 0"><b>Defaults unchanged:</b> agents/automations remain disabled or approval-gated; this section authorises no live execution, publishing, money movement or deletion.</li>
    </ul>
@@ -722,9 +723,9 @@ revoke all on public.admin_profiles,
     <li><span class="tick">✓</span><span><b>Cause 3 — placeholder links with <code>target="_blank"</code>:</b> internal/hash/signed-file placeholder links (<code>href="#"</code>) rendered with <code>_blank</code> open a fresh tab of the same page if a click handler misses. Fix: <code>_blank</code> removed from every internal/hash/placeholder link; external links keep it only when explicitly external, with <code>rel="noopener noreferrer"</code> and a clear label.</span></li>
     <li><span class="tick">✓</span><span><b>Cause 4 — chat form had no explicit same-tab guard:</b> per MDN, <code>target="_self"</code> is the same-context default and <code>formtarget</code> on a submit button overrides the form. Fix: chat form <code>target="_self"</code>, send button <code>formtarget="_self"</code>, submit <code>preventDefault</code> kept plus an inline guard returning false, so even a script failure cannot navigate, reload or open a tab. Enter-to-send stays in-page. No <code>&lt;base target&gt;</code> anywhere — confirmed absent, kept absent.</span></li>
     <li><span class="tick">✓</span><span><b>This page (Central Command):</b> no chat, no <code>target="_blank"</code>, no <code>window.open</code> — confirmed by audit. The same-tab guard below is now live here: hash links scroll in-page without native navigation, internal links and forms are forced to <code>_self</code>, and every button is <code>type="button"</code> unless it is an explicit submit.</span></li>
-    <li><span class="stop">■</span><span><b>Honest status unchanged:</b> AI ADVISOR · GUIDED PROFILE MODE — Gemini key connected, free-form AI in final testing, <b>not live</b> until the backend Gemini-first deploy plus chai-shop / Hinglish / reset retest passes. The tab fix does not change that gate.</span></li>
+    <li><span class="tick">✓</span><span><b>Honest status updated 31 Dec 2026:</b> DV AI ADVISOR · <b>LIVE</b> — the backend Gemini-first send path passed its live tests (guest chai-shop Hinglish: 3 ideas + social strategy + roadmap; reset: backend fresh; salon: 7-day calendar). Phone OTP remains opening soon, guides catalogue/payment remains in final testing, and the native app is not live.</span></li>
    </ul>
-   <p style="margin-top:10px"><b>Test gate (all four surfaces):</b> no <code>&lt;base</code> · no <code>formtarget="_blank"</code> · chat form <code>target="_self"</code> · no internal <code>target="_blank"</code> · same-tab guard present · no auto-opening panel or scroll/focus steal during chat · honest status present · founder awards exactly two (Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year) · no public phone number · website copy 100% professional English. Backend pattern on deploy: Gemini called first with the personalised-business-intelligence system prompt, answer first with at most one follow-up question, questionnaire only on Gemini error/timeout with error logging (no secret/PII), CORS on every response including OPTIONS, rate/input caps, and rotation of the briefly exposed Gemini key.</p>
+   <p style="margin-top:10px"><b>Test gate (all four surfaces):</b> no <code>&lt;base</code> · no <code>formtarget="_blank"</code> · chat form <code>target="_self"</code> · no internal <code>target="_blank"</code> · same-tab guard present · no auto-opening panel or scroll/focus steal during chat · reset phrase clears old message bubbles from the chat screen · honest status present (DV AI live; Phone OTP opening soon; guides catalogue/payment final testing; native app not live) · founder awards exactly two (Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year) · no public phone number · website copy 100% professional English. Backend pattern now live: Gemini called first with the personalised-business-intelligence system prompt, answer first with at most one follow-up question, questionnaire only on Gemini error/timeout with error logging (no secret/PII), CORS on every response including OPTIONS, rate/input caps, and rotation of the briefly exposed Gemini key.</p>
   </div>
  </section>
 
@@ -1058,6 +1059,61 @@ document.getElementById('copySql').addEventListener('click',function(){
       muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1) guard(n.parentNode||document); }); });
     }).observe(document.body,{childList:true,subtree:true});
   }
+})();
+</script>
+
+<script>
+/* DV AI reset guard (31 Dec 2026): backend reset is verified fresh, so the
+   frontend must match — a reset phrase clears the old message bubbles from
+   the chat screen immediately instead of leaving the previous conversation
+   visible above the fresh start. This page has no chat UI of its own; the
+   guard is exported with the page and wires itself to any DV AI chat
+   surface present in the DOM (website/app pattern). It never blocks the
+   submit: the reset phrase still reaches the backend. */
+(function(){
+  var PATTERNS=[
+    /\bdelete all chat\b/,
+    /\b(clear|delete|erase|remove)\b[^.]{0,24}\b(chat|conversation|history|messages)\b/,
+    /\bstart (again|fresh|over|from (the )?beginning)\b/,
+    /\bfresh start\b/,
+    /^reset( (the )?(chat|conversation))?$/,
+    /\bchat reset\b/,
+    /\b(sab|saari|poori) chat (delete|clear|hata|mita)\b/,
+    /\bchat (delete|clear) (kar|karo|kardo|kar do)\b/,
+    /\bshuru se (start|shuru|baat)\b/
+  ];
+  function isResetPhrase(text){
+    if(!text) return false;
+    var t=String(text).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+    if(!t || t.length>90) return false;
+    return PATTERNS.some(function(re){ return re.test(t); });
+  }
+  var MSG_SEL='[data-dv-ai-messages],.dv-ai-messages,.chat-messages,.advisor-messages,#chatMessages,#advisorMessages';
+  var CHIP_SEL='[data-dv-ai-quick-replies],.dv-ai-quick-replies,.quick-replies';
+  function clearMessages(scope,keepEl){
+    var cleared=0;
+    (scope||document).querySelectorAll(MSG_SEL+','+CHIP_SEL).forEach(function(el){
+      if(keepEl && el.contains(keepEl)) return; /* never remove the live form/input */
+      if(el.children.length){ el.innerHTML=''; cleared++; }
+      el.scrollTop=0;
+    });
+    return cleared;
+  }
+  document.addEventListener('submit',function(e){
+    var form=e.target;
+    if(!form || !form.querySelector) return;
+    var field=form.querySelector('textarea,input[type="text"],input:not([type])');
+    if(field && isResetPhrase(field.value)){
+      var scope=form.closest ? (form.closest('[data-dv-ai-chat],.dv-ai-chat,section')||document) : document;
+      clearMessages(scope,form);
+      if(scope!==document) clearMessages(document,form);
+    }
+  },true);
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest ? e.target.closest('[data-dv-ai-reset]') : null;
+    if(btn) clearMessages(document,null);
+  });
+  window.DVAIReset={isResetPhrase:isResetPhrase,clearMessages:clearMessages};
 })();
 </script>
 </body>
