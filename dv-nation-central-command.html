@@ -206,17 +206,130 @@ pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding
 }
 @media(max-width:520px){.stages{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Structured professional shell (big-platform admin standard) =====
+   One hierarchy everywhere: sidebar = where you are, topbar = context +
+   live status, section head = label/title/description, cards & tables share
+   one radius, one padding scale, one type scale. Black-gold DV identity. */
+:root{--r:12px;--sidebar:264px;--topbar:60px}
+body{font-size:14.5px;background:#0b0b0c}
+.serif{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* Sidebar */
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:80;background:#0e0e10;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
+.sidebar .brand{margin:2px 6px 20px}
+.side-group{margin:0 0 6px}
+.side-label{font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);padding:14px 10px 6px}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-nav a{display:flex;align-items:center;gap:10px;color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 10px;border-radius:8px;min-height:38px}
+.side-nav a:hover{color:var(--ink);background:var(--panel2)}
+.side-nav a.on{color:var(--gold2);background:var(--goldbg)}
+.side-nav a .ic{width:18px;text-align:center;flex:none;color:var(--dim);font-size:13px}
+.side-nav a.on .ic{color:var(--gold)}
+.side-foot{margin-top:auto;padding-top:16px}
+.side-status{border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;background:var(--panel)}
+.side-status b{font-size:12.5px;display:block;margin-bottom:5px}
+.side-status p{margin:0;color:var(--mut);font-size:12px;line-height:1.5}
+.scrim{display:none}
+
+/* Main column + topbar */
+.main{margin-left:var(--sidebar);min-width:0}
+.topbar{height:var(--topbar);display:flex;align-items:center;gap:14px;padding:0 28px}
+.topbar .crumb{min-width:0;margin-right:auto}
+.topbar .crumb b{font-size:15px;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .crumb span{font-size:12px;color:var(--mut);display:block}
+.menu-btn{display:none;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:9px;width:40px;height:40px;font-size:17px;flex:none}
+.pill .dot.live{background:var(--green)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px 72px}
+
+/* Page head (was hero) */
+.hero{padding:30px 0 4px}
+.hero h1{font-size:clamp(28px,4vw,40px);max-width:24ch;margin:10px 0 4px}
+.hero p.lede{font-size:15px;max-width:78ch}
+.hero-grid{margin-top:22px;gap:14px}
+.stats{gap:12px;margin-top:16px}
+.stat{padding:16px}
+.stat b{font-size:24px}
+
+/* Sections: one rhythm */
+section{padding-top:38px;scroll-margin-top:calc(var(--topbar) + 14px)}
+.sec-head{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:22px}
+.sec-head p{font-size:13.5px}
+.num{font-size:11px;letter-spacing:1.8px}
+
+/* Cards, tables, controls: one system */
+.card,.mod,.stage,.dec,.summary{border-radius:var(--r);padding:20px}
+.rule,.dbox,.pstep,.rung{border-radius:var(--r);padding:16px}
+.card h3{font-size:15px}
+.tblwrap{border-radius:var(--r)}
+th{font-size:11px;padding:11px 14px}
+td{padding:12px 14px}
+tbody tr:hover td,tr:hover td{background:rgba(255,255,255,.015)}
+.chip,.opt{min-height:38px;display:inline-flex;align-items:center}
+.tools input{min-height:42px;border-radius:10px}
+.btn{border-radius:10px;min-height:42px}
+.gate{background:var(--panel)}
+.dbox.admin,.rung.on{background:var(--panel2)}
+footer{margin-top:48px}
+
+@media(max-width:920px){
+ .sidebar{display:none;width:min(300px,86vw)}
+ body.nav-open .sidebar{display:flex;box-shadow:24px 0 60px rgba(0,0,0,.55)}
+ th,td{padding:9px 7px}
+ .tag{white-space:normal;text-align:center;line-height:1.35}
+ pre.sql{white-space:pre-wrap;word-break:break-word;overflow-x:hidden}
+ body.nav-open .scrim{display:block;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6)}
+ .main{margin-left:0}
+ .menu-btn{display:grid;place-items:center}
+ .topbar{padding:0 16px}
+ .topbar .pill.lock{display:none}
+ .wrap{padding:0 16px 64px}
+ .hero{padding-top:22px}
+ section{padding-top:30px}
+ .card,.mod,.stage,.dec,.summary{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
- <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin Platform</span></div></div>
- <nav class="nav">
-  <a href="#agents">Agent Fleet</a><a href="#autonomy">Autonomy 0–5</a><a href="#stage2">Auth + RBAC</a><a href="#architecture">Architecture</a><a href="#modules">Modules A–P</a>
-  <a href="#rbac">RBAC</a><a href="#database">Database</a><a href="#roadmap">Roadmap</a><a href="#dv-ai">DV AI</a><a href="#approval">Approval</a>
- </nav>
- <span class="pill"><span class="dot"></span>Agent OS · Production locked</span>
-</div></header>
+<aside class="sidebar" id="sidebar" aria-label="Central Command navigation">
+ <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin</span></div></div>
+ <div class="side-group"><div class="side-label">Overview</div><nav class="side-nav">
+  <a href="#honest-status"><span class="ic">◉</span>Honest status</a>
+  <a href="#agents"><span class="ic">⬡</span>Agent fleet A–P</a>
+  <a href="#autonomy"><span class="ic">↗</span>Autonomy 0–5</a>
+ </nav></div>
+ <div class="side-group"><div class="side-label">Control</div><nav class="side-nav">
+  <a href="#stage2"><span class="ic">⚿</span>Auth + RBAC</a>
+  <a href="#architecture"><span class="ic">▦</span>Architecture</a>
+  <a href="#inspection"><span class="ic">◎</span>Inspection</a>
+ </nav></div>
+ <div class="side-group"><div class="side-label">System</div><nav class="side-nav">
+  <a href="#modules"><span class="ic">▤</span>Modules A–P</a>
+  <a href="#rbac"><span class="ic">☰</span>Permission matrix</a>
+  <a href="#database"><span class="ic">⛁</span>Database</a>
+  <a href="#roadmap"><span class="ic">➔</span>Roadmap 0–8</a>
+ </nav></div>
+ <div class="side-group"><div class="side-label">Intelligence</div><nav class="side-nav">
+  <a href="#dv-ai"><span class="ic">✦</span>DV AI control</a>
+  <a href="#approval"><span class="ic">✓</span>Your approval</a>
+ </nav></div>
+ <div class="side-foot"><div class="side-status">
+  <b>Production locked</b>
+  <p>DV AI is live and live-tested. Agents are designed, not executing. Money, publishing and deletion stop for your tap.</p>
+ </div></div>
+</aside>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<div class="main">
+<header class="topbar">
+ <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+ <div class="crumb"><b id="crumbTitle">Overview</b><span>DV Nation Central Command · Admin</span></div>
+ <span class="pill gold"><span class="dot live"></span>DV AI · LIVE</span>
+ <span class="pill lock"><span class="dot"></span>Production locked</span>
+</header>
 
 <div class="wrap">
  <!-- HERO -->
@@ -255,6 +368,17 @@ pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding
    <div class="rule"><b>Phone OTP — opening soon</b>Joining by phone OTP is not live yet. The current login route is email; the SMS provider setup is still pending, so no page should promise phone-code login today.</div>
    <div class="rule"><b>Guides — final testing</b>The guides catalogue and website payment / PDF delivery are in final testing. Guides are not yet “LIVE NOW” for website checkout until that test passes.</div>
    <div class="rule"><b>Native app — not live yet</b>The native app is not live. The website and its app-like phone version are the current route; no page should promise a native app download.</div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Interface redesign — big-platform structured professional standard</h3>
+   <p style="margin-bottom:12px">Founder verdict on 31 Dec 2026: the interface was not structured or professional enough for the platform. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
+   <div class="tblwrap"><table>
+    <tr><th>Surface</th><th>Standard applied</th><th>Status</th></tr>
+    <tr><td><b>Website</b></td><td>Structured navigation, consistent sections/cards, premium black-gold</td><td><span class="tag warn">Redesign in progress</span></td></tr>
+    <tr><td><b>App (app-like phone version)</b></td><td>Same system, mobile-first hierarchy and tap targets</td><td><span class="tag warn">Redesign in progress</span></td></tr>
+    <tr><td><b>Admin — Central Command (this page)</b></td><td>Sidebar + topbar shell, one card/table/type system, no clutter</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
+    <tr><td><b>Features</b></td><td>Every existing feature kept; redesign changes structure, not capability</td><td><span class="tag ok">Not reduced</span></td></tr>
+   </table></div>
   </div>
   <div class="card" style="margin-top:14px">
    <h3>Founder awards</h3>
@@ -746,6 +870,7 @@ revoke all on public.admin_profiles,
   <span>Existing DV NATION COMMUNITY Supabase only · DVCONSTRUCTION untouched · No agent executing in production · No production change made</span>
  </footer>
 </div>
+</div><!-- /.main -->
 
 <script>
 var MODULES=[
@@ -1114,6 +1239,42 @@ document.getElementById('copySql').addEventListener('click',function(){
     if(btn) clearMessages(document,null);
   });
   window.DVAIReset={isResetPhrase:isResetPhrase,clearMessages:clearMessages};
+})();
+</script>
+
+<script>
+/* Structured shell behaviour: mobile drawer + active-section state.
+   Navigation stays same-tab via the guard above; this only tracks place. */
+(function(){
+  var btn=document.getElementById('menuBtn'),scrim=document.getElementById('scrim');
+  function setNav(open){
+    document.body.classList.toggle('nav-open',open);
+    if(btn){btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close navigation':'Open navigation');}
+  }
+  if(btn)btn.addEventListener('click',function(){setNav(!document.body.classList.contains('nav-open'));});
+  if(scrim)scrim.addEventListener('click',function(){setNav(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
+
+  var links={};
+  document.querySelectorAll('.side-nav a').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){setNav(false);});
+  });
+  var crumb=document.getElementById('crumbTitle');
+  function activate(id){
+    Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===id);});
+    if(crumb&&links[id]){var c=links[id].cloneNode(true);var ic=c.querySelector('.ic');if(ic)ic.remove();crumb.textContent=c.textContent.trim();}
+  }
+  activate('honest-status');
+  if(window.IntersectionObserver){
+    var seen={};
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){seen[en.target.id]=en.isIntersecting;});
+      var order=Object.keys(links);
+      for(var i=0;i<order.length;i++){if(seen[order[i]]){activate(order[i]);break;}}
+    },{rootMargin:'-70px 0px -65% 0px'});
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
 })();
 </script>
 </body>
