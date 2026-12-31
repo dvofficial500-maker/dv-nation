@@ -38,7 +38,7 @@ footer{padding:40px 0;color:var(--mut)}
 @media print{nav,.toolbar,button{display:none}body{background:#fff}.card,details{break-inside:avoid}}
 </style></head><body><main class="wrap">
 <header class="hero">
-<div class="eyebrow">DV Nation · Professional Review Pack · 31 Dec 2026, 12:07 IST</div>
+<div class="eyebrow">DV Nation · Professional Review Pack · 31 Dec 2026, 13:36 IST</div>
 <h1>Audit Command: what is real, what is blocked, what happens next.</h1>
 <p>One presentation surface for the professional team — website, Android, iOS, separate Central Command, backend, AI agents, India integrations, legal, QA, security and handover. Evidence first. No decorative completion.</p>
 <div class="verdict">
@@ -49,12 +49,24 @@ footer{padding:40px 0;color:var(--mut)}
 </div></header>
 
 <nav aria-label="Sections">
-<a href="#present">60-min presentation</a><a href="#products">4 products</a><a href="#deliverables">20 deliverables</a><a href="#architecture">Architecture</a><a href="#agents">AI agents</a><a href="#security">Security</a><a href="#qa">QA journeys</a><a href="#blockers">Owner blockers</a><a href="#roadmap">Roadmap</a>
+<a href="#honest">3 honest lines</a><a href="#present">60-min presentation</a><a href="#products">4 products</a><a href="#deliverables">20 deliverables</a><a href="#architecture">Architecture</a><a href="#agents">AI agents</a><a href="#security">Security</a><a href="#qa">QA journeys</a><a href="#blockers">Owner blockers</a><a href="#roadmap">Roadmap</a>
 </nav>
 
 <section id="status"><div class="eyebrow">Final acceptance ladder</div><h2>We claim B. We do not claim C yet.</h2>
 <p class="mut">C requires independent professionals to run the actual apps, inspect evidence and verify fixes without first completing missing engineering. Native apps, live payment journey on the Community site, logged-in feed proof and full RLS negative tests still block that claim.</p>
 <div class="ladder" id="ladder"></div></section>
+
+<section id="honest"><div class="eyebrow">All-surfaces honesty fix · 31 Dec 2026</div><h2>3 lines, corrected everywhere — no inflated claims</h2>
+<p class="mut">The same wording applies to the website, app/PWA, Admin / Central Command and this Audit Command. Until evidence changes, no surface may upgrade these lines.</p>
+<div class="grid">
+<div class="card"><span class="tag bad">Not live</span><h3 style="margin-top:12px">Phone OTP</h3><p><b>Honest line:</b> Join with email today. Phone OTP is <b>not live</b> — SMS setup is still pending.</p></div>
+<div class="card"><span class="tag warn">Test pending</span><h3 style="margin-top:12px">DV AI Advisor</h3><p><b>Honest line:</b> DV AI setup is in progress. The Gemini key is saved and the advisor function is reachable; the full chat-response test is still pending — so we do not claim “ADVISOR LIVE” yet.</p></div>
+<div class="card"><span class="tag warn">Catalogue open</span><h3 style="margin-top:12px">Business guides</h3><p><b>Honest line:</b> The guide catalogue is open to browse. Website payment and PDF delivery are still pending — so we do not claim guides are “LIVE NOW” for website purchase yet.</p></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>Approved awards — only these two, in this order</h3><ol><li>Apollo Carmix Italy — Best Influencer of the Year 2026</li><li>IIFA LNCT — Best Educator of the Year</li></ol><p class="small mut">No other award line is approved for any surface.</p></div>
+<div class="card"><h3>Done here vs still remaining</h3><ul><li><b>Done in this Audit Command:</b> verdict kept at B — Internal Testing Ready; the 3 lines and 2 awards aligned above.</li><li><b>Still remaining:</b> applying the same wording on the live website, app/PWA and Admin / Central Command; GitHub export/push; public-link testing.</li><li><b>Not claimed:</b> native Android/iOS app, legal completion, or professional-audit completion.</li></ul></div>
+</div></section>
 
 <section id="present"><div class="eyebrow">Show the team in one hour</div><h2>60-minute presentation flow</h2>
 <div class="grid2"><div class="card"><h3>Run of show</h3><ol class="script">
@@ -127,7 +139,7 @@ var ladder=[["A","Not Ready"],["B","Internal Testing Ready"],["C","Professional 
 document.getElementById('ladder').innerHTML=ladder.map(function(s,i){return '<div class="step '+(i===1?'current':i===2?'target':'')+'"><b>'+s[0]+'</b><p>'+s[1]+'</p>'+(i===1?'<span class="tag gold">We are here</span>':i===2?'<span class="tag info">Target</span>':'')+'</div>'}).join('');
 
 var products=[
-["Website / PWA","Partial","warn","Public link live; 1,000-guide catalogue present; feed wired to Supabase but empty; logged-in post/upload untested; Community Razorpay/PDF delivery not connected."],
+["Website / PWA","Partial","warn","Catalogue open to browse; email join route, phone OTP not live (SMS pending); DV AI key saved and function reachable, full chat test pending; feed wired to Supabase but empty; logged-in post/upload untested; website payment + PDF delivery pending."],
 ["Android app","Not built","bad","No signed release candidate exists. PWA-first was approved; native build, Play policies, push, crash reporting and device testing remain."],
 ["iOS app","Not built","bad","No iOS release candidate exists. Apple account, TestFlight, privacy labels, account deletion and device testing remain."],
 ["Central Command","Partial","warn","Separate-admin blueprint, RBAC/agent design and GitHub update reported; 6 backend tables reported added, agents off. Live admin login/MFA and privileged actions not proven."],
@@ -136,14 +148,14 @@ var products=[
 document.getElementById('productGrid').innerHTML=products.map(function(p){return '<article class="card"><span class="tag '+p[2]+'">'+p[1]+'</span><h3 style="margin-top:12px">'+p[0]+'</h3><p>'+p[3]+'</p></article>'}).join('');
 
 var deliverables=[
-["01 Complete website","Partial","Live surface; payment/feed/journeys incomplete.","Engineering Lead","Run logged-in post/upload test, then connect payment test.","Video/log of login→post→comment + payment→PDF.","Engineering + Owner payment"],
+["01 Complete website","Partial","Catalogue open; phone OTP not live, DV AI full chat test pending, website payment/PDF delivery pending.","Engineering Lead","Run logged-in post/upload test, then connect payment test.","Video/log of login→post→comment + payment→PDF.","Engineering + Owner payment"],
 ["02 Android application","Missing","Native app not built; no signed RC.","Mobile Lead + Dinesh","Decide PWA vs native; if native, open Play account and scaffold app.","Signed AAB/APK, device test report, Play policy checklist.","Owner decision + Engineering"],
 ["03 iOS application","Missing","Native app not built; no RC/TestFlight.","Mobile Lead + Dinesh","Decide native scope; enrol Apple Developer; scaffold app.","TestFlight build, privacy labels, device report.","Owner account + Engineering"],
 ["04 Separate Admin Panel","Partial","Design + tables reported; MFA/RBAC unproven.","Platform Lead + Dinesh","Enrol founder MFA; prove each RBAC role can/cannot act.","MFA proof, role test matrix, audit-log sample.","Owner login + Engineering"],
 ["05 Backend & database","Partial","Supabase reused; inventory/RLS evidence pending.","Database Architect","Export table/RLS/function inventory; run cross-user tests.","Inventory doc + negative-test results.","Engineering"],
-["06 AI agent infrastructure","Partial","Design done; agents off; evaluations pending.","AI Lead","Enable one L0 agent in staging; run injection/leakage tests.","Agent run log, eval report, budget/kill-switch proof.","Engineering"],
+["06 AI agent infrastructure","Partial","Gemini key saved and advisor function reachable; agents off; full chat test and evaluations pending.","AI Lead","Run full DV AI chat-response test, then enable one L0 agent in staging; run injection/leakage tests.","Agent run log, eval report, budget/kill-switch proof.","Engineering"],
 ["07 Tested integrations","Blocked","Razorpay Community test needs owner Key ID.","Dinesh + Integrations Lead","Dinesh enters Key ID in Admin; team runs ₹ test payment.","Payment receipt, webhook log, PDF delivery proof.","Owner payment credential"],
-["08 Auth & authorisation","Partial","MFA/session/negative tests pending.","Security Lead","Test MFA, session expiry/revocation, brute-force limits.","Auth test report with pass/fail evidence.","Engineering"],
+["08 Auth & authorisation","Partial","Email route today; phone OTP not live (SMS pending); MFA/session/negative tests pending.","Security Lead","Test MFA, session expiry/revocation, brute-force limits.","Auth test report with pass/fail evidence.","Engineering"],
 ["09 Automated CI/CD","Partial","GitHub updated reported; pipeline unproven.","DevOps Lead","Show branch→tests→preview→approval→deploy run.","CI run links/logs, rollback drill record.","Engineering"],
 ["10 Automated QA","Missing","Playwright/RLS/security suites not proven.","QA Lead","Automate 10 critical journeys; run on staging.","Test report, traces, defect register update.","Engineering"],
 ["11 Security audit package","Ready for review","Pack structured; scans/RLS inventory required.","Security Auditor","Run CodeQL/Dependabot/Semgrep/ZAP on staging.","Scan reports + remediation register.","Engineering"],
@@ -173,15 +185,15 @@ var security=[["RLS & data isolation","Every exposed table: RLS status, policies
 ["Auditability","Actor, role, action, target, timestamp, before/after, reason, approval reference, correlation ID. Tamper-evident logs; no silent critical edits."],
 ["Legal & privacy (India)","DPDP, IT/intermediary, consumer/e-commerce, GST, payments, IP, CERT-In, Play/App Store. Privacy, terms, guidelines, consent, retention, deletion, grievance, appeals, incident procedure. AI research ≠ legal certification."],
 ["Threat model","Architecture + data-flow diagrams, attack surface, API inventory, webhook/file/AI threats, encryption, logging, backup, incident response, dependency report."],
-["Known risks — open","Feed empty/untested logged-in, Community payment not connected, native apps absent, plan prices are placeholders, AI Advisor rule-based until owner adds key as Supabase secret."]];
+["Known risks — open","Phone OTP not live (email route, SMS pending); DV AI Gemini key saved and function reachable, full chat test pending; guide catalogue open but website payment/PDF delivery pending; feed empty/untested logged-in; native apps absent; plan prices are placeholders."]];
 document.getElementById('securityList').innerHTML=security.map(function(s){return '<details><summary>'+s[0]+'</summary><p>'+s[1]+'</p></details>'}).join('');
 
-var journeys=["Register → OTP → onboard → profile","Create business → verification","Post → react → comment → report","Join community → post → moderate","Search supplier → enquiry → quotation","Product → purchase → payment → entitlement","Subscribe → renew → cancel","Support ticket → triage → human resolution","Report abuse → moderation → appeal","Delete account → retention-safe deletion"];
+var journeys=["Register by email → onboard → profile (phone OTP pending)","Create business → verification","Post → react → comment → report","Join community → post → moderate","Search supplier → enquiry → quotation","Product → purchase → payment → entitlement","Subscribe → renew → cancel","Support ticket → triage → human resolution","Report abuse → moderation → appeal","Delete account → retention-safe deletion"];
 document.getElementById('journeyList').innerHTML=journeys.map(function(j,i){return '<details><summary>'+(i+1)+'. '+j+' — evidence required</summary><p>Record pass/fail with screenshots/logs, permission checks, error states and regression result. Until recorded, status is <b>not proven</b>.</p></details>'}).join('');
 
 var blockers=[["Razorpay live test","Enter Key ID in Admin > Plans & Billing; secret backend-only, never in chat. Then test payment → PDF delivery → refund review."],
 ["Admin identity","Confirm founder super-admin login + MFA enrolment for Central Command."],
-["AI key (optional)","Add as Supabase secret personally if AI Advisor moves beyond rule-based."],
+["DV AI key rotation + test","Gemini key is saved and the function is reachable. Rotate the key that was briefly exposed as a secret name, then complete the full chat-response test before any “ADVISOR LIVE” claim."],
 ["Store accounts","Google Play + Apple Developer decisions before native RC claims."],
 ["Auditor access","Approve staging/read-only access list; no production secrets."],
 ["Legal sign-off","Lawyer review of privacy/terms/grievance before public scale claims."]];
@@ -195,7 +207,7 @@ var roadmap=[["Sprint 1 — Prove the core","Logged-in feed test, RLS negative t
 document.getElementById('roadmapList').innerHTML=roadmap.map(function(r){return '<details><summary>'+r[0]+'</summary><p>'+r[1]+'</p></details>'}).join('');
 
 document.getElementById('copyBtn').onclick=function(){
-var t="DV NATION AUDIT COMMAND — Executive Summary (31 Dec 2026)\nStatus: B Internal Testing Ready. Target: C Professional Audit Ready (not yet claimed).\nReal: website/PWA surface live, 1,000-guide catalogue, DV Nation Community Supabase reused, Central Command separate-admin design + GitHub update + 6 backend tables reported, agents off.\nNot built: native Android/iOS. Blocked: Community Razorpay/PDF test (owner Key ID), logged-in feed proof, full RLS negative tests, admin MFA proof, QA/security/performance evidence.\nRule: AI never moves money; P0/P1 block release; no completion without evidence.";
+var t="DV NATION AUDIT COMMAND — Executive Summary (31 Dec 2026)\nStatus: B Internal Testing Ready. Target: C Professional Audit Ready (not yet claimed).\nHonest lines: Phone OTP not live (email route, SMS pending). DV AI Gemini key saved + function reachable, full chat test pending — no ADVISOR LIVE claim yet. Guide catalogue open to browse; website payment + PDF delivery pending — no guides LIVE NOW purchase claim yet. Awards only: Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year.\nNot built: native Android/iOS. Remaining: same wording on website/app/Admin, GitHub export/push, public-link tests, Razorpay/PDF test, logged-in feed proof, RLS negative tests, admin MFA proof, QA/security/performance evidence. No legal or professional-audit completion claimed.\nRule: AI never moves money; P0/P1 block release; no completion without evidence.";
 function done(){document.getElementById('copyMsg').textContent='Copied.'}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
 function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){document.getElementById('copyMsg').textContent='Copy blocked — select the page text manually.'}ta.remove()}};
