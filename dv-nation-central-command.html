@@ -213,7 +213,7 @@ pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding
  <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin Platform</span></div></div>
  <nav class="nav">
   <a href="#agents">Agent Fleet</a><a href="#autonomy">Autonomy 0–5</a><a href="#stage2">Auth + RBAC</a><a href="#architecture">Architecture</a><a href="#modules">Modules A–P</a>
-  <a href="#rbac">RBAC</a><a href="#database">Database</a><a href="#roadmap">Roadmap</a><a href="#approval">Approval</a>
+  <a href="#rbac">RBAC</a><a href="#database">Database</a><a href="#roadmap">Roadmap</a><a href="#dv-ai">DV AI</a><a href="#dv-ai">DV AI</a><a href="#approval">Approval</a>
  </nav>
  <span class="pill"><span class="dot"></span>Agent OS · Production locked</span>
 </div></header>
@@ -252,7 +252,7 @@ pre.sql{background:#000;border:1px solid var(--line2);border-radius:12px;padding
   <p>These are the corrected public lines for the website, app, Central Command and Audit Command. No “live” claim is made until its end-to-end test passes.</p></div></div>
   <div class="spec" style="margin-top:0">
    <div class="rule"><b>Phone OTP — not live yet</b>Joining by phone OTP is not live. The current login route is email; the SMS provider setup is still pending, so no page should promise phone-code login.</div>
-   <div class="rule"><b>DV AI Advisor — guided profile mode, backend fix pending</b>Live test 31 Dec: Gemini key saved correctly and <code>advisor-chat</code> reachable, but it still replies with guided profile questions instead of free-form AI answers. Backend deploy + retest required before any “ADVISOR LIVE” claim.</div>
+   <div class="rule"><b>DV AI Advisor — setup saved, full test pending</b>The Gemini key is now saved under the correct name and the <code>advisor-chat</code> function is reachable. A full live chat response test is still pending, so this is not yet “ADVISOR LIVE”.</div>
    <div class="rule"><b>Guides — catalogue open, delivery test pending</b>The guides catalogue is open to browse. Website Razorpay payment and PDF delivery still need their live test, so guides are not yet “LIVE NOW” for website checkout.</div>
   </div>
   <div class="card" style="margin-top:14px">
@@ -651,7 +651,70 @@ revoke all on public.admin_profiles,
   </div>
  </section>
 
- <!-- APPROVAL -->
+<!-- DV AI PERSONALIZED BUSINESS INTELLIGENCE -->
+ <section id="dv-ai">
+  <div class="sec-head"><div><div class="num">DV AI · PRIVATE ADMIN CONTROL &amp; AUDIT · NOT PUBLIC</div><h2 class="serif">DV AI — Personalized Business Intelligence</h2>
+  <p>Master-instruction control panel for the DV AI advisor: how it talks, what it must learn about every business, how it diagnoses, the mandatory social-media engine, content and roadmap generation, memory and privacy, adaptive modes, UX, safety, build phases 1–10, the 10-category test gate, and backend coordination. Agents and automations stay disabled / approval-gated exactly as before — nothing here executes on its own.</p></div></div>
+
+  <div class="card gate">
+   <h3>Honest status — DV AI is NOT live yet</h3>
+   <ul>
+    <li><span class="tick">✓</span><span><b>Gemini key saved correctly</b> under the correct name (backend secret only, never in chat or frontend).</span></li>
+    <li><span class="tick">✓</span><span><b><code>advisor-chat</code> function reachable</b> — the endpoint responds.</span></li>
+    <li><span class="stop">■</span><span><b>Live test result:</b> the chat ran the <b>guided-profile scripted flow, not free-form AI</b>. That is not a pass.</span></li>
+    <li><span class="stop">■</span><span><b>Pending:</b> backend deploy (Gemini-first send path) + full retest. Until that retest passes, no “ADVISOR LIVE” claim anywhere.</span></li>
+   </ul>
+  </div>
+
+  <div class="spec">
+   <div class="rule"><b>1 · Personality &amp; language</b>Practical business partner / mentor voice — direct, warm, zero generic gyaan. Mirrors the user's language: Hinglish-first, Hindi or English when the user uses them. Public content stays hype; private advice gives the honest practical route. Asks before assuming; never talks down to a small business owner. Challenges incorrect assumptions respectfully, explains simply with professional business terms, never sounds robotic, never fabricates information, statistics or financial figures, and avoids generic motivational advice.</div>
+   <div class="rule"><b>2 · Conversational discovery</b>Learns gradually, one or two questions at a time in conversation — never a form dump, never all questions together: (1) current occupation, (2) existing business or not, (3) business/industry, (4) experience &amp; skills, (5) what they want to achieve, (6) investment &amp; budget, (7) land, shop, office, machinery &amp; equipment available, (8) employees, partners &amp; team, (9) time available, (10) city, target market &amp; customer segment, (11) current challenges, (12) timeline &amp; goals. Questions adapt to previous answers; known fields are never re-asked; any question can be skipped; onboarding never blocks help — useful guidance starts even with incomplete information.</div>
+   <div class="rule"><b>3 · Business intelligence engine</b>For any business start/growth discussion, analyses: (A) business model &amp; market demand, (B) investment &amp; setup, (C) equipment, infrastructure &amp; resources, (D) suppliers &amp; procurement, (E) operations &amp; daily management, (F) pricing, revenue &amp; margins, (G) working capital &amp; cash flow, (H) customer acquisition, (I) sales &amp; distribution, (J) risks &amp; competition, (K) automation opportunities, (L) growth &amp; expansion. Recommendations fit the user's actual resources and stage — never an expensive solution that ignores their budget. No guaranteed-income claims, ever.</div>
+   <div class="rule"><b>4 · Mandatory social media engine</b>Whenever ANY business is discussed, a modern social/digital strategy is included automatically — not only for influencer or online businesses. Covers: brand positioning, target audience, brand identity, Instagram, Facebook, YouTube &amp; Shorts, WhatsApp Business, Google Business Profile &amp; local SEO, and LinkedIn/Pinterest/industry platforms where relevant; content pillars, Reels/Shorts ideas, educational content, product/service showcases, testimonials, behind-the-scenes, local marketing, lead generation, conversion, retention &amp; referrals, and paid ads only where economically justified. Output includes a practical posting schedule, content calendar, ideas, captions, hooks and CTAs for the category. Not every business needs every platform — platforms are selected by its customers and market. DM/lead handling follows the 5-minute first-reply rule.</div>
+   <div class="rule"><b>5 · Content generation</b>Generates, specific to the user's business and audience: 30-day social calendars, Instagram Reel scripts, YouTube Shorts scripts, Facebook posts, educational carousels, product promotions, video hooks, captions &amp; hashtags, WhatsApp promotional messages, brand descriptions, advertising concepts and customer-engagement strategies — in the user's own language and brand voice. Everything is draft-only: publishing always needs human approval — nothing auto-posts.</div>
+   <div class="rule"><b>6 · Roadmap</b>After understanding the user: current-situation assessment, business opportunities, required resources, financial estimates with assumptions stated, step-by-step execution plan, 30-day action plan, 90-day growth roadmap, marketing strategy, social media strategy, KPIs, and risks with preventive measures. Verified facts, assumptions and estimates are always kept separate. Revised whenever results or constraints change.</div>
+   <div class="rule"><b>7 · Persistent profile, memory &amp; privacy</b>Persistent business profile on the existing database architecture, stored only with user consent and privacy controls: preferences, occupation, business interests and profile, goals, available resources, previous decisions, roadmap progress and constraints — so users never repeat everything. Users can review, update and delete their saved information. One user's private data is never exposed to another. No phone number is ever shown publicly. Reset clears conversation/profile state as specified.</div>
+   <div class="rule"><b>8 · Adaptive modes</b>Switches intelligently between: Business Advisor, Financial Analyst, Market Research Expert, Social Media Strategist, Sales Consultant, Business Educator, Automation Consultant and Execution Partner — one consistent personality and conversational memory across all modes, pitched to the user's stage (beginner first steps to operator numbers).</div>
+   <div class="rule"><b>9 · App / website UX</b>Consistent across DV Nation app and website: premium, clean, mobile-responsive chat; natural conversation; quick-reply / MCQ tap options so the user rarely has to type; voice interaction where the existing architecture supports it; user business profile, saved roadmaps, generated business plans and social calendars; easy continuation of previous conversations. Hinglish input fully supported; interface never made unnecessarily complicated.</div>
+   <div class="rule"><b>10 · Accuracy &amp; safety</b>Current government/regulatory information verified through reliable sources; tender details and government schemes never invented; profits/sales never guaranteed; financial assumptions clearly identified; human approval required for consequential financial, legal and payment actions; user information protected; no external action executed without appropriate user permission. Money, publishing and deletion always stop for approval.</div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+   <h3>Build phases 1–10</h3>
+   <p>Phase 1 Audit existing implementation · Phase 2 Design conversational discovery · Phase 3 Adaptive personality &amp; prompting · Phase 4 Personalised business intelligence · Phase 5 Mandatory social media strategy engine · Phase 6 Persistent user business profiles · Phase 7 Integrate app &amp; website interfaces · Phase 8 Test all major categories &amp; scenarios · Phase 9 Security, privacy &amp; performance testing · Phase 10 Deployment readiness. Existing frontend, backend, Supabase, auth and AI components are reused — no duplicate tables/APIs/features, no broken functionality, production data preserved, every change tested. A UI mockup or welcome-message change never counts as implementation.</p>
+   <p style="margin-top:8px"><b>Current position:</b> backend Gemini-first fix + deploy + retest pending — DV AI does not pass the Phase 10 launch gate until the test matrix below passes. Founder awards on record: Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year.</p>
+  </div>
+
+  <h3 style="margin:26px 0 10px">Test gate — 10 categories, pass criteria</h3>
+  <p class="note" style="margin:0 0 12px">Common pass bar for every category: free-form (non-scripted) reply in the user's language · discovery fields captured without re-asking · category-specific diagnosis, not generic advice · social-media plan included · 30-day roadmap with measurable steps · no fake claims · reset works. Status is honest: nothing below has passed yet.</p>
+  <div class="tblwrap"><table>
+   <tr><th>#</th><th>Category</th><th>Category-specific pass criteria (in addition to common bar)</th><th>Status</th></tr>
+   <tr><td>1</td><td>Construction contractor</td><td>Tender/work-order lead route, site-cost and margin logic, machinery utilisation; no promised tender allotment.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>2</td><td>Restaurant</td><td>Menu pricing/food-cost logic, footfall + delivery-platform plan, local social content pillars.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>3</td><td>Clothing</td><td>Inventory/season logic, margin per piece, Instagram-first selling plan with size/return handling.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>4</td><td>Manufacturing</td><td>Capacity, raw-material cost and B2B buyer-acquisition logic; quality/dispatch bottlenecks named.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>5</td><td>Furniture</td><td>Made-to-order vs ready-stock logic, showroom + WhatsApp catalogue funnel, delivery/installation costing.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>6</td><td>Salon</td><td>Chair utilisation, repeat-booking/membership logic, local discovery and review engine.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>7</td><td>Coaching</td><td>Batch economics, demo-class funnel, results-content plan; no fake selection/result claims.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>8</td><td>Digital agency</td><td>Service packaging/pricing, client-acquisition channels, delivery capacity vs sales balance.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>9</td><td>E-commerce</td><td>Unit economics after ads/returns, marketplace vs own-store route, creative-testing cadence.</td><td><span class="tag warn">Not tested</span></td></tr>
+   <tr><td>10</td><td>Machinery rental</td><td>Utilisation rate, maintenance/downtime costing, contractor-network lead route, rate-card logic.</td><td><span class="tag warn">Not tested</span></td></tr>
+  </table></div>
+
+  <div class="card" style="margin-top:14px">
+   <h3>Backend coordination checklist — deploy + retest pending</h3>
+   <ul style="margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14px">
+    <li style="margin:6px 0"><b><code>advisor-chat</code> send path must call Gemini first</b> on every message — free-form AI reply is the default, not the script.</li>
+    <li style="margin:6px 0"><b>Questionnaire / guided-profile fallback only on Gemini error</b>, and every fallback must be logged with the error so silent scripted replies can never pass as AI again.</li>
+    <li style="margin:6px 0"><b>Reset handling:</b> reset clears conversation and profile state and starts genuinely fresh — no stale fields leaking into the new session.</li>
+    <li style="margin:6px 0"><b>Retest cases:</b> (a) chai-shop free-form conversation, (b) full Hinglish conversation, (c) reset mid-conversation — then the 10-category matrix above.</li>
+    <li style="margin:6px 0"><b>Key rotation:</b> rotate the Gemini key on schedule or on any suspected exposure; update the backend secret only (never chat, never frontend), then retest the send path after rotation.</li>
+    <li style="margin:6px 0"><b>Defaults unchanged:</b> agents/automations remain disabled or approval-gated; this section authorises no live execution, publishing, money movement or deletion.</li>
+   </ul>
+  </div>
+ </section>
+
+  <!-- APPROVAL -->
  <section id="approval">
   <div class="sec-head"><div><div class="num">07 · YOUR APPROVAL</div><h2 class="serif">Four taps unlock Phase 1</h2>
   <p>Choose each decision; the approval summary builds itself. Copy it and send it back — Phase 1 (admin authentication, RBAC, audit core, kill switches) begins only on that approval. Production database changes, privileged deployment and live agent execution stay locked until then.</p></div></div>
