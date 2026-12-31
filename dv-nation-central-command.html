@@ -330,19 +330,88 @@ footer{margin-top:48px}
  .hero h1{font-size:25px;margin-top:6px}
  .hero p.lede{font-size:13px;margin-top:4px}
  .install-bar{margin-top:10px;padding:7px 10px;font-size:12px}
- #honest-status{padding-top:16px!important}
- #honest-status .sec-head{margin-bottom:12px;padding-bottom:10px}
- #honest-status .sec-head p{font-size:12.5px}
+ #home-feed{padding-top:16px!important}
+ #home-feed .sec-head{margin-bottom:12px;padding-bottom:10px}
+ #home-feed .sec-head p{font-size:12.5px}
 }
 @media(max-width:380px){.shortcut{padding:11px}.shortcut span{display:none}.shortcut.primary span{display:block}}
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+/* ===== Structured platform order: Home / Discover / DV AI / Marketplace / Profile =====
+   Home is feed-first: compact welcome, composer, feed, compact shortcuts.
+   Long detail (status, ecosystem, About Founder) lives in Explore, not on Home.
+   DV prefix only on the six existing fields: DV Market, DV Intelligence,
+   DV AI, DV Products, DV Network, DV Ventures. Nothing else gets DV added. */
+.anchor{scroll-margin-top:calc(var(--topbar) + 64px)}
+#home{scroll-margin-top:calc(var(--topbar) + 64px)}
+.primary-tabs{position:sticky;top:var(--topbar);z-index:45;background:rgba(11,11,12,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.primary-tabs-in{max-width:1160px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(5,1fr)}
+.primary-tabs a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 6px;color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:700;border-bottom:2px solid transparent;min-height:48px}
+.primary-tabs a svg{width:18px;height:18px;flex:none}
+.primary-tabs a:hover{color:var(--ink)}
+.primary-tabs a.on{color:var(--gold2);border-bottom-color:var(--gold)}
+.composer{margin-top:16px}
+.composer form{display:flex;gap:9px}
+.composer input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:13px 16px;font-size:14.5px;font-family:inherit;min-height:48px}
+.composer input::placeholder{color:var(--dim)}
+.composer button{flex:none}
+.composer-out{display:none;margin:9px 2px 0;font-size:13px;color:var(--amber)}
+.composer-out.on{display:block}
+.feed{margin-top:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.feed-head b{font-size:14.5px}
+.feed-head span{color:var(--dim);font-size:12.5px;display:block;margin-top:1px}
+.feed-head a{font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.feed-row{display:flex;align-items:center;gap:13px;padding:14px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.feed-row:first-of-type{border-top:0}
+.feed-row:hover{background:var(--panel2)}
+.feed-row .fdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.feed-row .fdot.live{background:var(--green)}
+.feed-row .ftxt{flex:1;min-width:0}
+.feed-row b{display:block;font-size:14px;line-height:1.3}
+.feed-row .ftxt span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.4}
+.feed-row .chev{margin:0;color:var(--dim)}
+.eco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.eco-item{padding:14px 2px;border-top:1px solid var(--line)}
+.eco-item:nth-child(-n+2){border-top:0;padding-top:2px}
+.eco-item b{font-size:15px;color:var(--gold2)}
+.eco-item p{color:var(--mut);font-size:13.5px;margin:4px 0 0}
+.spec-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:6px}
+.spec-block{padding:14px 2px;border-top:1px solid var(--line)}
+.spec-block h4{margin:0 0 7px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold)}
+.spec-block ul{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px}
+.spec-block li{margin:5px 0}
+.spec-block li b{color:var(--ink)}
+@media(max-width:920px){.spec-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:920px){
+ .primary-tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:60;border-bottom:0;border-top:1px solid var(--line2);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .primary-tabs-in{padding:0 4px}
+ .primary-tabs a{flex-direction:column;gap:3px;padding:8px 2px 7px;font-size:11px;min-height:56px;border-bottom:0}
+ .primary-tabs a.on{border-bottom:0}
+ .primary-tabs a svg{width:21px;height:21px}
+ .primary-tabs a.ai svg{width:38px;height:38px;padding:8px;border-radius:50%;background:var(--gold);color:#141005;margin-top:-16px;border:3px solid #0b0b0c}
+ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .eco{grid-template-columns:minmax(0,1fr)}
+ .eco-item:nth-child(2){border-top:1px solid var(--line);padding-top:14px}
+ .feed-row{padding:13px 14px}
+ .feed-head{padding:13px 14px}
+ .composer{margin-top:13px}
+ .anchor,#home{scroll-margin-top:calc(var(--topbar) + 12px)}
+ .topbar{height:auto;min-height:var(--topbar);padding-top:8px;padding-bottom:8px}
+ .topbar .crumb span{display:none}
+ .topbar .pill{white-space:nowrap;flex:none}
+}
+
+/* One screen, one purpose: tabs switch views, only that screen shows. */
+.view-hidden{display:none!important}
+@media print{.view-hidden{display:block!important}.primary-tabs{display:none}}
 </style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar" aria-label="Central Command navigation">
  <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin</span></div></div>
  <div class="side-group"><div class="side-label">Overview</div><nav class="side-nav">
-  <a href="#honest-status"><span class="ic">◉</span>Honest status</a>
+  <a href="#home"><span class="ic">⌂</span>Home</a>
   <a href="#agents"><span class="ic">⬡</span>Agent fleet A–P</a>
   <a href="#autonomy"><span class="ic">↗</span>Autonomy 0–5</a>
  </nav></div>
@@ -351,14 +420,17 @@ footer{margin-top:48px}
   <a href="#architecture"><span class="ic">▦</span>Architecture</a>
   <a href="#inspection"><span class="ic">◎</span>Inspection</a>
  </nav></div>
- <div class="side-group"><div class="side-label">System</div><nav class="side-nav">
+ <div class="side-group"><div class="side-label">DV AI</div><nav class="side-nav">
+  <a href="#dv-ai"><span class="ic">✦</span>DV AI control</a>
+ </nav></div>
+ <div class="side-group"><div class="side-label">Marketplace &amp; System</div><nav class="side-nav">
   <a href="#modules"><span class="ic">▤</span>Modules A–P</a>
   <a href="#rbac"><span class="ic">☰</span>Permission matrix</a>
   <a href="#database"><span class="ic">⛁</span>Database</a>
   <a href="#roadmap"><span class="ic">➔</span>Roadmap 0–8</a>
  </nav></div>
- <div class="side-group"><div class="side-label">Intelligence</div><nav class="side-nav">
-  <a href="#dv-ai"><span class="ic">✦</span>DV AI control</a>
+ <div class="side-group"><div class="side-label">Profile</div><nav class="side-nav">
+  <a href="#explore"><span class="ic">◎</span>About / Explore</a>
   <a href="#approval"><span class="ic">✓</span>Your approval</a>
  </nav></div>
  <div class="side-foot"><div class="side-status">
@@ -371,13 +443,23 @@ footer{margin-top:48px}
 <div class="main">
 <header class="topbar">
  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
- <div class="crumb"><b id="crumbTitle">Overview</b><span>DV Nation Central Command · Admin</span></div>
+ <div class="crumb"><b id="crumbTitle">Home</b><span>DV Nation Central Command · Admin</span></div>
  <span class="pill gold"><span class="dot live"></span>DV AI · LIVE</span>
  <span class="pill lock"><span class="dot"></span>Production locked</span>
 </header>
 
+<nav class="primary-tabs" aria-label="Platform sections"><div class="primary-tabs-in">
+ <a href="#home" class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>Home</span></a>
+ <a href="#discover" data-tab="discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Discover</span></a>
+ <a href="#dv-ai" class="ai" data-tab="dv-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.7 5L17.5 9.7l-4.8 1.7L11 16.5l-1.7-5.1L4.5 9.7l4.8-1.7L11 3z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg><span>DV AI</span></a>
+ <a href="#marketplace" data-tab="marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span>Marketplace</span></a>
+ <a href="#profile" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5"/></svg><span>Profile</span></a>
+</div></nav>
+
 <div class="wrap">
- <!-- HOME: compact welcome, structured shortcuts, then the status feed.
+ <!-- HOME (feed-first, structured): compact welcome, composer, feed,
+      compact shortcut grid. Long detail lives in About / Explore below.
+      Section order everywhere: Home / Discover / DV AI / Marketplace / Profile.
       No story-style letter circles anywhere on this surface. -->
  <div class="install-bar" id="installBar">
   <span><b>Add to Home Screen</b> — one-tap access.</span>
@@ -386,71 +468,32 @@ footer{margin-top:48px}
   <button type="button" class="x" id="installDismiss" aria-label="Dismiss install banner">✕</button>
  </div>
  <p class="install-hint" id="installHint">Open your browser menu and choose “Add to Home Screen”. This banner stays small and dismissible — it never blocks the feed.</p>
- <div class="hero">
+ <div class="hero" id="home">
   <div class="kicker">Autonomous Agent Operating System</div>
   <h1 class="serif">Welcome back. <em>Human authority.</em></h1>
   <p class="lede">16 agents (A–P) · autonomy 0–5 · money, publishing and deletion stop for your tap.</p>
+  <div class="composer">
+   <form id="commandComposer">
+    <input id="composerInput" type="text" placeholder="Ask or jump to… try “approvals”, “agents”, “DV AI”, “guides”" aria-label="Ask or jump to a section" autocomplete="off">
+    <button class="btn" type="submit">Go</button>
+   </form>
+   <p class="composer-out" id="composerOut" role="status"></p>
+  </div>
+  <div class="feed" id="home-feed" aria-label="Today's feed">
+   <div class="feed-head"><div><b>Today’s feed</b><span>Honest status · 31 Dec 2026</span></div><a href="#explore">Explore all →</a></div>
+   <a class="feed-row" href="#dv-ai"><span class="fdot live"></span><span class="ftxt"><b>DV AI Advisor — LIVE</b><span>Live-tested 31 Dec 2026 on website and app, same real backend.</span></span><span class="tag ok">Live</span><span class="chev">›</span></a>
+   <a class="feed-row" href="#explore"><span class="fdot"></span><span class="ftxt"><b>App restructure — exact spec recorded</b><span>One consolidated status section in Explore: 5 tabs, only the five real categories, view ownership and what is live vs not yet.</span></span><span class="tag warn">In progress</span><span class="chev">›</span></a>
+  </div>
   <nav class="shortcuts" aria-label="DV Nation shortcuts">
+   <a class="shortcut" href="#discover"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16.2 5.3a3.5 3.5 0 0 1 0 5.9M18.4 15.3c1.7.7 2.6 2.2 2.6 4.7"/></svg></span><span><b>Discover</b><span>Agents · autonomy · system</span></span><span class="chev">›</span></a>
    <a class="shortcut primary" href="#dv-ai"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.7 5L17.5 9.7l-4.8 1.7L11 16.5l-1.7-5.1L4.5 9.7l4.8-1.7L11 3z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></span><span><b>DV AI</b><span>Live · advisor control</span></span><span class="chev">›</span></a>
-   <a class="shortcut" href="#honest-status"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span><b>Guides</b><span>Status · final testing</span></span><span class="chev">›</span></a>
-   <a class="shortcut" href="#modules"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16.2 5.3a3.5 3.5 0 0 1 0 5.9M18.4 15.3c1.7.7 2.6 2.2 2.6 4.7"/></svg></span><span><b>Communities</b><span>Module control</span></span><span class="chev">›</span></a>
-   <a class="shortcut" href="#modules"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span><span><b>Marketplace</b><span>Module control · DV categories</span></span><span class="chev">›</span></a>
+   <a class="shortcut" href="#marketplace"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span><span><b>Marketplace</b><span>Module control</span></span><span class="chev">›</span></a>
+   <a class="shortcut" href="#marketplace"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span><b>Guides</b><span>Digital products · Marketplace</span></span><span class="chev">›</span></a>
    <a class="shortcut" href="#approval"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Approvals</b><span>Your tap decides</span></span><span class="chev">›</span></a>
   </nav>
  </div>
 
- <!-- HONEST PUBLIC STATUS -->
- <section id="honest-status" style="padding-top:24px">
-  <div class="sec-head"><div><div class="num">HONEST PUBLIC STATUS · 31 DEC 2026</div><h2 class="serif">What is live, and what is not yet</h2>
-  <p>Corrected public lines for website, app, Central Command and Audit Command. DV AI is live (tested 31 Dec 2026); every other “live” claim waits for its own test below.</p></div></div>
-  <div class="spec" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-   <div class="rule"><b>DV AI Advisor — LIVE</b>Live-tested 31 Dec 2026: a guest chai-shop conversation in Hinglish returned 3 business ideas, a social-media strategy and a roadmap; a reset started genuinely fresh on the backend; and a salon request returned a 7-day content calendar. The app now uses the same real <code>advisor-chat</code> backend as the website — no questionnaire anywhere; on error the user sees only a short retry message. Clean-chat fix: compact header, one-row quick-reply chips, composer sitting above the bottom navigation, no overlap or cut-off text. <b>Hello test gate:</b> “Hello” must get a short greeting only — no lecture, no questionnaire — verified on website and app before the chat fix is called proven.</div>
-   <div class="rule"><b>Phone OTP — opening soon</b>Joining by phone OTP is not live yet. The current login route is email; the SMS provider setup is still pending, so no page should promise phone-code login today.</div>
-   <div class="rule"><b>Guides — final testing</b>The guides catalogue and website payment / PDF delivery are in final testing. Guides are not yet “LIVE NOW” for website checkout until that test passes.</div>
-   <div class="rule"><b>Home — feed-first, no letter circles</b>Founder verdict 31 Dec 2026: the story-style gol-gol circles with placeholder letters (AI / DC / DB / DN) looked cheap. They are removed from this admin, and the same removal is the locked standard for the app and website — feed-first home like a social app: compact welcome, premium structured shortcut cards with real icons and labels (DV AI, Guides, Communities, Marketplace, Approvals), composer and feed posts visible on the first screen, only a small dismissible install banner, no full-screen hero, no letter placeholders. App/website completion stays “redesign in progress” below until verified in a mobile screenshot of each surface.</div>
-   <div class="rule"><b>Brand rule — standing (31 Dec 2026)</b>The founder’s own business names (DV Construction, DV Blockworks and the rest) appear <b>only</b> in About Founder / the founder profile — removed from home, feed, shortcuts and Discover on every public surface. In the Marketplace, every category, field and listing is prefixed with DV — DV Construction, DV Salon, DV Restaurant and so on — “apne naam ko brand banayenge”. Internal admin references that protect project separation (for example, never touching the separate DVCONSTRUCTION Supabase project) stay in this admin only and are never public copy.</div>
-   <div class="rule"><b>Native app — not live yet</b>The native app is not live. The website and its app-like phone version are the current route; no page should promise a native app download.</div>
-  </div>
-  <div class="card" style="margin-top:14px">
-   <h3>Interface redesign — big-platform structured professional standard</h3>
-   <p style="margin-bottom:12px">Founder verdicts on 31 Dec 2026: the interface was not structured or professional enough for the platform, and the story-style letter circles on the app home looked cheap. The home standard is now feed-first — compact welcome, structured shortcut cards with real icons (no letter placeholders), composer and feed visible immediately, small dismissible install banner, no full-screen hero — on the app and, where the same pattern appears, the website. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
-   <div class="tblwrap"><table>
-    <tr><th>Surface</th><th>Standard applied</th><th>Status</th></tr>
-    <tr><td><b>Website</b></td><td>Structured navigation, consistent sections/cards, premium black-gold; same no-letter-circles, feed-first home standard where it applies</td><td><span class="tag warn">Redesign in progress</span></td></tr>
-    <tr><td><b>App (app-like phone version)</b></td><td>Feed-first home: compact welcome, premium shortcut cards with real icons (DV AI, Guides, Communities, Marketplace, Approvals), composer + feed posts on the first screen, small dismissible install banner. Story letter circles removed and verified in mobile screenshot before this is called done; no full-screen hero</td><td><span class="tag warn">Redesign in progress</span></td></tr>
-    <tr><td><b>DV AI chat (website + app)</b></td><td>Same real <code>advisor-chat</code> backend on both; compact header, one-row chips, composer above bottom nav, no overlap; no questionnaire — error shows a short retry message</td><td><span class="tag warn">Hello short-greeting gate</span></td></tr>
-    <tr><td><b>Admin — Central Command (this page)</b></td><td>Sidebar + topbar shell, compact welcome, structured shortcut cards with real icons, status feed first, small dismissible install banner, no letter circles, no full-screen hero</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
-    <tr><td><b>Brand rule</b></td><td>Own business names only in About Founder / founder profile; off home, feed, shortcuts and Discover. Marketplace: every category/field/listing DV-prefixed (DV Construction, DV Salon, DV Restaurant…)</td><td><span class="tag warn">Standing rule · apply everywhere</span></td></tr>
-    <tr><td><b>Features</b></td><td>Every existing feature kept; redesign changes structure, not capability</td><td><span class="tag ok">Not reduced</span></td></tr>
-   </table></div>
-  </div>
-  <div class="card" style="margin-top:14px">
-   <h3>Founder awards</h3>
-   <p>Apollo Carmix Italy — Best Influencer of the Year 2026 &nbsp;·&nbsp; IIFA LNCT — Best Educator of the Year</p>
-  </div>
- </section>
-
-  <div class="hero-grid" style="margin-top:14px">
-   <div class="card">
-    <h3>What this command centre contains</h3>
-    <p>The complete operating picture on one page: agent fleet A–P with missions, tools, autonomy caps and KPIs; the 0–5 autonomy ladder; the automation engine; approvals, finance and security hard stops; integrations, reporting, cost and QA; phases 0–8; plus the Phase 1 auth/RBAC prototype — permission checker, dual-approval flow, hash-chained audit — and copy-ready migration SQL for <code>admin.dvnation.shop</code> on the existing <b>DV NATION COMMUNITY</b> Supabase project. The <b>DVCONSTRUCTION</b> project is never touched.</p>
-   <div class="stats stat-strip">
-    <div class="stat"><b>16<small> agents</small></b><span>Fleet A–P · A orchestrates, B–P specialise</span></div>
-    <div class="stat"><b>0–5</b><span>Autonomy levels, capped per agent</span></div>
-    <div class="stat"><b>11<small> roles</small></b><span>Human RBAC × 9 permission dimensions</span></div>
-    <div class="stat"><b>0</b><span>Production changes made so far</span></div>
-   </div>
-   </div>
-   <div class="card gate">
-    <h3>Honest status — read this first</h3>
-    <ul>
-     <li><span class="tick">✓</span><span><b>Done:</b> Phase 0 architecture, Phase 1 auth/RBAC pack, and this full Agent OS design with testable in-page prototypes.</span></li>
-     <li><span class="stop">■</span><span><b>Not live yet:</b> no agent is executing in production and no real admin login runs from this static page. Live execution needs your founder account + MFA, the approved migration, and the separate server deployment.</span></li>
-     <li><span class="stop">■</span><span><b>Your tap unlocks it:</b> the founder runbook and the decisions at the bottom. Password, MFA codes and API keys are never shared in chat.</span></li>
-    </ul>
-   </div>
-  </div>
-
+ <div class="anchor" id="discover"></div>
  <!-- AGENT FLEET -->
  <section id="agents">
   <div class="sec-head"><div><div class="num">AGENT FLEET A–P</div><h2 class="serif">Sixteen agents, each with a cap and a kill switch</h2>
@@ -769,79 +812,6 @@ revoke all on public.admin_profiles,
  </section>
 
  <!-- MODULES -->
- <section id="modules">
-  <div class="sec-head"><div><div class="num">03 · MODULE INVENTORY</div><h2 class="serif">Sixteen modules, A to P</h2>
-  <p>Tap any module to expand its scope and the existing tables it reuses. Filter by delivery phase to see what ships when.</p></div></div>
-  <div class="tools">
-   <input id="q" type="search" placeholder="Search modules — try “refund”, “moderation”, “MFA”…" aria-label="Search modules">
-   <button class="chip on" data-stage="all">All phases</button>
-   <button class="chip" data-stage="3">Phase 3</button>
-   <button class="chip" data-stage="4">Phase 4</button>
-   <button class="chip" data-stage="5">Phase 5</button>
-   <button class="chip" data-stage="6">Phase 6</button>
-   <button class="chip" data-stage="7">Phase 7</button>
-  </div>
-  <div class="mods" id="mods"></div>
-  <p class="note" id="modcount"></p>
- </section>
-
- <!-- RBAC -->
- <section id="rbac">
-  <div class="sec-head"><div><div class="num">04 · SECURITY &amp; PERMISSION MATRIX</div><h2 class="serif">Eleven roles, least privilege by default</h2>
-  <p>Tap a role to highlight its row. <span class="yes">●</span> allowed · <span class="dual">◐</span> allowed only with dual approval · <span class="no">—</span> denied. Permissions are independently configurable per role across View, Create, Edit, Approve, Reject, Suspend, Delete, Export and Configure — this matrix is the proposed starting position, enforced server-side and by RLS, never by hiding UI.</p></div></div>
-  <div class="rolebtns" id="rolebtns"></div>
-  <div class="tblwrap"><table id="rbactbl" aria-label="Role permission matrix"></table></div>
-  <div class="rules">
-   <div class="rule"><b>Dedicated admin authentication</b>Separate admin sign-in with mandatory MFA, brute-force protection, short sessions, device/session revocation.</div>
-   <div class="rule"><b>Tamper-evident audit</b>Every critical action records actor, role, target, timestamp, previous and new state, reason, approval reference and correlation ID. No silent modification.</div>
-   <div class="rule"><b>Secrets stay server-side</b>No service-role key in browser code. No raw API secrets displayed anywhere. Ordinary admins never get unrestricted database access.</div>
-  </div>
- </section>
-
- <!-- DATABASE -->
- <section id="database">
-  <div class="sec-head"><div><div class="num">05 · DATABASE CHANGES REQUIRED</div><h2 class="serif">Proposed additions — none applied</h2>
-  <p>Every row below is a proposal awaiting approval. Each will ship with migration + rollback SQL, RLS policies and negative permission tests before it touches production.</p></div></div>
-  <div class="tblwrap"><table>
-   <tr><th>Proposed change</th><th>Purpose</th><th>Phase</th><th>Risk control</th></tr>
-   <tr><td><code>admin_profiles</code> + MFA/session tables</td><td>Dedicated admin identity, login history, device revocation</td><td>1</td><td>Founder-seeded super admin; MFA mandatory</td></tr>
-   <tr><td>Extend <code>user_roles</code> / <code>role_permissions</code></td><td>11 roles × 9 permission dimensions, configurable</td><td>1</td><td>Least privilege; permission-change audit</td></tr>
-   <tr><td><code>admin_audit_events</code> (upgrade of <code>audit_log</code>)</td><td>Tamper-evident, append-only audit with hash chain</td><td>1</td><td>No update/delete policies for any admin role</td></tr>
-   <tr><td><code>approval_requests</code> (generalise <code>money_approvals</code>)</td><td>Dual approval for finance, deletion, production config</td><td>1–4</td><td>Requester can never approve own request</td></tr>
-   <tr><td>Canonical identity views</td><td>One member + one business model over the 4 overlapping concepts</td><td>2</td><td>Views first; no destructive merge without proof</td></tr>
-   <tr><td><code>moderation_cases</code>, <code>appeals</code></td><td>Report → case → decision → appeal with full history</td><td>3</td><td>AI recommends; human decides serious actions</td></tr>
-   <tr><td>Ledger-of-record decision (<code>orders</code> vs <code>money_*</code>)</td><td>Single finance truth for reconciliation &amp; reporting</td><td>4</td><td>Founder decision; read-only until decided</td></tr>
-   <tr><td><code>feature_flags</code>, <code>incidents</code>, <code>release_log</code></td><td>App operations, maintenance mode, reliability</td><td>6</td><td>Critical config changes need approval</td></tr>
-   <tr><td>Metrics materialised views</td><td>Executive dashboard: verified actuals vs estimates, labelled</td><td>2</td><td>No estimate ever presented as an actual</td></tr>
-  </table></div>
- </section>
-
- <!-- ROADMAP -->
- <section id="roadmap">
-  <div class="sec-head"><div><div class="num">06 · PHASES 0–8, COST &amp; RELEASE</div><h2 class="serif">Nine controlled phases — no giant untested launch</h2>
-  <p>Each phase has an exit gate. Agents run in shadow mode before they execute anything. P0/P1 defects block release at every phase; no critical security or financial issue is ever waved through.</p></div></div>
-  <div class="stages" id="stages"></div>
-  <div class="insp" style="margin-top:14px">
-   <div class="card"><h3>Cost &amp; infrastructure — planning bands</h3>
-    <p>Estimates for approval discussion, to be verified against live vendor pricing before any spend. No purchase is authorised by this page.</p>
-    <ul>
-     <li><b>Phases 0–1 (now): ₹0</b> — existing Supabase project, free-tier hosting for the admin shell, Sentry/PostHog free tiers.</li>
-     <li><b>Launch band: ~₹2,000–8,000/month</b> — Supabase Pro when limits demand it, admin hosting, email/SMS usage, error tracking.</li>
-     <li><b>Scale band: usage-based</b> — database compute, storage, WhatsApp/SMS volume and AI credits grow with members; reviewed monthly against revenue.</li>
-     <li>Domain <code>admin.dvnation.shop</code> rides on the existing domain once its control is confirmed — no new domain purchase without approval.</li>
-    </ul></div>
-   <div class="card"><h3>Testing &amp; release plan</h3>
-    <ul>
-     <li>Unit + integration tests per module; browser end-to-end for every critical admin flow.</li>
-     <li>Role-permission tests: every role × every denied action must fail — negative tests are the release gate, not an afterthought.</li>
-     <li>RLS and cross-user isolation tests; authentication + MFA tests; API security tests.</li>
-     <li>Payment workflow tests (success, failure, refund path) before Finance module goes live.</li>
-     <li>Audit-log verification, accessibility checks, performance budgets, backup-restoration drill before production launch.</li>
-    </ul></div>
-  </div>
- </section>
-
-<!-- DV AI PERSONALIZED BUSINESS INTELLIGENCE -->
  <section id="dv-ai">
   <div class="sec-head"><div><div class="num">DV AI · PRIVATE ADMIN CONTROL &amp; AUDIT · NOT PUBLIC</div><h2 class="serif">DV AI — Personalized Business Intelligence</h2>
   <p>Master-instruction control panel for the DV AI advisor: how it talks, what it must learn about every business, how it diagnoses, the mandatory social-media engine, content and roadmap generation, memory and privacy, adaptive modes, UX, safety, build phases 1–10, the 10-category test gate, and backend coordination. Agents and automations stay disabled / approval-gated exactly as before — nothing here executes on its own.</p></div></div>
@@ -921,6 +891,172 @@ revoke all on public.admin_profiles,
    <p style="margin-top:10px"><b>Test gate (all four surfaces):</b> no <code>&lt;base</code> · no <code>formtarget="_blank"</code> · chat form <code>target="_self"</code> · no internal <code>target="_blank"</code> · same-tab guard present · no auto-opening panel or scroll/focus steal during chat · reset phrase clears old message bubbles from the chat screen · “Hello” returns a short greeting only (no lecture, no questionnaire) · clean chat (compact header, one-row chips, composer above bottom nav, no overlap) · app uses the same real <code>advisor-chat</code> backend as the website · honest status present (DV AI live; Phone OTP opening soon; guides catalogue/payment final testing; native app not live) · founder awards exactly two (Apollo Carmix Italy — Best Influencer of the Year 2026; IIFA LNCT — Best Educator of the Year) · no public phone number · website copy 100% professional English. Backend pattern now live: Gemini called first with the personalised-business-intelligence system prompt, answer first with at most one follow-up question, no questionnaire anywhere — on Gemini error/timeout only a short retry message to the user, with error logging (no secret/PII), CORS on every response including OPTIONS, rate/input caps, and rotation of the briefly exposed Gemini key.</p>
   </div>
  </section>
+
+ <!-- ABOUT / EXPLORE: long detail lives here, never scattered on Home -->
+
+ <div class="anchor" id="marketplace"></div>
+ <section id="modules">
+  <div class="sec-head"><div><div class="num">03 · MODULE INVENTORY</div><h2 class="serif">Sixteen modules, A to P</h2>
+  <p>Tap any module to expand its scope and the existing tables it reuses. Filter by delivery phase to see what ships when.</p></div></div>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Search modules — try “refund”, “moderation”, “MFA”…" aria-label="Search modules">
+   <button class="chip on" data-stage="all">All phases</button>
+   <button class="chip" data-stage="3">Phase 3</button>
+   <button class="chip" data-stage="4">Phase 4</button>
+   <button class="chip" data-stage="5">Phase 5</button>
+   <button class="chip" data-stage="6">Phase 6</button>
+   <button class="chip" data-stage="7">Phase 7</button>
+  </div>
+  <div class="mods" id="mods"></div>
+  <p class="note" id="modcount"></p>
+ </section>
+
+ <!-- RBAC -->
+ <section id="rbac">
+  <div class="sec-head"><div><div class="num">04 · SECURITY &amp; PERMISSION MATRIX</div><h2 class="serif">Eleven roles, least privilege by default</h2>
+  <p>Tap a role to highlight its row. <span class="yes">●</span> allowed · <span class="dual">◐</span> allowed only with dual approval · <span class="no">—</span> denied. Permissions are independently configurable per role across View, Create, Edit, Approve, Reject, Suspend, Delete, Export and Configure — this matrix is the proposed starting position, enforced server-side and by RLS, never by hiding UI.</p></div></div>
+  <div class="rolebtns" id="rolebtns"></div>
+  <div class="tblwrap"><table id="rbactbl" aria-label="Role permission matrix"></table></div>
+  <div class="rules">
+   <div class="rule"><b>Dedicated admin authentication</b>Separate admin sign-in with mandatory MFA, brute-force protection, short sessions, device/session revocation.</div>
+   <div class="rule"><b>Tamper-evident audit</b>Every critical action records actor, role, target, timestamp, previous and new state, reason, approval reference and correlation ID. No silent modification.</div>
+   <div class="rule"><b>Secrets stay server-side</b>No service-role key in browser code. No raw API secrets displayed anywhere. Ordinary admins never get unrestricted database access.</div>
+  </div>
+ </section>
+
+ <!-- DATABASE -->
+ <section id="database">
+  <div class="sec-head"><div><div class="num">05 · DATABASE CHANGES REQUIRED</div><h2 class="serif">Proposed additions — none applied</h2>
+  <p>Every row below is a proposal awaiting approval. Each will ship with migration + rollback SQL, RLS policies and negative permission tests before it touches production.</p></div></div>
+  <div class="tblwrap"><table>
+   <tr><th>Proposed change</th><th>Purpose</th><th>Phase</th><th>Risk control</th></tr>
+   <tr><td><code>admin_profiles</code> + MFA/session tables</td><td>Dedicated admin identity, login history, device revocation</td><td>1</td><td>Founder-seeded super admin; MFA mandatory</td></tr>
+   <tr><td>Extend <code>user_roles</code> / <code>role_permissions</code></td><td>11 roles × 9 permission dimensions, configurable</td><td>1</td><td>Least privilege; permission-change audit</td></tr>
+   <tr><td><code>admin_audit_events</code> (upgrade of <code>audit_log</code>)</td><td>Tamper-evident, append-only audit with hash chain</td><td>1</td><td>No update/delete policies for any admin role</td></tr>
+   <tr><td><code>approval_requests</code> (generalise <code>money_approvals</code>)</td><td>Dual approval for finance, deletion, production config</td><td>1–4</td><td>Requester can never approve own request</td></tr>
+   <tr><td>Canonical identity views</td><td>One member + one business model over the 4 overlapping concepts</td><td>2</td><td>Views first; no destructive merge without proof</td></tr>
+   <tr><td><code>moderation_cases</code>, <code>appeals</code></td><td>Report → case → decision → appeal with full history</td><td>3</td><td>AI recommends; human decides serious actions</td></tr>
+   <tr><td>Ledger-of-record decision (<code>orders</code> vs <code>money_*</code>)</td><td>Single finance truth for reconciliation &amp; reporting</td><td>4</td><td>Founder decision; read-only until decided</td></tr>
+   <tr><td><code>feature_flags</code>, <code>incidents</code>, <code>release_log</code></td><td>App operations, maintenance mode, reliability</td><td>6</td><td>Critical config changes need approval</td></tr>
+   <tr><td>Metrics materialised views</td><td>Executive dashboard: verified actuals vs estimates, labelled</td><td>2</td><td>No estimate ever presented as an actual</td></tr>
+  </table></div>
+ </section>
+
+ <!-- ROADMAP -->
+ <section id="roadmap">
+  <div class="sec-head"><div><div class="num">06 · PHASES 0–8, COST &amp; RELEASE</div><h2 class="serif">Nine controlled phases — no giant untested launch</h2>
+  <p>Each phase has an exit gate. Agents run in shadow mode before they execute anything. P0/P1 defects block release at every phase; no critical security or financial issue is ever waved through.</p></div></div>
+  <div class="stages" id="stages"></div>
+  <div class="insp" style="margin-top:14px">
+   <div class="card"><h3>Cost &amp; infrastructure — planning bands</h3>
+    <p>Estimates for approval discussion, to be verified against live vendor pricing before any spend. No purchase is authorised by this page.</p>
+    <ul>
+     <li><b>Phases 0–1 (now): ₹0</b> — existing Supabase project, free-tier hosting for the admin shell, Sentry/PostHog free tiers.</li>
+     <li><b>Launch band: ~₹2,000–8,000/month</b> — Supabase Pro when limits demand it, admin hosting, email/SMS usage, error tracking.</li>
+     <li><b>Scale band: usage-based</b> — database compute, storage, WhatsApp/SMS volume and AI credits grow with members; reviewed monthly against revenue.</li>
+     <li>Domain <code>admin.dvnation.shop</code> rides on the existing domain once its control is confirmed — no new domain purchase without approval.</li>
+    </ul></div>
+   <div class="card"><h3>Testing &amp; release plan</h3>
+    <ul>
+     <li>Unit + integration tests per module; browser end-to-end for every critical admin flow.</li>
+     <li>Role-permission tests: every role × every denied action must fail — negative tests are the release gate, not an afterthought.</li>
+     <li>RLS and cross-user isolation tests; authentication + MFA tests; API security tests.</li>
+     <li>Payment workflow tests (success, failure, refund path) before Finance module goes live.</li>
+     <li>Audit-log verification, accessibility checks, performance budgets, backup-restoration drill before production launch.</li>
+    </ul></div>
+  </div>
+ </section>
+
+<!-- DV AI PERSONALIZED BUSINESS INTELLIGENCE -->
+ <div class="anchor" id="profile"></div>
+ <section id="explore">
+  <div class="sec-head"><div><div class="num">ABOUT / EXPLORE · HONEST PUBLIC STATUS · 31 DEC 2026</div><h2 class="serif">Explore the platform, in one place</h2>
+  <p>Everything that used to be scattered across Home now sits here, under one heading: the ecosystem fields, what is live and what is not yet, the structure standard, and About Founder. Home stays feed-first.</p></div></div>
+  <div class="card" style="margin-bottom:14px">
+   <h3>The ecosystem fields</h3>
+   <p style="margin-bottom:8px">DV sits on these six fields only — exactly as they already are. No other category, field or listing gets DV added to it.</p>
+   <div class="eco">
+    <div class="eco-item"><b>DV Market</b><p>Supplier discovery, business catalogues, buyer enquiries and quotations — find who can deliver.</p></div>
+    <div class="eco-item"><b>DV Intelligence</b><p>Industry research, government information and opportunity intelligence — decisions with evidence.</p></div>
+    <div class="eco-item"><b>DV AI</b><p>A personalised advisor that first understands your occupation, budget, resources and market — then builds your business and social media plan.</p></div>
+    <div class="eco-item"><b>DV Products</b><p>1,000 digital products — tender guides, business starters, templates and toolkits in clear, practical language.</p></div>
+    <div class="eco-item"><b>DV Network</b><p>Business social networking — profiles, feed, discussions, chapters and events for real relationships.</p></div>
+    <div class="eco-item"><b>DV Ventures</b><p>Professional partners, implementation support, collaborations and future ecosystem businesses.</p></div>
+   </div>
+  </div>
+  <!-- ========== SINGLE CONSOLIDATED STATUS SECTION ========== -->
+  <div class="card" id="app-restructure-spec">
+   <h3>App restructure — exact spec &amp; single status · 31 Dec 2026</h3>
+   <p>This is the one status section for the app. Repeated “final testing / not live yet” lines are removed from Home and the other views; everything below is stated once, here. Status: <b>spec locked, redesign in progress</b> — completion is claimed only after the restructured app is verified in a mobile screenshot. Existing functionality (<code>show()</code>, bottom navigation, DV AI chat) must keep working, and every major view carries a clear HTML comment (<code>&lt;!-- ========== HOME VIEW ========== --&gt;</code> and likewise for the other four).</p>
+   <div class="spec-cols">
+    <div class="spec-block"><h4>Exactly 5 tabs · view ownership</h4><ul>
+     <li><b>1 · Home</b> — clean hero, single status banner, Quick Actions, Today’s Business Step, Feed, Start Here cards. Nothing else scattered here.</li>
+     <li><b>2 · Discover</b> — Businesses &amp; Opportunities (only the real categories opposite) + Communities.</li>
+     <li><b>3 · DV AI</b> (center) — full AI chat experience.</li>
+     <li><b>4 · Marketplace</b> — RFQ / Requirements + Digital Products. Guides live here, not in a separate buried view.</li>
+     <li><b>5 · Profile</b> — Profile + Messages + Notifications + Settings.</li>
+    </ul></div>
+    <div class="spec-block"><h4>Only real categories</h4><ul>
+     <li><b>Construction</b> — government contracting, tenders, machinery rental.</li>
+     <li><b>Manufacturing</b> — paver blocks, interlocking tiles, building materials.</li>
+     <li><b>Digital Products &amp; Guides</b> — business guides, tender guides.</li>
+     <li><b>Personal Brand &amp; Content (DV Official)</b></li>
+     <li><b>Music &amp; Media</b></li>
+     <li>No invented or example categories — no Salon, no Restaurant, no Coaching, and nothing like them, anywhere as an app category.</li>
+    </ul></div>
+    <div class="spec-block"><h4>Brand rules</h4><ul>
+     <li><b>DV only on the six existing fields</b> — DV Market, DV Intelligence, DV AI, DV Products, DV Network, DV Ventures. DV is not added to any category, field or listing.</li>
+     <li><b>Business names only in About Founder</b> — never on Home, feed, shortcuts or Discover. Internal admin references that protect project separation stay in this admin only and are never public copy.</li>
+     <li>Feed-first home, one purpose per screen, no story-style letter circles, no full-screen hero, small dismissible install banner only.</li>
+    </ul></div>
+    <div class="spec-block"><h4>Live vs not yet — stated once</h4><ul>
+     <li><b>DV AI Advisor — LIVE.</b> Live-tested 31 Dec 2026; app and website use the same real <code>advisor-chat</code> backend, no questionnaire anywhere, error shows a short retry message. Clean chat: compact header, one-row chips, composer above the bottom navigation, no overlap. “Hello” must get a short greeting only — that gate is verified on website and app before the chat fix is called proven.</li>
+     <li><b>Guides — final testing.</b> Catalogue and website payment / PDF delivery are not live for checkout until that test passes.</li>
+     <li><b>Phone OTP — opening soon.</b> Email is the current login route; SMS setup is still pending.</li>
+     <li><b>Native app — not live yet.</b> The website and its app-like phone version are the current route.</li>
+    </ul></div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Interface redesign — big-platform structured professional standard</h3>
+   <p style="margin-bottom:12px">Founder verdicts on 31 Dec 2026: the interface was not structured or professional enough for the platform, and the story-style letter circles on the app home looked cheap. The platform is now structured in one fixed order — Home / Discover / DV AI / Marketplace / Profile, one purpose per screen. Home is feed-first: compact top, composer, feed, then a compact shortcut grid; the long Seven Pillars / ecosystem and marketing cards no longer sit scattered on Home, they live in About / Explore. No letter placeholders, small dismissible install banner, no full-screen hero — on the app and, where the same pattern appears, the website. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
+   <div class="tblwrap"><table>
+    <tr><th>Surface</th><th>Standard applied</th><th>Status</th></tr>
+    <tr><td><b>Website</b></td><td>Structured navigation, consistent sections/cards, premium black-gold; same no-letter-circles, feed-first home standard where it applies</td><td><span class="tag warn">Redesign in progress</span></td></tr>
+    <tr><td><b>App (app-like phone version)</b></td><td>Exact restructure spec above: exactly 5 tabs (Home / Discover / DV AI center / Marketplace / Profile) with fixed view ownership; only Construction, Manufacturing, Digital Products &amp; Guides, Personal Brand &amp; Content (DV Official) and Music &amp; Media — no Salon / Restaurant / Coaching or other example categories; Guides inside Marketplace; one consolidated status section; HTML comment on every major view; <code>show()</code>, bottom nav and DV AI chat kept working</td><td><span class="tag warn">Spec locked · redesign in progress</span></td></tr>
+    <tr><td><b>DV AI chat (website + app)</b></td><td>Same real <code>advisor-chat</code> backend on both; compact header, one-row chips, composer above bottom nav, no overlap; no questionnaire — error shows a short retry message</td><td><span class="tag warn">Hello short-greeting gate</span></td></tr>
+    <tr><td><b>Admin — Central Command (this page)</b></td><td>Sidebar + topbar shell, compact top, composer, status feed, compact shortcut grid; detail moved to About / Explore; no letter circles, no full-screen hero</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
+    <tr><td><b>Brand rule (corrected)</b></td><td>DV only on the six existing fields — DV Market, DV Intelligence, DV AI, DV Products, DV Network, DV Ventures. No DV added to Marketplace categories/fields/listings or anywhere else. Own business names only in About Founder; off Home, feed, shortcuts and Discover</td><td><span class="tag ok">Corrected · standing rule</span></td></tr>
+    <tr><td><b>Features</b></td><td>Every existing feature kept; redesign changes structure, not capability</td><td><span class="tag ok">Not reduced</span></td></tr>
+   </table></div>
+  </div>
+  <div class="card" style="margin-top:14px" id="about-founder">
+   <h3>About Founder</h3>
+   <p style="margin-bottom:8px">The founder’s businesses are named here, and only here: <b>DV Construction · DV Blockworks · DV Nation · DV Official · DV Worldwide</b>.</p>
+   <p>Founder awards: Apollo Carmix Italy — Best Influencer of the Year 2026 &nbsp;·&nbsp; IIFA LNCT — Best Educator of the Year</p>
+  </div>
+ </section>
+
+  <div class="hero-grid" style="margin-top:14px">
+   <div class="card">
+    <h3>What this command centre contains</h3>
+    <p>The complete operating picture on one page: agent fleet A–P with missions, tools, autonomy caps and KPIs; the 0–5 autonomy ladder; the automation engine; approvals, finance and security hard stops; integrations, reporting, cost and QA; phases 0–8; plus the Phase 1 auth/RBAC prototype — permission checker, dual-approval flow, hash-chained audit — and copy-ready migration SQL for <code>admin.dvnation.shop</code> on the existing <b>DV NATION COMMUNITY</b> Supabase project. The <b>DVCONSTRUCTION</b> project is never touched.</p>
+   <div class="stats stat-strip">
+    <div class="stat"><b>16<small> agents</small></b><span>Fleet A–P · A orchestrates, B–P specialise</span></div>
+    <div class="stat"><b>0–5</b><span>Autonomy levels, capped per agent</span></div>
+    <div class="stat"><b>11<small> roles</small></b><span>Human RBAC × 9 permission dimensions</span></div>
+    <div class="stat"><b>0</b><span>Production changes made so far</span></div>
+   </div>
+   </div>
+   <div class="card gate">
+    <h3>Honest status — read this first</h3>
+    <ul>
+     <li><span class="tick">✓</span><span><b>Done:</b> Phase 0 architecture, Phase 1 auth/RBAC pack, and this full Agent OS design with testable in-page prototypes.</span></li>
+     <li><span class="stop">■</span><span><b>Not live yet:</b> no agent is executing in production and no real admin login runs from this static page. Live execution needs your founder account + MFA, the approved migration, and the separate server deployment.</span></li>
+     <li><span class="stop">■</span><span><b>Your tap unlocks it:</b> the founder runbook and the decisions at the bottom. Password, MFA codes and API keys are never shared in chat.</span></li>
+    </ul>
+   </div>
+  </div>
 
   <!-- APPROVAL -->
  <section id="approval">
@@ -1334,7 +1470,7 @@ document.getElementById('copySql').addEventListener('click',function(){
     Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===id);});
     if(crumb&&links[id]){var c=links[id].cloneNode(true);var ic=c.querySelector('.ic');if(ic)ic.remove();crumb.textContent=c.textContent.trim();}
   }
-  activate('honest-status');
+  activate('home');
   if(window.IntersectionObserver){
     var seen={};
     var io=new IntersectionObserver(function(entries){
@@ -1356,6 +1492,66 @@ document.getElementById('copySql').addEventListener('click',function(){
     how.setAttribute('aria-expanded',on?'true':'false');
   });
   if(x)x.addEventListener('click',function(){ if(bar)bar.remove(); if(hint)hint.remove(); });
+})();
+</script>
+
+<script>
+/* Home composer: type a word, jump straight to that section. In-page only. */
+(function(){
+  var form=document.getElementById('commandComposer'),input=document.getElementById('composerInput'),out=document.getElementById('composerOut');
+  var routes=[
+    [/approv|tap|decision/,'#approval'],[/agent|fleet/,'#agents'],[/autonom|level/,'#autonomy'],
+    [/auth|rbac|permission|login|mfa/,'#stage2'],[/architect/,'#architecture'],[/inspect|reuse/,'#inspection'],
+    [/market|module|listing|seller/,'#marketplace'],[/roadmap|phase|cost|release/,'#roadmap'],
+    [/database|sql|table/,'#database'],[/\bai\b|chat|advisor|hello/,'#dv-ai'],
+    [/guide|product|market|rfq|requirement/,'#marketplace'],
+    [/otp|status|live|app|restructure|category|categories|tab|explore|about|founder|profile|award|ecosystem|pillar/,'#explore'],
+    [/discover/,'#discover'],[/home|feed/,'#home']
+  ];
+  if(form)form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=(input.value||'').toLowerCase().trim();
+    for(var i=0;i<routes.length;i++){ if(routes[i][0].test(q)){ out.className='composer-out'; location.hash=routes[i][1]; return; } }
+    out.textContent='No matching section for “'+input.value+'” — try approvals, agents, DV AI, marketplace or guides.';
+    out.className='composer-out on';
+  });
+  /* Primary tabs: Home / Discover / DV AI / Marketplace / Profile */
+  var tabs={};document.querySelectorAll('.primary-tabs a').forEach(function(a){tabs[a.getAttribute('data-tab')]=a;});
+  function setTab(id){Object.keys(tabs).forEach(function(k){tabs[k].classList.toggle('on',k===id);});}
+  Object.keys(tabs).forEach(function(k){tabs[k].addEventListener('click',function(){setTab(k);});});
+  /* Distinct screens in fixed order: Home / Discover / DV AI / Marketplace / Profile.
+     Each top-level block belongs to exactly one screen; tabs show only that screen. */
+  var wrap=document.querySelector('.wrap'),view='home';
+  if(wrap){Array.prototype.forEach.call(wrap.children,function(el){
+    if(el.id==='discover')view='discover';
+    else if(el.id==='dv-ai')view='dv-ai';
+    else if(el.id==='marketplace')view='marketplace';
+    else if(el.id==='profile')view='profile';
+    el.setAttribute('data-view',view);
+  });}
+  var hashView={'':'home','home':'home','home-feed':'home','discover':'discover','agents':'discover','autonomy':'discover','stage2':'discover','architecture':'discover','inspection':'discover','dv-ai':'dv-ai','marketplace':'marketplace','modules':'marketplace','rbac':'marketplace','database':'marketplace','roadmap':'marketplace','profile':'profile','explore':'profile','about-founder':'profile','approval':'profile'};
+  function showView(v){
+    if(wrap)Array.prototype.forEach.call(wrap.children,function(el){
+      el.classList.toggle('view-hidden',el.getAttribute('data-view')!==v);
+    });
+    setTab(v);
+  }
+  function route(){
+    var id=(location.hash||'').slice(1),v=hashView[id]||'home';
+    showView(v);
+    var el=id&&document.getElementById(id);
+    if(el)requestAnimationFrame(function(){el.scrollIntoView();});
+    else window.scrollTo(0,0);
+  }
+  Object.keys(tabs).forEach(function(k){tabs[k].addEventListener('click',function(){showView(k);});});
+  document.querySelectorAll('.side-nav a,.shortcut,.feed-row,.feed-head a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var id=(a.getAttribute('href')||'').slice(1);
+      if(hashView[id])showView(hashView[id]);
+    });
+  });
+  window.addEventListener('hashchange',route);
+  route();
 })();
 </script>
 </body>
