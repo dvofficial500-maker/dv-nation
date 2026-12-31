@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0b0c">
 <title>DV Nation — The World's Business Nation</title>
-<meta name="description" content="DV Nation is a professional business platform: business feed, trending businesses, marketplace requirements and quotations, practical business and tender guides, and DV AI guidance.">
+<meta name="description" content="DV Nation — THE WORLD'S BUSINESS NATION. Zero to success: Discover, Understand, Plan, Connect, Execute, Measure, Grow, Scale. Business feed, DV AI Business Brain, marketplace, academy guides, tender intelligence and working business calculators.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DV Nation">
@@ -466,6 +466,18 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
 .rail-foot span{display:block;margin-top:4px}
 .rail-plan{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
 .rail-plans-btn{width:100%;margin-top:10px}
+/* Vision layer: journey, next-step onboarding, modules, calculators */
+.vision-line{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--gold);margin:0 0 6px}
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}
+.journey button{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 8px;min-height:64px;color:var(--text);font-weight:800;font-size:14px;text-align:center}
+.journey button:hover{border-color:rgba(217,182,74,.55);color:var(--gold)}
+.journey button span{display:block;color:var(--faint);font-size:11px;font-weight:800;margin-bottom:3px}
+.calc-result{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.7;color:var(--text);margin-top:4px}
+.calc-result b{color:var(--gold)}
+.calc-result .meta{display:block;margin-top:4px}
+.module-list{display:grid;gap:12px}
+@media(min-width:900px){.module-list{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.journey{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){
   .brand-name{display:none}
   .top-search span{display:none}
@@ -544,6 +556,9 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
 <symbol id="i-thought" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></symbol>
 <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3.5 17 5.5-5.5 3.5 3.5L20 7.5"/><path d="M15 7h5.5v5.5"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 4-4 4 4"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h7"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
 </defs></svg>
 <script>
 /* Same-tab guard: internal navigation never opens a new tab. Only an
@@ -593,7 +608,11 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
 <aside class="rail rail-left" aria-label="Shortcuts">
   <nav class="shortcut-list">
     <button type="button" onclick="show('profile')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>Your Profile</button>
+    <button type="button" onclick="goDiscover('disc-nextstep')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>Your Next Step</button>
     <button type="button" onclick="show('discover')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span>Trending Businesses</button>
+    <button type="button" onclick="goDiscover('disc-tools')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span>Business Tools</button>
+    <button type="button" onclick="goDiscover('disc-academy')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>Academy</button>
+    <button type="button" onclick="goDiscover('disc-tenders')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span>Tender Intelligence</button>
     <button type="button" onclick="show('marketplace')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span>Marketplace</button>
     <button type="button" onclick="goMarket('market-rfq')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span>Post a Requirement</button>
     <button type="button" onclick="goMarket('market-guides')"><span class="shortcut-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>Guides</button>
@@ -668,14 +687,42 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
 </section>
 
 <!-- ========== DISCOVER VIEW ========== -->
-<!-- Ownership: Trending Businesses (Nearby / State / Country / Global) + Requirements + Opportunities + DV Nation Plans. -->
+<!-- Ownership: Your Next Step (onboarding) + Zero-to-Success journey + Trending (Nearby/State/Country/Global) + Requirements + Opportunities + Modules (DV Social, DV AI Business Brain, Marketplace, Academy, Tender Intelligence, Business Tools, Community, Business Services, Growth OS, DV Global) + Plans. -->
 <section class="view" id="view-discover" aria-label="Discover">
-  <div class="page-head"><h1>Discover</h1><p>Trending businesses, requirements, opportunities and DV Nation Plans.</p></div>
+  <div class="page-head"><p class="vision-line">THE WORLD'S BUSINESS NATION</p><h1>Discover</h1><p>Zero se success tak — apni situation batao, ek measurable next step lo. THINK. START. BUILD. EARN. GROW. SUCCEED.</p></div>
   <div class="jump-chips" aria-label="Discover sections">
+    <button type="button" onclick="scrollToId('disc-nextstep')">Your Next Step</button>
+    <button type="button" onclick="scrollToId('disc-journey')">Journey</button>
     <button type="button" onclick="scrollToId('disc-trending')">Trending Businesses</button>
     <button type="button" onclick="scrollToId('disc-requirements')">Requirements</button>
     <button type="button" onclick="scrollToId('disc-opportunities')">Opportunities</button>
+    <button type="button" onclick="scrollToId('disc-modules')">All Modules</button>
+    <button type="button" onclick="scrollToId('disc-tools')">Business Tools</button>
     <button type="button" onclick="scrollToId('disc-plans')">DV Nation Plans</button>
+  </div>
+
+  <div class="section-head" id="disc-nextstep"><h2>Your Next Step</h2><span class="meta">Capital · City · Skill · Time</span></div>
+  <div class="card">
+    <div class="two">
+      <div class="field"><label for="nsCapital">Capital available</label><select id="nsCapital"><option value="low">Under ₹50,000</option><option value="mid" selected>₹50,000 – ₹2 lakh</option><option value="high">₹2 – ₹10 lakh</option><option value="scale">Above ₹10 lakh</option></select></div>
+      <div class="field"><label for="nsCity">Your city</label><input id="nsCity" placeholder="e.g. Indore" autocomplete="address-level2"></div>
+      <div class="field"><label for="nsSkill">Your skill / experience</label><select id="nsSkill"><option value="none">No experience yet</option><option value="sales">Sales / dealing with customers</option><option value="technical">Technical / trade skill</option><option value="online">Online / digital</option><option value="running">Already running a business</option></select></div>
+      <div class="field"><label for="nsTime">Time you can give daily</label><select id="nsTime"><option value="1">1–2 hours</option><option value="3" selected>3–5 hours</option><option value="6">6+ hours (full time)</option></select></div>
+    </div>
+    <div class="row"><button type="button" class="btn" onclick="buildNextStep()"><svg class="ic sm" aria-hidden="true"><use href="#i-target"/></svg> Mera Next Step Batao</button></div>
+    <div id="nsOut" style="margin-top:14px" aria-live="polite"></div>
+  </div>
+
+  <div class="section-head" id="disc-journey"><h2>Zero to Success Journey</h2><span class="meta">Har step ki ek fixed jagah</span></div>
+  <div class="journey" aria-label="Business journey steps">
+    <button type="button" onclick="scrollToId('disc-trending')"><span>1</span>Discover</button>
+    <button type="button" onclick="goMarket('market-guides')"><span>2</span>Understand</button>
+    <button type="button" onclick="advisorPrompt('Mera business plan banao — capital, city, skill aur time main bata raha hu, measurable next step do')"><span>3</span>Plan</button>
+    <button type="button" onclick="goMarket('market-businesses')"><span>4</span>Connect</button>
+    <button type="button" onclick="goMarket('market-rfq')"><span>5</span>Execute</button>
+    <button type="button" onclick="scrollToId('disc-tools')"><span>6</span>Measure</button>
+    <button type="button" onclick="advisorPrompt('Grow My Business — sales, customers aur profit badhane ka measurable plan do')"><span>7</span>Grow</button>
+    <button type="button" onclick="scrollToId('disc-global')"><span>8</span>Scale</button>
   </div>
 
   <div class="section-head" id="disc-trending"><h2>Trending Businesses</h2></div>
@@ -710,6 +757,94 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
     <div class="card"><div class="biz-head"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><div class="who"><h3>Growth Opportunities</h3><div class="meta">Plan with DV AI</div></div></div><p>Ask DV AI for a practical roadmap — offer, customers, pricing and your next 30 days of action.</p><div class="card-foot"><button type="button" class="btn small ghost" onclick="show('ai')">Ask DV AI</button></div></div>
   </div>
 
+  <div class="section-head" id="disc-modules"><h2>DV Nation Modules</h2><span class="meta">Har module ki ek fixed jagah</span></div>
+  <div class="module-list">
+    <button type="button" class="list-item" onclick="show('home')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-users"/></svg></span><span class="grow"><b>DV Social</b><p>Business feed — Image, Reel, Carousels, Story, Thoughts.</p></span><span class="where">Home</span></button>
+    <button type="button" class="list-item" onclick="continueChat()"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><span class="grow"><b>DV AI Business Brain</b><p>Apna personal business advisor — plan, pricing, growth.</p></span><span class="where">DV AI</span></button>
+    <button type="button" class="list-item" onclick="show('marketplace')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-bag"/></svg></span><span class="grow"><b>Marketplace</b><p>Businesses, requirements (RFQ), quotations aur guides.</p></span><span class="where">Marketplace</span></button>
+    <button type="button" class="list-item" onclick="scrollToId('disc-academy')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span><span class="grow"><b>Academy</b><p>Business aur tender guides — correct information, right way.</p></span><span class="where">Discover</span></button>
+    <button type="button" class="list-item" onclick="scrollToId('disc-tenders')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span><span class="grow"><b>Tender Intelligence</b><p>Department-wise tender entry, documents, eligibility.</p></span><span class="where">Discover</span></button>
+    <button type="button" class="list-item" onclick="scrollToId('disc-tools')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-calc"/></svg></span><span class="grow"><b>Business Tools</b><p>Profit, break-even, EMI, pricing — working calculators.</p></span><span class="where">Discover</span></button>
+    <button type="button" class="list-item" onclick="scrollToId('disc-community')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-users"/></svg></span><span class="grow"><b>Community</b><p>Industry ke logon se seekho, sawaal pucho, kaam jodo.</p></span><span class="where">Discover</span></button>
+    <button type="button" class="list-item" onclick="scrollToId('disc-services')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-brief"/></svg></span><span class="grow"><b>Business Services</b><p>Accounting, legal, registration, marketing — sahi help.</p></span><span class="where">Discover</span></button>
+    <button type="button" class="list-item" onclick="scrollToId('disc-growth')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-trend"/></svg></span><span class="grow"><b>Growth OS</b><p>Target set karo, numbers measure karo, roz aage badho.</p></span><span class="where">Discover</span></button>
+    <button type="button" class="list-item" onclick="scrollToId('disc-global')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-globe"/></svg></span><span class="grow"><b>DV Global</b><p>Export, global suppliers aur naye markets ki raah.</p></span><span class="where">Discover</span></button>
+  </div>
+
+  <div class="section-head" id="disc-tools"><h2>Business Tools</h2><span class="meta">Numbers likho, hisaab turant</span></div>
+  <div class="grid">
+    <div class="card"><h3>Profit Calculator</h3><p>Mahine ki bikri aur kharche se asli munafa.</p>
+      <div class="field"><label for="calcRev">Monthly revenue (₹)</label><input id="calcRev" type="number" min="0" inputmode="numeric" placeholder="e.g. 300000" oninput="calcProfit()"></div>
+      <div class="field"><label for="calcCogs">Cost of goods / material (₹)</label><input id="calcCogs" type="number" min="0" inputmode="numeric" placeholder="e.g. 180000" oninput="calcProfit()"></div>
+      <div class="field"><label for="calcExp">Other expenses — rent, salary, bijli (₹)</label><input id="calcExp" type="number" min="0" inputmode="numeric" placeholder="e.g. 60000" oninput="calcProfit()"></div>
+      <div class="calc-result" id="profitOut" aria-live="polite">Revenue likho, profit yahan dikhega.</div>
+    </div>
+    <div class="card"><h3>Break-even Calculator</h3><p>Kitna bechna padega taaki kharcha nikle.</p>
+      <div class="field"><label for="beFixed">Monthly fixed cost (₹)</label><input id="beFixed" type="number" min="0" inputmode="numeric" placeholder="e.g. 80000" oninput="calcBreakEven()"></div>
+      <div class="field"><label for="bePrice">Selling price per unit (₹)</label><input id="bePrice" type="number" min="0" inputmode="numeric" placeholder="e.g. 500" oninput="calcBreakEven()"></div>
+      <div class="field"><label for="beVar">Cost per unit (₹)</label><input id="beVar" type="number" min="0" inputmode="numeric" placeholder="e.g. 320" oninput="calcBreakEven()"></div>
+      <div class="calc-result" id="beOut" aria-live="polite">Teeno numbers likho, break-even yahan dikhega.</div>
+    </div>
+    <div class="card"><h3>EMI Calculator</h3><p>Loan ki monthly kist aur total byaaj.</p>
+      <div class="field"><label for="emiAmt">Loan amount (₹)</label><input id="emiAmt" type="number" min="0" inputmode="numeric" placeholder="e.g. 500000" oninput="calcEmi()"></div>
+      <div class="field"><label for="emiRate">Interest rate (% per year)</label><input id="emiRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 12" oninput="calcEmi()"></div>
+      <div class="field"><label for="emiMonths">Time (months)</label><input id="emiMonths" type="number" min="1" inputmode="numeric" placeholder="e.g. 36" oninput="calcEmi()"></div>
+      <div class="calc-result" id="emiOut" aria-live="polite">Loan details likho, EMI yahan dikhegi.</div>
+    </div>
+    <div class="card"><h3>Pricing Calculator</h3><p>Cost par sahi margin jodkar selling price.</p>
+      <div class="field"><label for="prCost">Cost per unit (₹)</label><input id="prCost" type="number" min="0" inputmode="numeric" placeholder="e.g. 320" oninput="calcPricing()"></div>
+      <div class="field"><label for="prMargin">Margin chahiye (% of selling price)</label><input id="prMargin" type="number" min="0" max="95" step="0.5" inputmode="decimal" placeholder="e.g. 30" oninput="calcPricing()"></div>
+      <div class="calc-result" id="prOut" aria-live="polite">Cost aur margin likho, price yahan dikhega.</div>
+      <div class="card-foot"><button type="button" class="btn small ghost" onclick="advisorPrompt('Meri pricing sahi karo — cost aur margin main bata raha hu, market ke hisaab se sahi price samjhao')">DV AI se pricing check karo</button></div>
+    </div>
+  </div>
+
+  <div class="section-head" id="disc-academy"><h2>Academy</h2><span class="meta">Guides · Templates · Right-way steps</span></div>
+  <div class="list">
+    <button type="button" class="list-item" onclick="goMarket('market-guides')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span><span class="grow"><b>Business &amp; Tender Guides</b><p>Start, grow, PWD, Housing Board, GeM aur documentation guides — Marketplace mein.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button type="button" class="list-item" onclick="advisorPrompt('Mujhe business seekhna hai — meri situation ke hisaab se pehle 5 cheezein batao jo seekhni chahiye')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><span class="grow"><b>Kya seekhu pehle?</b><p>DV AI tumhari situation se learning order banayega.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  </div>
+
+  <div class="section-head" id="disc-tenders"><h2>Tender Intelligence</h2><span class="meta">Government work, right-way entry</span></div>
+  <div class="list">
+    <button type="button" class="list-item" onclick="goMarket('market-guides')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span><span class="grow"><b>Department Tender Guides</b><p>PWD, CPWD, Housing Board, Municipal Corporation, GeM — documents aur eligibility.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button type="button" class="list-item" onclick="advisorPrompt('Government tender start karna hai — registration, documents aur pehla sahi step batao')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><span class="grow"><b>Tender entry ka pehla step</b><p>DV AI se registration aur documents ka sahi order pucho.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  </div>
+  <p class="meta" style="margin-top:10px">Live tender search member accounts ke saath khulegi — tab tak guides aur DV AI se taiyaari karo. Koi bhi tender bharne se pehle official portal par details verify karo.</p>
+
+  <div class="section-head" id="disc-community"><h2>Community</h2><span class="meta">Seekho · Pucho · Jodo</span></div>
+  <div class="list">
+    <button type="button" class="list-item" onclick="goCreate()"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-thought"/></svg></span><span class="grow"><b>Apna update post karo</b><p>Home feed mein Image, Reel, Carousels, Story ya Thoughts.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button type="button" class="list-item" onclick="show('messages')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-msg"/></svg></span><span class="grow"><b>Team se baat karo</b><p>Guide help, listing ya collaboration — Messages se.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  </div>
+  <p class="meta" style="margin-top:10px">Industry communities (contractors, manufacturers, traders, startups) member accounts ke saath khulengi.</p>
+
+  <div class="section-head" id="disc-services"><h2>Business Services</h2><span class="meta">Sahi kaam ke liye sahi help</span></div>
+  <div class="list">
+    <button type="button" class="list-item" onclick="prefillService('Accounting / CA service chahiye')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-brief"/></svg></span><span class="grow"><b>Accounting &amp; Tax</b><p>Books, GST aur CA help ke liye requirement post karo.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button type="button" class="list-item" onclick="prefillService('Company registration / legal help chahiye')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span><span class="grow"><b>Registration &amp; Legal</b><p>Business registration, licence aur legal guidance.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button type="button" class="list-item" onclick="prefillService('Marketing / branding help chahiye')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-trend"/></svg></span><span class="grow"><b>Marketing &amp; Branding</b><p>Customers laane ke liye marketing help maango.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  </div>
+
+  <div class="section-head" id="disc-growth"><h2>Growth OS</h2><span class="meta">Target · Measure · Grow</span></div>
+  <div class="card">
+    <h3>Weekly Growth Target</h3>
+    <p>Target ko roz ke kaam mein badlo — kitne orders, kitni leads, roz kitni baat-cheet.</p>
+    <div class="two">
+      <div class="field"><label for="grTarget">Weekly sales target (₹)</label><input id="grTarget" type="number" min="0" inputmode="numeric" placeholder="e.g. 100000" oninput="calcGrowth()"></div>
+      <div class="field"><label for="grOrder">Average order value (₹)</label><input id="grOrder" type="number" min="0" inputmode="numeric" placeholder="e.g. 2500" oninput="calcGrowth()"></div>
+      <div class="field"><label for="grConv">Conversion — 100 leads mein kitne customer?</label><input id="grConv" type="number" min="1" max="100" inputmode="numeric" placeholder="e.g. 10" oninput="calcGrowth()"></div>
+    </div>
+    <div class="calc-result" id="grOut" aria-live="polite">Target likho, roz ka measurable kaam yahan dikhega.</div>
+    <div class="card-foot"><button type="button" class="btn small ghost" onclick="advisorPrompt('Mera weekly growth plan banao — target, leads aur roz ke measurable steps ke saath')">DV AI se growth plan banao</button></div>
+  </div>
+
+  <div class="section-head" id="disc-global"><h2>DV Global</h2><span class="meta">Local se global tak</span></div>
+  <div class="list">
+    <button type="button" class="list-item" onclick="advisorPrompt('Export start karna hai — pehla sahi step, documents aur galtiyan batao')"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-globe"/></svg></span><span class="grow"><b>Export ki shuruaat</b><p>DV AI se documents aur pehla market samjho.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button type="button" class="list-item" onclick="goTrend('global')"><span class="shortcut-ic" aria-hidden="true"><svg class="ic"><use href="#i-trend"/></svg></span><span class="grow"><b>Global Trending</b><p>Duniya bhar ke trending businesses — Global scope mein.</p></span><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  </div>
+
   <div class="section-head" id="disc-plans"><h2>DV Nation Plans</h2></div>
   <div class="plan-line">
     <span class="green-tick-badge" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
@@ -721,6 +856,7 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
     <div class="list-item"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span><div class="grow"><b>Member</b><p>Business profile, posting and requirements.</p></div><span class="plan-line-price">Price TBA</span><button type="button" class="btn small" onclick="joinInterest('Member plan')">Join Interest List</button></div>
     <div class="list-item"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-brief"/></svg></span><div class="grow"><b>Business</b><p>Business page, catalogue and enquiry tools.</p></div><span class="plan-line-price">Price TBA</span><button type="button" class="btn small" onclick="joinInterest('Business plan')">Join Interest List</button></div>
   </div>
+  <p class="meta" style="margin-top:10px">Paid plans aur Green Tick payment member accounts ke saath khulega — is page par abhi koi payment nahi liya jata. Interest list se team pehle aapko batayegi.</p>
 </section>
 
 <!-- ========== MARKETPLACE VIEW ========== -->
@@ -802,6 +938,7 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
         <p>Business start, growth ya customers ka plan — Hinglish, Hindi ya English mein bas likh do.</p>
         <div id="emptyComposerSlot"></div>
         <div class="suggest-pills" aria-label="Suggestions">
+          <button type="button" onclick="advisorPrompt('Mere paas capital hai, business start karna hai — capital, city, skill aur time puchkar measurable next step do')">Capital hai, kya karu?</button>
           <button type="button" onclick="advisorPrompt('Mera naya business start karna hai, roadmap banao')">Naya business start</button>
           <button type="button" onclick="advisorPrompt('Grow My Business — mujhe customers chahiye')">Customers badhao</button>
           <button type="button" onclick="advisorPrompt('Mere business ki pricing sahi karo')">Pricing sahi karo</button>
@@ -913,7 +1050,7 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
     <div class="toggle-row"><div><b>Language</b><div class="meta">App language: English · DV AI: Hinglish, Hindi, English</div></div><span class="tag">English</span></div>
   </div>
 
-  <div class="section-head" id="settings-profile"><h2>Create Your Profile</h2><span class="meta">Preview before verification</span></div>
+  <div class="section-head" id="settings-profile"><h2>Create Your Profile</h2><span class="meta">Preview — member login (OTP) opening soon</span></div>
   <div class="card">
     <div class="two">
       <div class="field"><label for="pName">Your name</label><input id="pName" placeholder="Full name" autocomplete="name"><span class="field-error" id="pNameError" role="alert"></span></div>
@@ -953,7 +1090,7 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
 
   <div class="section-head"><h2>Install DV Nation App</h2></div>
   <div class="card">
-    <p style="margin-top:0">Add DV Nation to your home screen and open it full-screen like an app — one tap, your own icon, no store download needed.</p>
+    <p style="margin-top:0">Add DV Nation to your home screen and open it full-screen like an app — one tap, your own icon, no store download needed. Native Play Store / App Store app baad mein aayega; abhi yahi web app hai.</p>
     <div class="row"><button type="button" class="btn" onclick="openSheet('install')"><svg class="ic sm" aria-hidden="true"><use href="#i-download"/></svg> How to Install</button></div>
   </div>
 
@@ -965,7 +1102,10 @@ button.brand{background:none;border:0;color:var(--text);padding:6px 2px;min-heig
     <div class="card">
       <ul style="margin:0;padding-left:20px;line-height:2;font-size:14px;color:var(--muted)">
         <li><b style="color:var(--text)">Home</b> — Founder photo, Create post (Image, Reel, Carousels, Story, Thoughts), business feed with Like, Comment, Share, Save</li>
-        <li><b style="color:var(--text)">Discover</b> — Trending Businesses (Nearby, State, Country, Global), Trending Requirements, Opportunities, DV Nation Plans</li>
+        <li><b style="color:var(--text)">Discover</b> — Your Next Step, Zero to Success Journey, Trending Businesses (Nearby, State, Country, Global), Requirements, Opportunities, All Modules, DV Nation Plans</li>
+        <li><b style="color:var(--text)">Business Tools</b> — Profit, Break-even, EMI, Pricing calculators (Discover mein)</li>
+        <li><b style="color:var(--text)">Academy &amp; Tender Intelligence</b> — Business/tender guides aur tender entry (Discover mein, guides Marketplace mein)</li>
+        <li><b style="color:var(--text)">Community, Business Services, Growth OS, DV Global</b> — Sab Discover ke fixed sections mein</li>
         <li><b style="color:var(--text)">DV AI</b> — Business roadmap, pricing, quotation aur growth help, Hinglish / Hindi / English</li>
         <li><b style="color:var(--text)">Marketplace</b> — Businesses &amp; Opportunities, Requirement Categories, Post a Requirement (RFQ), Digital Products &amp; Guides</li>
         <li><b style="color:var(--text)">Profile</b> — Your profile, Trust badge, Posts, Saved, Messages, Notifications, Settings</li>
@@ -1111,6 +1251,7 @@ var currentView="home";
 function show(v,opts){
   opts=opts||{};
   var scrollTo=null;
+  if(v.indexOf(":")>-1){var parts=v.split(":");v=parts[0];scrollTo=parts[1]}
   if(v==="guides"){v="marketplace";scrollTo="market-guides"}
   if(!$( "view-"+v))v="home";
   currentView=v;
@@ -1134,6 +1275,98 @@ window.addEventListener("hashchange",function(){
 });
 function scrollToId(id){var t=$(id);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
 function goMarket(id){show("marketplace");setTimeout(function(){scrollToId(id)},80)}
+function goDiscover(id){show("discover");setTimeout(function(){scrollToId(id)},80)}
+function fmtINR(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function numVal(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
+
+/* ---------- Your Next Step: capital / city / skill / time -> measurable action ---------- */
+var nextStepText="";
+function buildNextStep(){
+  var cap=$("nsCapital").value,city=$("nsCity").value.trim(),skill=$("nsSkill").value,time=parseInt($("nsTime").value,10);
+  var paths={
+    low:["Service / reselling se shuruaat","Bina dukaan khole pehle customer lao — service, reselling ya commission model. Capital bacha kar rakho, pehle demand proof karo."],
+    mid:["Chhota trading / service business","Ek product ya service chuno, 3 suppliers se quotation lo, break-even calculate karo, phir chhota stock ya setup lo."],
+    high:["Manufacturing / trading setup","Machine ya stock se pehle buyers pakke karo — 10 buyers se baat, 3 supplier quotations, phir unit economics par decision lo."],
+    scale:["Contracting / bada setup","Registration, documents aur working capital ka plan pehle — phir tender ya bade orders ki taiyaari. Bina hisaab ke bada paisa mat lagao."]
+  };
+  var skillNote={
+    none:"Experience nahi hai toh pehle 7 din sirf seekhne aur customer baat-cheet mein lagao, paisa baad mein.",
+    sales:"Tumhari taakat customers hai — pehle 20 logo se baat karke demand check karo.",
+    technical:"Tumhari skill hi product hai — usi skill ki service bechkar pehla paisa kamao.",
+    online:"Online skill hai toh pehle digital service ya online selling se bina dukaan shuru karo.",
+    running:"Business chal raha hai toh naya kholne se pehle profit, pricing aur repeat customers ka hisaab sahi karo."
+  };
+  var talks=time>=6?20:(time>=3?12:6);
+  var cityTxt=city?city+" mein ":"Apne sheher mein ";
+  nextStepText="Mera Next Step — DV Nation\nCapital: "+$("nsCapital").selectedOptions[0].text
+    +"\nCity: "+(city||"—")+"\nSkill: "+$("nsSkill").selectedOptions[0].text
+    +"\nTime: "+$("nsTime").selectedOptions[0].text+" daily"
+    +"\nRaasta: "+paths[cap][0]
+    +"\n7 din ka kaam: "+cityTxt+talks+" potential customers se baat, 3 supplier quotations, break-even hisaab."
+    +"\nEstimate only — local demand, costs aur licences khud verify karo. Koi profit guarantee nahi.";
+  $("nsOut").innerHTML='<div class="notice"><b>'+esc(paths[cap][0])+'</b><br>'+esc(paths[cap][1])
+    +'<br>'+esc(skillNote[skill])
+    +'<br><b>7 din ka measurable kaam:</b> '+esc(cityTxt)+talks+' potential customers se baat karo, 3 supplier quotations lo, aur neeche Business Tools mein break-even calculate karo.'
+    +'<br><span class="meta">Estimate only — local demand, costs aur licences khud verify karo. Koi profit guarantee nahi.</span>'
+    +'<div class="row" style="margin-top:12px"><button type="button" class="btn small" onclick="nextStepToAI()">DV AI se poora roadmap banao</button>'
+    +'<button type="button" class="btn small ghost" onclick="copyText(nextStepText,\'Next step copied\')">Copy Next Step</button>'
+    +'<button type="button" class="btn small ghost" onclick="scrollToId(\'disc-tools\')">Break-even calculate karo</button></div></div>';
+  dvTrack("next_step",{capital:cap,skill:skill});
+}
+function nextStepToAI(){
+  advisorPrompt("Meri situation: "+nextStepText.replace(/\n/g," ")+" Is par mera 30-day measurable roadmap banao — pehla hafta din-ba-din.");
+}
+
+/* ---------- Business Tools: working calculators ---------- */
+function calcProfit(){
+  var rev=numVal("calcRev"),cogs=numVal("calcCogs"),exp=numVal("calcExp"),out=$("profitOut");
+  if(!rev&&!cogs&&!exp){out.textContent="Revenue likho, profit yahan dikhega.";return}
+  var gross=rev-cogs,net=gross-exp,margin=rev?net/rev*100:0;
+  out.innerHTML="Gross profit: <b>"+fmtINR(gross)+"</b><br>Net profit: <b>"+fmtINR(net)+"</b> ("+margin.toFixed(1)+"% margin)"
+    +'<span class="meta">'+(net<0?"Abhi ghata hai — price badhao ya kharcha ghatao, DV AI se plan banao.":"Estimate hai — apne asli bills se verify karo.")+"</span>";
+}
+function calcBreakEven(){
+  var fixed=numVal("beFixed"),price=numVal("bePrice"),v=numVal("beVar"),out=$("beOut");
+  if(!fixed&&!price&&!v){out.textContent="Teeno numbers likho, break-even yahan dikhega.";return}
+  var per=price-v;
+  if(per<=0){out.innerHTML="Price cost se zyada rakho — abhi har unit par <b>"+fmtINR(-per)+"</b> ka nuksaan hai.";return}
+  var units=Math.ceil(fixed/per);
+  out.innerHTML="Har unit par bachta hai: <b>"+fmtINR(per)+"</b><br>Break-even: mahine mein <b>"+units.toLocaleString("en-IN")+" units</b> ("+fmtINR(units*price)+" ki bikri)"
+    +'<span class="meta">Isse upar ki har bikri profit hai. Roz ka target: '+Math.ceil(units/26).toLocaleString("en-IN")+" units.</span>";
+}
+function calcEmi(){
+  var p=numVal("emiAmt"),r=numVal("emiRate"),n=numVal("emiMonths"),out=$("emiOut");
+  if(!p&&!r&&!n){out.textContent="Loan details likho, EMI yahan dikhegi.";return}
+  if(!p||!n){out.textContent="Loan amount aur months likho.";return}
+  var m=r/1200,emi=m?p*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1):p/n;
+  out.innerHTML="Monthly EMI: <b>"+fmtINR(emi)+"</b><br>Total byaaj: <b>"+fmtINR(emi*n-p)+"</b> · Kul dena: "+fmtINR(emi*n)
+    +'<span class="meta">Estimate hai — bank ke charges aur rate se final EMI alag ho sakti hai.</span>';
+}
+function calcPricing(){
+  var cost=numVal("prCost"),margin=numVal("prMargin"),out=$("prOut");
+  if(!cost&&!margin){out.textContent="Cost aur margin likho, price yahan dikhega.";return}
+  if(!cost){out.textContent="Cost per unit likho.";return}
+  if(margin>=100){out.textContent="Margin 100% se kam rakho — aam taur par 15–40% chalta hai.";return}
+  var price=cost/(1-margin/100);
+  out.innerHTML="Selling price: <b>"+fmtINR(price)+"</b><br>Har unit par profit: <b>"+fmtINR(price-cost)+"</b>"
+    +'<span class="meta">GST, delivery aur discount alag se jodo. Market price se compare zaroor karo.</span>';
+}
+function calcGrowth(){
+  var target=numVal("grTarget"),order=numVal("grOrder"),conv=numVal("grConv"),out=$("grOut");
+  if(!target&&!order&&!conv){out.textContent="Target likho, roz ka measurable kaam yahan dikhega.";return}
+  if(!target||!order){out.textContent="Weekly target aur average order value likho.";return}
+  var orders=Math.ceil(target/order),leads=conv>0?Math.ceil(orders/(conv/100)):null;
+  out.innerHTML="Orders chahiye: <b>"+orders.toLocaleString("en-IN")+" / hafta</b>"
+    +(leads?"<br>Leads chahiye: <b>"+leads.toLocaleString("en-IN")+" / hafta</b> — roz lagbhag <b>"+Math.ceil(leads/6).toLocaleString("en-IN")+" logo</b> se baat":"<br>Conversion likho toh leads ka hisaab bhi milega.")
+    +'<span class="meta">Estimate hai — apne asli conversion se har hafte update karo.</span>';
+}
+function prefillService(service){
+  show("marketplace");
+  setTimeout(function(){
+    $("rfqItem").value=service;clearFieldError("rfqItem","rfqItemError");syncRfqMail();
+    scrollToId("market-rfq");
+  },80);
+}
 
 /* ---------- Toast ---------- */
 function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show")},2600)}
@@ -1205,18 +1438,12 @@ function chipFilter(btn,gridId,q,emptyId,searchId){
 }
 
 /* =====================================================================
-   HOME FEED — DV Nation platform posts + member posts.
-   No fake businesses. Posts you create appear here and paginate on scroll.
+   HOME FEED — real member posts only.
+   No seeded or explanatory platform posts. Until members post, the
+   honest empty state shows. Posts you create appear here and paginate.
    ===================================================================== */
 var POST_TYPES=["Image","Reel","Carousels","Story","Thoughts"];
-var feedPosts=[
-  {id:"dvn-1",type:"Thoughts",author:"DV Nation",meta:"Platform update",media:[],likes:0,comments:[],liked:false,saved:false,slide:0,
-   text:"Welcome to DV Nation — THE WORLD'S BUSINESS NATION.\nTHINK. START. BUILD. EARN. GROW. SUCCEED.\n\nYahan business profiles apna kaam dikhayengi — Image, Reel, Carousels, Story aur Thoughts. Aap bhi upar se apna pehla update post karo."},
-  {id:"dvn-2",type:"Thoughts",author:"DV Nation",meta:"Platform update",media:[],likes:0,comments:[],liked:false,saved:false,slide:0,
-   text:"Material, machinery ya service chahiye? Marketplace mein Requirement post karo, suppliers ki quotations compare karo, aur seedha deal karo.\n\nSuppliers: requirement ka jawab saaf pricing aur fast reply ke saath do — yahi bharosa banata hai."},
-  {id:"dvn-3",type:"Thoughts",author:"DV Nation",meta:"Platform update",media:[],likes:0,comments:[],liked:false,saved:false,slide:0,
-   text:"Business aur tender guides — correct information, right way, koi fake promise nahi.\n\nMarketplace > Guides mein dekho, ya DV AI se apna 30-day roadmap banao."}
-],feedFilter="All",feedShown=0,FEED_PAGE=5,feedLoading=false,feedUserScrolled=false;
+var feedPosts=[],feedFilter="All",feedShown=0,FEED_PAGE=5,feedLoading=false,feedUserScrolled=false;
 var selectedPostType="Thoughts",pendingMedia=[];
 window.addEventListener("scroll",function(){feedUserScrolled=true},{passive:true});
 
@@ -1280,8 +1507,13 @@ function renderFeed(reset){
   var empty=$("feedEmpty");
   empty.hidden=list.length>0;
   if(!list.length){
-    $("feedEmptyTitle").textContent="No "+feedFilter+" posts yet";
-    $("feedEmptyText").textContent="When members post "+feedFilter+", it will appear here. Create one above.";
+    if(feedFilter==="All"){
+      $("feedEmptyTitle").textContent="Nothing here yet";
+      $("feedEmptyText").textContent="Member business posts — Image, Reel, Carousels, Story and Thoughts — will appear here. Share the first update above.";
+    }else{
+      $("feedEmptyTitle").textContent="No "+feedFilter+" posts yet";
+      $("feedEmptyText").textContent="When members post "+feedFilter+", it will appear here. Create one above.";
+    }
   }
   $("feedMoreBtn").hidden=feedShown>=list.length;
 }
@@ -1717,10 +1949,25 @@ function openLegal(key){
    GLOBAL SEARCH — sections + every guide, each with its fixed place
    ===================================================================== */
 var searchIndex=[
-  ["Trending Businesses","Nearby, State, Country and Global rankings","discover","Discover tab"],
-  ["Requirements","Open buyer requirements","discover","Discover tab"],
-  ["Opportunities","Tender, supplier, collaboration and growth opportunities","discover","Discover tab"],
-  ["DV Nation Plans","Explore free, Member, Business and Green Tick ₹369/month","discover","Discover tab"],
+  ["Your Next Step","Capital, city, skill aur time se measurable next step","discover:disc-nextstep","Discover tab › Your Next Step"],
+  ["Zero to Success Journey","Discover, Understand, Plan, Connect, Execute, Measure, Grow, Scale","discover:disc-journey","Discover tab › Journey"],
+  ["Trending Businesses","Nearby, State, Country and Global rankings","discover:disc-trending","Discover tab"],
+  ["Requirements","Open buyer requirements","discover:disc-requirements","Discover tab"],
+  ["Opportunities","Tender, supplier, collaboration and growth opportunities","discover:disc-opportunities","Discover tab"],
+  ["DV Social","Business feed — Image, Reel, Carousels, Story, Thoughts","home","Home tab"],
+  ["DV AI Business Brain","Personal business advisor — plan, pricing, growth","ai","DV AI tab"],
+  ["Academy","Business aur tender guides, right-way steps","discover:disc-academy","Discover tab › Academy"],
+  ["Tender Intelligence","Department tender guides, documents, eligibility","discover:disc-tenders","Discover tab › Tender Intelligence"],
+  ["Business Tools","Profit, break-even, EMI aur pricing calculators","discover:disc-tools","Discover tab › Business Tools"],
+  ["Profit Calculator","Revenue aur kharche se net profit aur margin","discover:disc-tools","Discover tab › Business Tools"],
+  ["Break-even Calculator","Kitna bechna padega taaki kharcha nikle","discover:disc-tools","Discover tab › Business Tools"],
+  ["EMI Calculator","Loan ki monthly kist aur total byaaj","discover:disc-tools","Discover tab › Business Tools"],
+  ["Pricing Calculator","Cost aur margin se sahi selling price","discover:disc-tools","Discover tab › Business Tools"],
+  ["Community","Industry ke log, sawaal aur connections","discover:disc-community","Discover tab › Community"],
+  ["Business Services","Accounting, registration, legal, marketing help","discover:disc-services","Discover tab › Business Services"],
+  ["Growth OS","Weekly target, orders aur leads ka hisaab","discover:disc-growth","Discover tab › Growth OS"],
+  ["DV Global","Export aur global markets ki shuruaat","discover:disc-global","Discover tab › DV Global"],
+  ["DV Nation Plans","Explore free, Member, Business and Green Tick ₹369/month","discover:disc-plans","Discover tab"],
   ["Businesses & Opportunities","Construction, manufacturing, retail & trading, services, digital products","marketplace","Marketplace tab"],
   ["Post a Requirement (RFQ)","Post a requirement and compare supplier quotations","marketplace","Marketplace tab"],
   ["DV AI","Business ideas, roadmap, pricing and quotation help","ai","DV AI tab"],
