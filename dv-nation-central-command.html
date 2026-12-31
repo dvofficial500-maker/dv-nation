@@ -290,6 +290,51 @@ footer{margin-top:48px}
  section{padding-top:30px}
  .card,.mod,.stage,.dec,.summary{padding:17px}
 }
+
+/* ===== Feed-first home: compact welcome + structured shortcuts =====
+   Founder verdict 31 Dec 2026: no gol-gol letter circles (AI/DC/DB/DN)
+   anywhere, and no full-screen hero. Home opens with a compact welcome,
+   premium shortcut cards with real icons, then the status feed. */
+.install-bar{display:flex;align-items:center;gap:10px;margin-top:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;color:var(--mut)}
+.install-bar b{color:var(--ink);font-weight:700}
+.install-bar .sp{flex:1}
+.install-bar button{background:transparent;border:1px solid var(--line2);color:var(--gold2);border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;min-height:34px}
+.install-bar .x{color:var(--mut);padding:6px 9px}
+.install-hint{display:none;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.install-hint.on{display:block}
+.hero{padding:20px 0 0}
+.hero h1{font-size:clamp(26px,3.4vw,34px);max-width:none;margin:8px 0 4px}
+.hero p.lede{font-size:14px;max-width:82ch;margin-top:6px}
+.shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.shortcut{display:flex;align-items:center;gap:11px;padding:13px 14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);min-height:64px}
+.shortcut:hover{border-color:rgba(212,175,55,.55)}
+.shortcut.primary{border-color:rgba(212,175,55,.55);background:linear-gradient(160deg,rgba(212,175,55,.12),transparent 65%),var(--panel)}
+.shortcut .sic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2);color:var(--gold);display:grid;place-items:center}
+.shortcut svg{width:21px;height:21px}
+.shortcut b{display:block;font-size:14px;line-height:1.25}
+.shortcut span{display:block;font-size:12px;color:var(--mut);margin-top:2px;line-height:1.35}
+.shortcut .chev{margin:0 0 0 auto;color:var(--dim);font-size:15px}
+.stat-strip{margin-top:12px}
+.stat-strip .stat{padding:13px 16px}
+.stat-strip .stat b{font-size:21px}
+@media(max-width:920px){
+ .shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+ .shortcut.primary{grid-column:span 2}
+ .shortcut{min-height:54px;padding:9px 11px;gap:9px}
+ .shortcut .sic{width:32px;height:32px;border-radius:9px}
+ .shortcut svg{width:18px;height:18px}
+ .shortcut b{font-size:13.5px}
+ .shortcut span{font-size:11px}
+ .hero{padding-top:12px}
+ .hero .kicker{font-size:10px;letter-spacing:1.8px}
+ .hero h1{font-size:25px;margin-top:6px}
+ .hero p.lede{font-size:13px;margin-top:4px}
+ .install-bar{margin-top:10px;padding:7px 10px;font-size:12px}
+ #honest-status{padding-top:16px!important}
+ #honest-status .sec-head{margin-bottom:12px;padding-bottom:10px}
+ #honest-status .sec-head p{font-size:12.5px}
+}
+@media(max-width:380px){.shortcut{padding:11px}.shortcut span{display:none}.shortcut.primary span{display:block}}
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
 </style>
 </head>
@@ -332,21 +377,69 @@ footer{margin-top:48px}
 </header>
 
 <div class="wrap">
- <!-- HERO -->
+ <!-- HOME: compact welcome, structured shortcuts, then the status feed.
+      No story-style letter circles anywhere on this surface. -->
+ <div class="install-bar" id="installBar">
+  <span><b>Add to Home Screen</b> — one-tap access.</span>
+  <span class="sp"></span>
+  <button type="button" id="installHow" aria-expanded="false">How</button>
+  <button type="button" class="x" id="installDismiss" aria-label="Dismiss install banner">✕</button>
+ </div>
+ <p class="install-hint" id="installHint">Open your browser menu and choose “Add to Home Screen”. This banner stays small and dismissible — it never blocks the feed.</p>
  <div class="hero">
-  <div class="kicker">100X Autonomous AI Agent Operating System</div>
-  <h1 class="serif">Autonomous agents. <em>Human</em> authority.</h1>
-  <p class="lede">DV Nation Central Command now expands into a full agent operating system: a 16-agent fleet (A–P) running the ecosystem under autonomy levels 0–5, an automation engine with policy checks and kill switches, dual-approval finance and security boundaries, and phases 0–8 to production. Agents prepare, recommend and execute only inside their approved level — money, publishing, deletion and production changes always stop for your tap. Nothing live has been changed.</p>
-  <div class="hero-grid">
+  <div class="kicker">Autonomous Agent Operating System</div>
+  <h1 class="serif">Welcome back. <em>Human authority.</em></h1>
+  <p class="lede">16 agents (A–P) · autonomy 0–5 · money, publishing and deletion stop for your tap.</p>
+  <nav class="shortcuts" aria-label="DV Nation shortcuts">
+   <a class="shortcut primary" href="#dv-ai"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.7 5L17.5 9.7l-4.8 1.7L11 16.5l-1.7-5.1L4.5 9.7l4.8-1.7L11 3z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg></span><span><b>DV AI</b><span>Live · advisor control</span></span><span class="chev">›</span></a>
+   <a class="shortcut" href="#honest-status"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg></span><span><b>Guides</b><span>Status · final testing</span></span><span class="chev">›</span></a>
+   <a class="shortcut" href="#modules"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16.2 5.3a3.5 3.5 0 0 1 0 5.9M18.4 15.3c1.7.7 2.6 2.2 2.6 4.7"/></svg></span><span><b>Communities</b><span>Module control</span></span><span class="chev">›</span></a>
+   <a class="shortcut" href="#modules"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span><span><b>Marketplace</b><span>Module control · DV categories</span></span><span class="chev">›</span></a>
+   <a class="shortcut" href="#approval"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Approvals</b><span>Your tap decides</span></span><span class="chev">›</span></a>
+  </nav>
+ </div>
+
+ <!-- HONEST PUBLIC STATUS -->
+ <section id="honest-status" style="padding-top:24px">
+  <div class="sec-head"><div><div class="num">HONEST PUBLIC STATUS · 31 DEC 2026</div><h2 class="serif">What is live, and what is not yet</h2>
+  <p>Corrected public lines for website, app, Central Command and Audit Command. DV AI is live (tested 31 Dec 2026); every other “live” claim waits for its own test below.</p></div></div>
+  <div class="spec" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+   <div class="rule"><b>DV AI Advisor — LIVE</b>Live-tested 31 Dec 2026: a guest chai-shop conversation in Hinglish returned 3 business ideas, a social-media strategy and a roadmap; a reset started genuinely fresh on the backend; and a salon request returned a 7-day content calendar. The app now uses the same real <code>advisor-chat</code> backend as the website — no questionnaire anywhere; on error the user sees only a short retry message. Clean-chat fix: compact header, one-row quick-reply chips, composer sitting above the bottom navigation, no overlap or cut-off text. <b>Hello test gate:</b> “Hello” must get a short greeting only — no lecture, no questionnaire — verified on website and app before the chat fix is called proven.</div>
+   <div class="rule"><b>Phone OTP — opening soon</b>Joining by phone OTP is not live yet. The current login route is email; the SMS provider setup is still pending, so no page should promise phone-code login today.</div>
+   <div class="rule"><b>Guides — final testing</b>The guides catalogue and website payment / PDF delivery are in final testing. Guides are not yet “LIVE NOW” for website checkout until that test passes.</div>
+   <div class="rule"><b>Home — feed-first, no letter circles</b>Founder verdict 31 Dec 2026: the story-style gol-gol circles with placeholder letters (AI / DC / DB / DN) looked cheap. They are removed from this admin, and the same removal is the locked standard for the app and website — feed-first home like a social app: compact welcome, premium structured shortcut cards with real icons and labels (DV AI, Guides, Communities, Marketplace, Approvals), composer and feed posts visible on the first screen, only a small dismissible install banner, no full-screen hero, no letter placeholders. App/website completion stays “redesign in progress” below until verified in a mobile screenshot of each surface.</div>
+   <div class="rule"><b>Brand rule — standing (31 Dec 2026)</b>The founder’s own business names (DV Construction, DV Blockworks and the rest) appear <b>only</b> in About Founder / the founder profile — removed from home, feed, shortcuts and Discover on every public surface. In the Marketplace, every category, field and listing is prefixed with DV — DV Construction, DV Salon, DV Restaurant and so on — “apne naam ko brand banayenge”. Internal admin references that protect project separation (for example, never touching the separate DVCONSTRUCTION Supabase project) stay in this admin only and are never public copy.</div>
+   <div class="rule"><b>Native app — not live yet</b>The native app is not live. The website and its app-like phone version are the current route; no page should promise a native app download.</div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Interface redesign — big-platform structured professional standard</h3>
+   <p style="margin-bottom:12px">Founder verdicts on 31 Dec 2026: the interface was not structured or professional enough for the platform, and the story-style letter circles on the app home looked cheap. The home standard is now feed-first — compact welcome, structured shortcut cards with real icons (no letter placeholders), composer and feed visible immediately, small dismissible install banner, no full-screen hero — on the app and, where the same pattern appears, the website. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
+   <div class="tblwrap"><table>
+    <tr><th>Surface</th><th>Standard applied</th><th>Status</th></tr>
+    <tr><td><b>Website</b></td><td>Structured navigation, consistent sections/cards, premium black-gold; same no-letter-circles, feed-first home standard where it applies</td><td><span class="tag warn">Redesign in progress</span></td></tr>
+    <tr><td><b>App (app-like phone version)</b></td><td>Feed-first home: compact welcome, premium shortcut cards with real icons (DV AI, Guides, Communities, Marketplace, Approvals), composer + feed posts on the first screen, small dismissible install banner. Story letter circles removed and verified in mobile screenshot before this is called done; no full-screen hero</td><td><span class="tag warn">Redesign in progress</span></td></tr>
+    <tr><td><b>DV AI chat (website + app)</b></td><td>Same real <code>advisor-chat</code> backend on both; compact header, one-row chips, composer above bottom nav, no overlap; no questionnaire — error shows a short retry message</td><td><span class="tag warn">Hello short-greeting gate</span></td></tr>
+    <tr><td><b>Admin — Central Command (this page)</b></td><td>Sidebar + topbar shell, compact welcome, structured shortcut cards with real icons, status feed first, small dismissible install banner, no letter circles, no full-screen hero</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
+    <tr><td><b>Brand rule</b></td><td>Own business names only in About Founder / founder profile; off home, feed, shortcuts and Discover. Marketplace: every category/field/listing DV-prefixed (DV Construction, DV Salon, DV Restaurant…)</td><td><span class="tag warn">Standing rule · apply everywhere</span></td></tr>
+    <tr><td><b>Features</b></td><td>Every existing feature kept; redesign changes structure, not capability</td><td><span class="tag ok">Not reduced</span></td></tr>
+   </table></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Founder awards</h3>
+   <p>Apollo Carmix Italy — Best Influencer of the Year 2026 &nbsp;·&nbsp; IIFA LNCT — Best Educator of the Year</p>
+  </div>
+ </section>
+
+  <div class="hero-grid" style="margin-top:14px">
    <div class="card">
     <h3>What this command centre contains</h3>
     <p>The complete operating picture on one page: agent fleet A–P with missions, tools, autonomy caps and KPIs; the 0–5 autonomy ladder; the automation engine; approvals, finance and security hard stops; integrations, reporting, cost and QA; phases 0–8; plus the Phase 1 auth/RBAC prototype — permission checker, dual-approval flow, hash-chained audit — and copy-ready migration SQL for <code>admin.dvnation.shop</code> on the existing <b>DV NATION COMMUNITY</b> Supabase project. The <b>DVCONSTRUCTION</b> project is never touched.</p>
-    <div class="stats" style="margin-top:20px">
-     <div class="stat"><b>16<small> agents</small></b><span>Fleet A–P · A orchestrates, B–P specialise</span></div>
-     <div class="stat"><b>0–5</b><span>Autonomy levels, capped per agent</span></div>
-     <div class="stat"><b>11<small> roles</small></b><span>Human RBAC × 9 permission dimensions</span></div>
-     <div class="stat"><b>0</b><span>Production changes made so far</span></div>
-    </div>
+   <div class="stats stat-strip">
+    <div class="stat"><b>16<small> agents</small></b><span>Fleet A–P · A orchestrates, B–P specialise</span></div>
+    <div class="stat"><b>0–5</b><span>Autonomy levels, capped per agent</span></div>
+    <div class="stat"><b>11<small> roles</small></b><span>Human RBAC × 9 permission dimensions</span></div>
+    <div class="stat"><b>0</b><span>Production changes made so far</span></div>
+   </div>
    </div>
    <div class="card gate">
     <h3>Honest status — read this first</h3>
@@ -357,35 +450,6 @@ footer{margin-top:48px}
     </ul>
    </div>
   </div>
- </div>
-
- <!-- HONEST PUBLIC STATUS -->
- <section id="honest-status" style="padding-top:34px">
-  <div class="sec-head"><div><div class="num">HONEST PUBLIC STATUS · 31 DEC 2026</div><h2 class="serif">What is live, and what is not yet</h2>
-  <p>These are the corrected public lines for the website, app, Central Command and Audit Command. DV AI is live after its end-to-end live test passed on 31 Dec 2026, and the app now uses the same real <code>advisor-chat</code> backend as the website; the clean-chat fix and the Hello short-greeting test gate below are the current verification bar, and every other “live” claim still waits for its own test.</p></div></div>
-  <div class="spec" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-   <div class="rule"><b>DV AI Advisor — LIVE</b>Live-tested 31 Dec 2026: a guest chai-shop conversation in Hinglish returned 3 business ideas, a social-media strategy and a roadmap; a reset started genuinely fresh on the backend; and a salon request returned a 7-day content calendar. The app now uses the same real <code>advisor-chat</code> backend as the website — no questionnaire anywhere; on error the user sees only a short retry message. Clean-chat fix: compact header, one-row quick-reply chips, composer sitting above the bottom navigation, no overlap or cut-off text. <b>Hello test gate:</b> “Hello” must get a short greeting only — no lecture, no questionnaire — verified on website and app before the chat fix is called proven.</div>
-   <div class="rule"><b>Phone OTP — opening soon</b>Joining by phone OTP is not live yet. The current login route is email; the SMS provider setup is still pending, so no page should promise phone-code login today.</div>
-   <div class="rule"><b>Guides — final testing</b>The guides catalogue and website payment / PDF delivery are in final testing. Guides are not yet “LIVE NOW” for website checkout until that test passes.</div>
-   <div class="rule"><b>Native app — not live yet</b>The native app is not live. The website and its app-like phone version are the current route; no page should promise a native app download.</div>
-  </div>
-  <div class="card" style="margin-top:14px">
-   <h3>Interface redesign — big-platform structured professional standard</h3>
-   <p style="margin-bottom:12px">Founder verdict on 31 Dec 2026: the interface was not structured or professional enough for the platform. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
-   <div class="tblwrap"><table>
-    <tr><th>Surface</th><th>Standard applied</th><th>Status</th></tr>
-    <tr><td><b>Website</b></td><td>Structured navigation, consistent sections/cards, premium black-gold</td><td><span class="tag warn">Redesign in progress</span></td></tr>
-    <tr><td><b>App (app-like phone version)</b></td><td>Same system, mobile-first hierarchy and tap targets</td><td><span class="tag warn">Redesign in progress</span></td></tr>
-    <tr><td><b>DV AI chat (website + app)</b></td><td>Same real <code>advisor-chat</code> backend on both; compact header, one-row chips, composer above bottom nav, no overlap; no questionnaire — error shows a short retry message</td><td><span class="tag warn">Hello short-greeting gate</span></td></tr>
-    <tr><td><b>Admin — Central Command (this page)</b></td><td>Sidebar + topbar shell, one card/table/type system, no clutter</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
-    <tr><td><b>Features</b></td><td>Every existing feature kept; redesign changes structure, not capability</td><td><span class="tag ok">Not reduced</span></td></tr>
-   </table></div>
-  </div>
-  <div class="card" style="margin-top:14px">
-   <h3>Founder awards</h3>
-   <p>Apollo Carmix Italy — Best Influencer of the Year 2026 &nbsp;·&nbsp; IIFA LNCT — Best Educator of the Year</p>
-  </div>
- </section>
 
  <!-- AGENT FLEET -->
  <section id="agents">
@@ -1280,6 +1344,18 @@ document.getElementById('copySql').addEventListener('click',function(){
     },{rootMargin:'-70px 0px -65% 0px'});
     Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
   }
+})();
+</script>
+<script>
+/* Small dismissible install banner: in-memory only, never blocks the feed. */
+(function(){
+  var bar=document.getElementById('installBar'),hint=document.getElementById('installHint');
+  var how=document.getElementById('installHow'),x=document.getElementById('installDismiss');
+  if(how)how.addEventListener('click',function(){
+    var on=hint.classList.toggle('on');
+    how.setAttribute('aria-expanded',on?'true':'false');
+  });
+  if(x)x.addEventListener('click',function(){ if(bar)bar.remove(); if(hint)hint.remove(); });
 })();
 </script>
 </body>
