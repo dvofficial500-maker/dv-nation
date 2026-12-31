@@ -449,6 +449,7 @@ footer{margin-top:48px}
  <div class="brand"><div class="mark">DV</div><div><b>CENTRAL COMMAND</b><span>DV Nation · Admin</span></div></div>
  <div class="side-group side-group-solo"><a class="side-top on" href="#home" data-view-link="home"><span class="ic">⌂</span>Home</a></div>
  <div class="side-group"><a class="side-top" href="#discover" data-view-link="discover"><span class="ic">◎</span>Discover</a><div class="side-label-mobile">Discover</div><nav class="side-nav" aria-label="Discover sections">
+  <a href="#discover-decision"><span class="ic">◎</span>Trending · Requirements · Opportunities · Plans</a>
   <a href="#agents"><span class="ic">⬡</span>Agent fleet A–P</a>
   <a href="#autonomy"><span class="ic">↗</span>Autonomy 0–5</a>
   <a href="#stage2"><span class="ic">⚿</span>Auth + RBAC test</a>
@@ -457,6 +458,7 @@ footer{margin-top:48px}
  </nav></div>
  <div class="side-group side-group-solo"><a class="side-top" href="#dv-ai" data-view-link="dv-ai"><span class="ic">✦</span>DV AI</a></div>
  <div class="side-group"><a class="side-top" href="#marketplace" data-view-link="marketplace"><span class="ic">▤</span>Marketplace</a><div class="side-label-mobile">Marketplace</div><nav class="side-nav" aria-label="Marketplace sections">
+  <a href="#marketplace-scope"><span class="ic">▤</span>Buy · Sell · Guides</a>
   <a href="#modules"><span class="ic">▤</span>Modules A–P</a>
   <a href="#rbac"><span class="ic">☰</span>Permission matrix</a>
   <a href="#database"><span class="ic">⛁</span>Database plan</a>
@@ -509,23 +511,30 @@ footer{margin-top:48px}
   </div>
   <div class="composer">
    <form id="commandComposer">
-    <input id="composerInput" type="text" placeholder="Search — try “approvals”, “agents”, “DV AI”, “guides”" aria-label="Search sections" autocomplete="off">
+    <input id="composerInput" type="text" placeholder="Search — try “trending”, “requirements”, “guides”, “approvals”" aria-label="Search sections" autocomplete="off">
     <button class="btn" type="submit">Go</button>
    </form>
    <p class="composer-out" id="composerOut" role="status"></p>
   </div>
   <div class="feed" id="home-feed" aria-label="Today's feed">
    <div class="feed-head"><div><b>Today’s feed</b><span>Honest status · 31 Dec 2026</span></div></div>
+   <a class="feed-row" href="#discover-decision"><span class="fdot live"></span><span class="ftxt"><b>Discover decided — Trending Businesses, Requirements, Opportunities, DV Nation Plans</b><span>Discover · Founder decision, 31 Dec 2026: Discover is no longer a placeholder. It holds Trending Businesses, Requirements, Opportunities and DV Nation Plans (plan prices are not approved yet — “coming soon”, no price shown). Marketplace is Buy / Sell / Guides only. Home stays founder photo on top, then the endless business feed; Profile still awaits his decision on the ideas presented. No founder businesses, no music anywhere.</span></span><span class="tag ok">Decided</span><span class="chev">›</span></a>
    <a class="feed-row" href="#explore"><span class="fdot live"></span><span class="ftxt"><b>Founder photo restored — app + website home</b><span>Home · Compact structured founder card (photo, name, Founder) prominently on both homes. No business list, no music. Standing rule recorded: the founder photo stays on Home — never removed in a redesign.</span></span><span class="tag ok">Restored</span><span class="chev">›</span></a>
    <a class="feed-row" href="#dv-ai"><span class="fdot live"></span><span class="ftxt"><b>DV AI Advisor — LIVE</b><span>DV AI · Live-tested 31 Dec 2026 on website and app, same real backend.</span></span><span class="tag ok">Live</span><span class="chev">›</span></a>
-   <a class="feed-row" href="#explore"><span class="fdot"></span><span class="ftxt"><b>App restructure — exact spec recorded</b><span>Profile › About / Explore · One consolidated status section: 5 fixed tabs (Home / Discover / DV AI / Marketplace / Profile), founder card on Home, no business list, no music, view ownership and what is live vs not yet.</span></span><span class="tag warn">In progress</span><span class="chev">›</span></a>
+   <a class="feed-row" href="#explore"><span class="fdot"></span><span class="ftxt"><b>Verdict B — internal testing, founder approval pending</b><span>Profile › About / Explore · The restructured app/website is in internal testing only. Nothing is called premium, final or launch-ready until the founder approves it himself.</span></span><span class="tag warn">Approval pending</span><span class="chev">›</span></a>
   </div>
 
  </div>
 
  <!-- ========== DISCOVER VIEW ========== -->
  <div class="anchor" id="discover"></div>
- <div class="view-head"><h2>Discover</h2><p>Agent fleet, autonomy levels, auth + RBAC test, architecture and inspection — always here, in this order.</p></div>
+ <div class="view-head"><h2>Discover</h2><p>Founder decision, 31 Dec 2026 — Discover is decided, no longer a placeholder: <b>Trending Businesses, Requirements, Opportunities and DV Nation Plans</b> live here, and only here. Admin control below stays in this view: agent fleet, autonomy levels, auth + RBAC test, architecture and inspection.</p></div>
+ <div class="stages anchor" id="discover-decision" style="margin-top:16px" aria-label="Discover — founder decision">
+  <div class="stage now"><div class="n">Discover · 1</div><h3>Trending Businesses</h3><p>Member business profiles gaining real attention — shown from actual member activity, never an invented ranking.</p><div class="exit"><b>Fixed home:</b> Discover</div></div>
+  <div class="stage now"><div class="n">Discover · 2</div><h3>Requirements</h3><p>What members need right now — post a requirement and find the business that can deliver it.</p><div class="exit"><b>Fixed home:</b> Discover</div></div>
+  <div class="stage now"><div class="n">Discover · 3</div><h3>Opportunities</h3><p>Open chances to work, supply and partner that members can act on.</p><div class="exit"><b>Fixed home:</b> Discover</div></div>
+  <div class="stage now"><div class="n">Discover · 4</div><h3>DV Nation Plans</h3><p>Membership plans for the platform — what each plan gives a member, in one place.</p><div class="exit"><b>Coming soon:</b> prices are not approved yet, so no price is shown until the founder approves them.</div></div>
+ </div>
  <!-- AGENT FLEET -->
  <section id="agents">
   <div class="sec-head"><div><div class="num">AGENT FLEET A–P</div><h2 class="serif">Sixteen agents, each with a cap and a kill switch</h2>
@@ -929,7 +938,12 @@ revoke all on public.admin_profiles,
 
  <!-- ========== MARKETPLACE VIEW ========== -->
  <div class="anchor" id="marketplace"></div>
- <div class="view-head"><h2>Marketplace</h2><p>Modules A–P, permission matrix, database plan, and roadmap &amp; cost — always here, in this order. Guides and digital products are controlled from here.</p></div>
+ <div class="view-head"><h2>Marketplace</h2><p><b>Buy, sell and guides</b> — that is Marketplace’s one job. Trending Businesses, Requirements, Opportunities and DV Nation Plans live in Discover, not duplicated here. Admin control below: modules A–P, permission matrix, database plan, roadmap &amp; cost.</p></div>
+ <div class="rules anchor" id="marketplace-scope" style="margin-top:16px" aria-label="Marketplace — Buy, Sell, Guides">
+  <div class="rule"><b>Buy</b>Find and buy products and services from member businesses.</div>
+  <div class="rule"><b>Sell</b>List what your business offers, so buyers can find you.</div>
+  <div class="rule"><b>Guides</b>Digital products and practical business and tender guides live here — not in a separate buried view.</div>
+ </div>
  <section id="modules">
   <div class="sec-head"><div><div class="num">03 · MODULE INVENTORY</div><h2 class="serif">Sixteen modules, A to P</h2>
   <p>Tap any module to expand its scope and the existing tables it reuses. Filter by delivery phase to see what ships when.</p></div></div>
@@ -1005,7 +1019,7 @@ revoke all on public.admin_profiles,
 <!-- DV AI PERSONALIZED BUSINESS INTELLIGENCE -->
  <!-- ========== PROFILE VIEW ========== -->
  <div class="anchor" id="profile"></div>
- <div class="view-head"><h2>Profile</h2><p>About / Explore and your approval decisions — always here, in this order.</p></div>
+ <div class="view-head"><h2>Profile</h2><p>About / Explore and your approval decisions — always here, in this order. On the member app, the Profile design awaits the founder’s decision on the ideas presented; nothing is finalised there yet.</p></div>
  <section id="explore">
   <div class="sec-head"><div><div class="num">ABOUT / EXPLORE · HONEST PUBLIC STATUS · 31 DEC 2026</div><h2 class="serif">Explore the platform, in one place</h2>
   <p>Everything that used to be scattered across Home now sits here, under one heading: the ecosystem fields, what is live and what is not yet, and the structure standard. DV Nation is a professional business platform for its members — not a personal showcase. Home stays feed-first.</p></div></div>
@@ -1013,7 +1027,7 @@ revoke all on public.admin_profiles,
    <h3>The ecosystem fields</h3>
    <p style="margin-bottom:8px">DV sits on these six fields only — exactly as they already are. No other category, field or listing gets DV added to it.</p>
    <div class="eco">
-    <div class="eco-item"><b>DV Market</b><p>Supplier discovery, business catalogues, buyer enquiries and quotations — find who can deliver.</p></div>
+    <div class="eco-item"><b>DV Market</b><p>Buy and sell between member businesses — listings and guides in Marketplace; trending businesses, requirements and opportunities in Discover.</p></div>
     <div class="eco-item"><b>DV Intelligence</b><p>Industry research, government information and opportunity intelligence — decisions with evidence.</p></div>
     <div class="eco-item"><b>DV AI</b><p>A personalised advisor that first understands your occupation, budget, resources and market — then builds your business and social media plan.</p></div>
     <div class="eco-item"><b>DV Products</b><p>1,000 digital products — tender guides, business starters, templates and toolkits in clear, practical language.</p></div>
@@ -1023,26 +1037,26 @@ revoke all on public.admin_profiles,
   </div>
   <!-- ========== SINGLE CONSOLIDATED STATUS SECTION ========== -->
   <div class="card" id="app-restructure-spec">
-   <h3>App restructure — exact spec &amp; single status · 31 Dec 2026</h3>
-   <p>This is the one status section for the app. Repeated “final testing / not live yet” lines are removed from Home and the other views; everything below is stated once, here. Status: <b>spec locked, redesign in progress</b> — completion is claimed only after the restructured app is verified in a mobile screenshot. Existing functionality (<code>show()</code>, bottom navigation, DV AI chat) must keep working, and every major view carries a clear HTML comment (<code>&lt;!-- ========== HOME VIEW ========== --&gt;</code> and likewise for the other four).</p>
+   <h3>New structure — exact spec &amp; single status · 31 Dec 2026</h3>
+   <p>This is the one status section for the app. Repeated “final testing / not live yet” lines are removed from Home and the other views; everything below is stated once, here. Status: <b>Verdict B — internal testing, founder approval pending</b>. The new structure below is recorded and being tested internally; it is not called premium, final or launch-ready, and completion is claimed only after the founder approves it himself. Existing functionality (<code>show()</code>, bottom navigation, DV AI chat) must keep working, and every major view carries a clear HTML comment (<code>&lt;!-- ========== HOME VIEW ========== --&gt;</code> and likewise for the other four).</p>
    <div class="spec-cols">
     <div class="spec-block"><h4>Exactly 5 tabs · view ownership</h4><ul>
-     <li><b>1 · Home</b> — compact structured founder card prominently at the top (founder photo, name, Founder), clean hero, single status banner, Quick Actions, Today’s Business Step, Feed, Start Here cards. Nothing else scattered here.</li>
-     <li><b>2 · Discover</b> — member Businesses &amp; Opportunities + Communities.</li>
+     <li><b>1 · Home</b> — founder photo prominently at the top (compact structured founder card: photo, name, Founder), then an <b>endless business feed</b>: as the member scrolls, different business profiles keep appearing with whatever they post — video, post, thought, anything — Instagram-style, the scroll does not end. No scattered marketing or pillar cards on Home.</li>
+     <li><b>2 · Discover</b> — <b>decided by the founder, 31 Dec 2026; no longer a placeholder.</b> Exactly four things live here: <b>Trending Businesses, Requirements, Opportunities and DV Nation Plans</b>. Plan prices are not approved yet, so Plans shows “coming soon” with no price until he approves them.</li>
      <li><b>3 · DV AI</b> (center) — full AI chat experience.</li>
-     <li><b>4 · Marketplace</b> — RFQ / Requirements + Digital Products. Guides live here, not in a separate buried view.</li>
-     <li><b>5 · Profile</b> — Profile + Messages + Notifications + Settings.</li>
+     <li><b>4 · Marketplace</b> — <b>Buy / Sell / Guides</b> only. Guides live here, not in a separate buried view. Trending Businesses, Requirements, Opportunities and DV Nation Plans live in Discover and are not duplicated here.</li>
+     <li><b>5 · Profile</b> — <b>awaiting the founder’s decision on the ideas presented</b> (see pending decisions below). Messages, Notifications and Settings keep their fixed place under Profile until he decides the final Profile design.</li>
     </ul></div>
     <div class="spec-block"><h4>Platform scope — for members</h4><ul>
-     <li><b>Member businesses &amp; opportunities</b> — whatever field a member works in, presented professionally and generically.</li>
-     <li><b>Communities</b> — member groups, discussions and connections.</li>
-     <li><b>Marketplace</b> — requirements, enquiries and quotations between members.</li>
-     <li><b>Digital Products &amp; Guides</b> — practical business and tender guides.</li>
+     <li><b>Home feed</b> — endless scroll of member business profiles and their content (video, post, thought).</li>
+     <li><b>Discover</b> — Trending Businesses, Requirements, Opportunities and DV Nation Plans (coming soon; no price shown until plan prices are approved). Whatever field a member works in, presented professionally and generically.</li>
+     <li><b>Marketplace</b> — Buy, Sell and Guides: member listings to buy from, a place to sell what your business offers, and the guides catalogue.</li>
+     <li><b>Digital Products &amp; Guides</b> — practical business and tender guides, inside Marketplace.</li>
      <li><b>DV AI</b> — the advisor every member can ask.</li>
      <li>No personal-business showcase and no business list, and no music, media or personal-brand content anywhere on the app or website. The one founder presence is the founder card on Home: photo, name and “Founder” only.</li>
     </ul></div>
     <div class="spec-block"><h4>UX principle — one feature, one fixed home</h4><ul>
-     <li><b>The user never has to think where a feature is.</b> Every feature has exactly one fixed location, with an obvious label, in the fixed order Home / Discover / DV AI / Marketplace / Profile. This is what makes DV Nation professional.</li>
+     <li><b>Founder’s UX principle:</b> “User ko kisi bhi feature ko dhoondhne ke liye sochna na pade. Har feature ki ek fixed location ho.” The user never has to think where a feature is — every feature has exactly one fixed location, with an obvious label, in the fixed order Home / Discover / DV AI / Marketplace / Profile. This is what makes DV Nation professional.</li>
      <li>No duplicate entry points: no shortcut grid repeating the tabs, no second menu with different names for the same place. Desktop uses the fixed sidebar, phone uses the fixed bottom 5 tabs — same five homes, same labels, same order.</li>
      <li>Subsections sit indented under their one home; each screen names itself and lists what always lives there. Search and feed updates only point to that fixed home, they never create a second one.</li>
     </ul></div>
@@ -1052,7 +1066,14 @@ revoke all on public.admin_profiles,
      <li><b>Founder photo stays on Home — standing rule (31 Dec 2026).</b> The founder photo is restored prominently on the app and website home as a compact structured founder card (photo, name, Founder). It is never removed, shrunk to a letter circle or buried in a redesign.</li>
      <li>Feed-first home, one purpose per screen, no story-style letter circles, no full-screen hero, small dismissible install banner only.</li>
     </ul></div>
+    <div class="spec-block"><h4>Founder decisions — decided &amp; pending</h4><ul>
+     <li><b>Discover — decided, 31 Dec 2026.</b> Trending Businesses, Requirements, Opportunities and DV Nation Plans. Discover is no longer a placeholder, and Marketplace is Buy / Sell / Guides only.</li>
+     <li><b>DV Nation Plans prices — pending.</b> Prices are not approved yet; Plans shows “coming soon” and no price is displayed anywhere until the founder approves them.</li>
+     <li><b>Profile</b> — awaiting the founder’s decision on the ideas presented: photo, name and verified mark at the top; Posts / Business / Saved sections; Follow and Message buttons; a trust score. These are ideas for his approval, not a finalised design — build only what he approves.</li>
+     <li><b>Verdict B</b> — internal testing only, founder approval pending. No premium/final/launch claim is made anywhere until he approves.</li>
+    </ul></div>
     <div class="spec-block"><h4>Live vs not yet — stated once</h4><ul>
+     <li><b>New structure — Verdict B, internal testing.</b> Endless Home feed with founder photo on top, the decided Discover (Trending Businesses, Requirements, Opportunities, DV Nation Plans) and Marketplace as Buy / Sell / Guides are recorded above and under internal test; overall founder approval is still pending.</li>
      <li><b>DV AI Advisor — LIVE.</b> Live-tested 31 Dec 2026; app and website use the same real <code>advisor-chat</code> backend, no questionnaire anywhere, error shows a short retry message. Clean chat: compact header, one-row chips, composer above the bottom navigation, no overlap. “Hello” must get a short greeting only — that gate is verified on website and app before the chat fix is called proven.</li>
      <li><b>Guides — final testing.</b> Catalogue and website payment / PDF delivery are not live for checkout until that test passes.</li>
      <li><b>Phone OTP — opening soon.</b> Email is the current login route; SMS setup is still pending.</li>
@@ -1065,8 +1086,8 @@ revoke all on public.admin_profiles,
    <p style="margin-bottom:12px">Founder verdicts on 31 Dec 2026: the interface was not structured or professional enough for the platform, and the story-style letter circles on the app home looked cheap. The platform is now structured in one fixed order — Home / Discover / DV AI / Marketplace / Profile, one purpose per screen. Home is feed-first: compact top, search, feed — no shortcut grid repeating the navigation; the long Seven Pillars / ecosystem and marketing cards no longer sit scattered on Home, they live in About / Explore. No letter placeholders, small dismissible install banner, no full-screen hero — on the app and, where the same pattern appears, the website. The standard is now locked from how large platforms are built — clear sidebar/topbar hierarchy, one consistent card, table, spacing and typography system, no clutter — and is being applied across the website and the app-like phone version, with this admin rebuilt to it first. Features are not reduced in the redesign; only structure, hierarchy and polish change.</p>
    <div class="tblwrap"><table>
     <tr><th>Surface</th><th>Standard applied</th><th>Status</th></tr>
-    <tr><td><b>Website</b></td><td>Structured navigation, consistent sections/cards, premium black-gold; same no-letter-circles, feed-first home standard where it applies</td><td><span class="tag warn">Redesign in progress</span></td></tr>
-    <tr><td><b>App (app-like phone version)</b></td><td>Exact restructure spec above: exactly 5 tabs (Home / Discover / DV AI center / Marketplace / Profile) with fixed view ownership; a generic professional business platform for members — no personal-business showcase and no music, media or personal-brand content; compact founder card with photo prominent on Home (standing rule: photo stays on Home), no business list; Guides inside Marketplace; one consolidated status section; HTML comment on every major view; <code>show()</code>, bottom nav and DV AI chat kept working</td><td><span class="tag warn">Spec locked · redesign in progress</span></td></tr>
+    <tr><td><b>Website</b></td><td>Same new structure where it applies: founder photo on top of Home, endless business feed, Discover = Trending Businesses / Requirements / Opportunities / DV Nation Plans (coming soon, no price yet), Marketplace = Buy / Sell / Guides, Profile pending founder decision; structured navigation, consistent sections/cards, black-gold, no letter circles</td><td><span class="tag warn">Verdict B · internal testing · founder approval pending</span></td></tr>
+    <tr><td><b>App (app-like phone version)</b></td><td>New structure above: exactly 5 tabs (Home / Discover / DV AI center / Marketplace / Profile); Home = founder photo on top + endless business-profile feed (video, post, thought — scroll does not end); Discover = Trending Businesses, Requirements, Opportunities and DV Nation Plans (decided 31 Dec 2026, no longer a placeholder; plan prices not approved yet — “coming soon”, no price shown); Marketplace = Buy / Sell / Guides only; Profile = awaiting founder decision on the ideas presented; a generic professional business platform for members — no founder businesses, no business list, no music, media or personal-brand content; one consolidated status section; HTML comment on every major view; <code>show()</code>, bottom nav and DV AI chat kept working</td><td><span class="tag warn">Verdict B · internal testing · founder approval pending</span></td></tr>
     <tr><td><b>DV AI chat (website + app)</b></td><td>Same real <code>advisor-chat</code> backend on both; compact header, one-row chips, composer above bottom nav, no overlap; no questionnaire — error shows a short retry message</td><td><span class="tag warn">Hello short-greeting gate</span></td></tr>
     <tr><td><b>Admin — Central Command (this page)</b></td><td>One fixed nav per screen size (sidebar on desktop, bottom 5 tabs on phone), grouped Home / Discover / DV AI / Marketplace / Profile with subsections under their home; compact top, search, status feed; detail in About / Explore; no letter circles, no full-screen hero</td><td><span class="tag ok">Rebuilt to standard</span></td></tr>
     <tr><td><b>Brand rule (corrected)</b></td><td>DV only on the six existing fields — DV Market, DV Intelligence, DV AI, DV Products, DV Network, DV Ventures. No DV added to Marketplace categories/fields/listings or anywhere else. No personal businesses (no business list), music, media or personal brand shown anywhere; founder photo stays on Home as a compact founder card</td><td><span class="tag ok">Corrected · standing rule</span></td></tr>
@@ -1075,7 +1096,7 @@ revoke all on public.admin_profiles,
   </div>
   <div class="card" style="margin-top:14px" id="about">
    <h3>About</h3>
-   <p>DV Nation is a professional business platform for its members: discover businesses and opportunities, join communities, trade through the marketplace, learn from practical guides, and ask DV AI. Founded by Dinesh Vishwakarma.</p>
+   <p>DV Nation is a professional business platform for its members: scroll the endless business feed on Home, discover trending businesses, requirements, opportunities and DV Nation Plans in Discover, buy, sell and learn from guides in Marketplace, and ask DV AI. Founded by Dinesh Vishwakarma.</p>
   </div>
  </section>
 
@@ -1530,15 +1551,16 @@ document.getElementById('copySql').addEventListener('click',function(){
     [/auth|login|mfa/,'#stage2'],[/permission|rbac|matrix/,'#rbac'],[/architect/,'#architecture'],
     [/inspect|reuse/,'#inspection'],[/module/,'#modules'],[/roadmap|phase|cost|release/,'#roadmap'],
     [/database|sql|table/,'#database'],[/\bai\b|chat|advisor|hello/,'#dv-ai'],
-    [/guide|product|market|listing|seller|rfq|requirement/,'#marketplace'],
-    [/otp|status|live|app|restructure|category|categories|tab|explore|about|founder|ecosystem|pillar/,'#explore'],
+    [/trending|requirement|opportunit|\bplans?\b/,'#discover-decision'],
+    [/guide|product|market|listing|seller|buy|sell/,'#marketplace-scope'],
+    [/otp|status|live|app|restructure|structure|verdict|endless|category|categories|tab|explore|about|founder|ecosystem|pillar/,'#explore'],
     [/profile/,'#profile'],[/discover/,'#discover'],[/home|feed/,'#home']
   ];
   if(form)form.addEventListener('submit',function(e){
     e.preventDefault();
     var q=(input.value||'').toLowerCase().trim();
     for(var i=0;i<routes.length;i++){ if(routes[i][0].test(q)){ out.className='composer-out'; location.hash=routes[i][1]; return; } }
-    out.textContent='No match for “'+input.value+'”. Everything lives in Home, Discover, DV AI, Marketplace or Profile — try approvals, agents or guides.';
+    out.textContent='No match for “'+input.value+'”. Everything lives in Home, Discover, DV AI, Marketplace or Profile — try trending, requirements, guides or approvals.';
     out.className='composer-out on';
   });
   /* Primary tabs: Home / Discover / DV AI / Marketplace / Profile */
@@ -1567,7 +1589,7 @@ document.getElementById('copySql').addEventListener('click',function(){
     else if(el.id==='profile')view='profile';
     el.setAttribute('data-view',view);
   });}
-  var hashView={'':'home','home':'home','home-feed':'home','discover':'discover','agents':'discover','autonomy':'discover','stage2':'discover','architecture':'discover','inspection':'discover','dv-ai':'dv-ai','marketplace':'marketplace','modules':'marketplace','rbac':'marketplace','database':'marketplace','roadmap':'marketplace','profile':'profile','explore':'profile','about':'profile','about-founder':'profile','app-restructure-spec':'profile','approval':'profile'};
+  var hashView={'':'home','home':'home','home-feed':'home','discover':'discover','discover-decision':'discover','agents':'discover','autonomy':'discover','stage2':'discover','architecture':'discover','inspection':'discover','dv-ai':'dv-ai','marketplace':'marketplace','marketplace-scope':'marketplace','modules':'marketplace','rbac':'marketplace','database':'marketplace','roadmap':'marketplace','profile':'profile','explore':'profile','about':'profile','about-founder':'profile','app-restructure-spec':'profile','approval':'profile'};
   function showView(v){
     if(wrap)Array.prototype.forEach.call(wrap.children,function(el){
       el.classList.toggle('view-hidden',el.getAttribute('data-view')!==v);
